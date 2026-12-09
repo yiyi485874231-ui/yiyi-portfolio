@@ -214,6 +214,19 @@
   .ai-lightbox-close { top: -38px; right: 0; }
 }
 
-/* Responsibilities: keep the existing module style; adjust typography only */
-.ai-case-section-responsibilities .ai-rich-text h3 { font-size: 16px; }
-.ai-case-section-responsibilities .ai-rich-text p { font-size: 13px; }
+/* Responsibilities: match the case-study typography system with a clear two-level hierarchy */
+.ai-case-section-responsibilities .ai-rich-text h3 {
+  margin: 0 0 3px;
+  color: #292a27;
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+.ai-case-section-responsibilities .ai-rich-text p {
+  margin: 0 0 18px;
+  color: #5f5e58;
+  font-size: 14px;
+  line-height: 2;
+}
+.ai-case-section-responsibilities .ai-rich-text p:last-child { margin-bottom: 0; }
