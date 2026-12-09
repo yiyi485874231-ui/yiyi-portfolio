@@ -261,22 +261,22 @@
           "radius": 8,
           "items": [
             {
-              "body": "### **完成个人作品集网站的整体改版**",
+              "body": "### **· 完成个人作品集网站的整体改版**",
               "fontSize": "24",
               "_block": "text"
             },
             {
-              "body": "### **建立可持续更新的内容管理方式**",
+              "body": "### **· 建立可持续更新的内容管理方式**",
               "fontSize": "24",
               "_block": "text"
             },
             {
-              "body": "### **完善多端浏览与交互体验**",
+              "body": "### **· 完善多端浏览与交互体验**",
               "fontSize": "24",
               "_block": "text"
             },
             {
-              "body": "### **拓展 AI 项目展示空间**",
+              "body": "### **· 拓展 AI 项目展示空间**",
               "fontSize": "24",
               "_block": "text"
             },
@@ -290,8 +290,7 @@
               "fontSize": "14",
               "_block": "text"
             }
-          ],
-          "layout": "outcome-grid"
+          ]
         },
         {
           "background": "#FFFFFF",
@@ -309,12 +308,7 @@
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images",
-              "layout": "device-showcase",
-              "imageLabels": [
-                "网页端",
-                "手机端"
-              ]
+              "_block": "images"
             }
           ]
         }
