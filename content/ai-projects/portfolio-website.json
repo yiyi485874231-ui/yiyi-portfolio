@@ -271,6 +271,23 @@
               "_block": "text"
             }
           ]
+        },
+        {
+          "background": "#FFFFFF",
+          "width": "full",
+          "moduleAlign": "center",
+          "spacing": "standard",
+          "padding": 12,
+          "radius": 8,
+          "items": [
+            {
+              "images": [],
+              "columns": "2",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "_block": "images"
+            }
+          ]
         }
       ]
     }
