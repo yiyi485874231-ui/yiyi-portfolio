@@ -1,4 +1,5 @@
 import './ai-projects.css';
+import type { CSSProperties } from 'react';
 
 type ContentItem =
   | { _block: 'text'; body?: string }
@@ -141,7 +142,7 @@ function RichText({ body }: { body: string }) {
 function ContentModule({ module }: { module: Module }) {
   const items = module.items ?? [];
   if (!items.length) return null;
-  const moduleStyle: React.CSSProperties = {
+  const moduleStyle: CSSProperties = {
     background: module.background || '#FFFFFF',
     padding: module.padding ?? 20,
     borderRadius: module.radius ?? 8,
