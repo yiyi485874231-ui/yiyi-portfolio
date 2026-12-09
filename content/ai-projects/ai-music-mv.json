@@ -213,7 +213,7 @@
           "spacing": "standard",
           "padding": 20,
           "radius": 8,
-          "layout": "outcome-row",
+          "layout": "outcome-grid",
           "items": [
             {
               "_block": "text",
