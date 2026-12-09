@@ -402,6 +402,31 @@ export function PortfolioWebsite() {
     };
   }, []);
   useEffect(() => {
+    const handleImageClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof HTMLImageElement)) return;
+      if (target.closest(".portfolio-image-lightbox")) return;
+      event.preventDefault();
+      event.stopPropagation();
+      setLightboxImage(target.currentSrc || target.src);
+    };
+    document.addEventListener("click", handleImageClick, true);
+    return () => document.removeEventListener("click", handleImageClick, true);
+  }, []);
+  useEffect(() => {
+    if (!lightboxImage) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLightboxImage(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [lightboxImage]);
+  useEffect(() => {
     if (!characterAction) return;
     const timer = window.setTimeout(() => setCharacterAction(null), 1700);
     return () => window.clearTimeout(timer);
@@ -419,6 +444,7 @@ export function PortfolioWebsite() {
     };
   }, [welcomeActive]);
   const [selected, setSelected] = useState<Work | null>(null);
+  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [activeVideo, setActiveVideo] = useState(0);
   const [activeOther, setActiveOther] = useState(0);
@@ -980,6 +1006,14 @@ export function PortfolioWebsite() {
           </svg>
           <div className="portfolio-welcome-greeting">Welcome!</div>
         </div>
+      </div>,
+      document.body
+    )}
+    {lightboxImage && createPortal(
+      <div className="portfolio-image-lightbox fixed inset-0 z-[10000] flex items-center justify-center bg-black/90 p-4 md:p-10" role="dialog" aria-modal="true" aria-label="图片放大预览" onClick={() => setLightboxImage(null)}>
+        <button type="button" className="absolute right-5 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-black/30 text-3xl text-white" aria-label="关闭图片预览" onClick={() => setLightboxImage(null)}>×</button>
+        <img src={lightboxImage} alt="作品图片放大预览" className="max-h-[88vh] max-w-[94vw] object-contain shadow-2xl" onClick={event => event.stopPropagation()} />
+        <span className="absolute bottom-5 left-1/2 -translate-x-1/2 text-xs text-white/70">点击空白处或按 Esc 关闭</span>
       </div>,
       document.body
     )}
