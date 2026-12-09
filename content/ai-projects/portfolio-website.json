@@ -1,27 +1,51 @@
 {
   "slug": "portfolio-website",
-  "number": "01",
   "title": "个人作品集网站设计与开发",
   "english": "PORTFOLIO WEBSITE",
+  "number": "01",
   "discipline": "AI 协同设计与开发",
   "summary": "从需求梳理、信息架构到页面实现，记录一次由人主导判断、AI 辅助落地的网站搭建实践。",
   "capability": "需求拆解 · 视觉判断 · AI 辅助开发",
   "sortOrder": 1,
   "sections": {
     "problem": {
-      "modules": []
-    },
-    "responsibilities": {
-      "modules": []
-    },
-    "aiContribution": {
-      "modules": []
-    },
-    "designDecisions": {
-      "modules": []
-    },
-    "outcome": {
-      "modules": []
+      "modules": [
+        {
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 16,
+          "radius": 8,
+          "items": [
+            {
+              "body": "### **让一份静态 PDF 作品集，变成可以持续更新的个人作品展示网站**\n\n原有作品集已经积累了较完整的内容，但 PDF 形式在内容导航、交互展示和后续更新上存在一定限制。招聘者需要通过翻阅文件了解作品，也不方便直接体验视频、动态内容等不同形式的创作成果。\n\n因此，我希望在保留原有作品内容与视觉风格的基础上，将作品集升级为网页版，让作品能够被更直观地浏览、分类和展示，同时为后续新增项目留出空间。",
+              "_block": "text"
+            }
+          ]
+        },
+        {
+          "background": "#FFFFFF",
+          "width": "full",
+          "moduleAlign": "center",
+          "spacing": "standard",
+          "padding": 12,
+          "radius": 8,
+          "items": [
+            {
+              "images": [
+                "/uploads/ai-projects/1.png",
+                "/uploads/ai-projects/2.png"
+              ],
+              "columns": "2",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "caption": "原 PDF 作品集页面展示，包含原有栏目结构与代表性视觉作品",
+              "_block": "images"
+            }
+          ]
+        }
+      ]
     }
   }
 }
