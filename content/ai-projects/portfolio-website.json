@@ -301,7 +301,10 @@
           "radius": 8,
           "items": [
             {
-              "images": [],
+              "images": [
+                "/uploads/ai-projects/4.png",
+                "/uploads/ai-projects/3.jpg"
+              ],
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
