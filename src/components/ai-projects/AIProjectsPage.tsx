@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react';
 
 type ContentItem =
   | { _block: 'text'; body?: string; fontSize?: number }
-  | { _block: 'images'; images?: string[]; columns?: string; imageRatio?: string; imageFit?: string; caption?: string };
+  | { _block: 'images'; images?: string[]; columns?: string; imageRatio?: string; imageFit?: string; caption?: string; layout?: string; imageLabels?: string[] };
 
 type Module = {
   title?: string;
@@ -154,7 +154,7 @@ function ContentModule({ module, onImageClick }: { module: Module; onImageClick:
   const widthClass = module.width === 'half' ? 'is-half' : module.width === 'third' ? 'is-third' : 'is-full';
 
   return (
-    <div className={`ai-content-module ${widthClass} ${module.spacing ? `space-${module.spacing}` : ''}`} style={moduleStyle}>
+    <div className={`ai-content-module ${widthClass} ${module.layout ? `layout-${module.layout}` : ''} ${module.spacing ? `space-${module.spacing}` : ''}`} style={moduleStyle}>
       {module.title && <h3 className="ai-module-title">{module.title}</h3>}
       <div className="ai-module-items">
         {items.map((item, index) => {
@@ -165,11 +165,12 @@ function ContentModule({ module, onImageClick }: { module: Module; onImageClick:
           if (!images.length) return null;
           return (
             <figure className="ai-image-group" key={index}>
-              <div className="ai-image-grid" style={{ gridTemplateColumns: `repeat(${Math.min(4, Math.max(1, Number(item.columns) || 1))}, minmax(0, 1fr))` }}>
+              <div className={`ai-image-grid ${item.layout ? `layout-${item.layout}` : ''}`} style={item.layout ? undefined : { gridTemplateColumns: `repeat(${Math.min(4, Math.max(1, Number(item.columns) || 1))}, minmax(0, 1fr))` }}>
                 {images.map((src, imageIndex) => (
                   <button className="ai-image-zoom-trigger" type="button" onClick={() => onImageClick(images, imageIndex)} aria-label={`放大查看项目展示图片 ${imageIndex + 1}`} key={src + imageIndex}>
                     <img src={src} alt={`项目展示图片 ${imageIndex + 1}`} style={{ objectFit: item.imageFit === 'cover' ? 'cover' : 'contain', aspectRatio: item.imageRatio === 'original' || !item.imageRatio ? 'auto' : item.imageRatio === 'landscape' ? '4 / 3' : item.imageRatio === 'square' ? '1 / 1' : '3 / 4' }} />
                     <span className="ai-image-zoom-hint" aria-hidden="true">↗ 点击放大</span>
+                    {item.imageLabels?.[imageIndex] && <span className="ai-image-label">{item.imageLabels[imageIndex]}</span>}
                   </button>
                 ))}
               </div>
