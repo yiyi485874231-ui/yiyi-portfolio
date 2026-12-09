@@ -106,6 +106,65 @@
           ]
         }
       ]
+    },
+    "aiContribution": {
+      "modules": [
+        {
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 20,
+          "radius": 8,
+          "items": [
+            {
+              "_block": "text",
+              "fontSize": 14,
+              "body": "AI 参与了网站建设的多个环节，从前期方案梳理到页面开发、功能实现与问题排查，为项目落地提供分析、代码生成和迭代支持。"
+            },
+            {
+              "_block": "text",
+              "fontSize": 24,
+              "body": "### **需求梳理**"
+            },
+            {
+              "_block": "text",
+              "fontSize": 14,
+              "body": "协助讨论网站改版方案，梳理栏目结构、页面内容及功能需求，整理项目实施思路。"
+            },
+            {
+              "_block": "text",
+              "fontSize": 24,
+              "body": "### **页面开发**"
+            },
+            {
+              "_block": "text",
+              "fontSize": 14,
+              "body": "根据确定的页面方案，生成 React 组件代码，编写和调整 CSS 样式，完成页面布局与视觉效果搭建。"
+            },
+            {
+              "_block": "text",
+              "fontSize": 24,
+              "body": "### **功能实现**"
+            },
+            {
+              "_block": "text",
+              "fontSize": 14,
+              "body": "协助设计 CMS 内容管理结构，配置项目管理字段，实现文字模块、字号等内容的后台编辑功能。"
+            },
+            {
+              "_block": "text",
+              "fontSize": 24,
+              "body": "### **问题排查**"
+            },
+            {
+              "_block": "text",
+              "fontSize": 14,
+              "body": "分析页面布局、文字层级及功能异常，定位相关代码问题，提供修改方案并协助完成迭代与部署验证。"
+            }
+          ]
+        }
+      ]
     }
   }
 }
