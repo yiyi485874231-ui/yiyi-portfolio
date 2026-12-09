@@ -4,24 +4,240 @@
   "title": "AI 音乐 MV 创作",
   "english": "AI MUSIC VIDEO",
   "discipline": "AI 音乐与视听内容制作",
-  "summary": "结合 AI 音乐生成、视觉素材与视频剪辑，复盘一次完整的个人视听创作。",
-  "capability": "AI 音乐 · 视听策划 · 视频剪辑",
+  "summary": "从主题构思、AI 音乐与歌词生成，到动漫风格画面制作和后期剪辑，完成一支完整的 AI 音乐 MV。",
+  "capability": "创意策划 · 多模态生成 · 视频剪辑",
   "sortOrder": 3,
   "sections": {
     "problem": {
-      "modules": []
+      "modules": [
+        {
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 20,
+          "radius": 8,
+          "items": [
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **在当时的 AI 视频生成条件下，完成一支有主题、有画面表达的音乐 MV**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "这是一次大学课程作业，需要独立完成一支 AI 生成音乐 MV。创作初期需要同时解决音乐、歌词、画面和视频制作等环节，而当时的视频生成模型在真人形象表现和连续画面控制上仍有不少限制。\\n\\n因此，我选择动漫风格作为整支 MV 的视觉方向，并围绕确定的主题组织音乐、歌词与画面构思，尝试用当时可用的 AI 工具完成从创意到成片的视听创作。"
+            }
+          ]
+        }
+      ]
     },
     "responsibilities": {
-      "modules": []
+      "modules": [
+        {
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 20,
+          "radius": 8,
+          "items": [
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **主题方向与创意策划**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "确定 MV 的主题、内容方向与整体情绪基调，规划音乐和画面需要共同表达的核心内容。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **音乐与歌词方向设定**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "根据主题提出音乐风格与歌词表达方向，使用 AI 生成音乐及歌词，并对生成内容进行选择。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **场景构思与镜头设计**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "围绕音乐情绪构思 MV 的场景、画面内容与镜头运动，提前规划不同画面之间的衔接关系，并据此整理视频生成思路。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **视频生成与后期剪辑**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "借助 AI 生成 MV 视频画面，再使用剪映进行后期剪辑与整理，完成最终成片。"
+            }
+          ]
+        }
+      ]
     },
     "aiContribution": {
-      "modules": []
+      "modules": [
+        {
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 20,
+          "radius": 8,
+          "items": [
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **AI 音乐生成**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "根据设定的主题与音乐方向生成歌曲，为 MV 提供基础音频素材。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **AI 歌词生成**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "围绕创作主题生成歌词内容，辅助完成歌曲的文字表达。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **AI 视频画面生成**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "根据构思的动漫风格场景与镜头内容生成视频画面，将前期创意转化为可剪辑的动态素材。"
+            }
+          ]
+        }
+      ]
     },
     "designDecisions": {
-      "modules": []
+      "modules": [
+        {
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 20,
+          "radius": 8,
+          "items": [
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **根据模型能力，选择动漫风格作为视觉方向**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "项目制作时，AI 视频模型对真人形象和连续动作的控制还不够稳定。相比之下，动漫风格更适合当时的生成条件，因此将其确定为整支 MV 的主要视觉形式。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "**设计判断：**创作方向需要结合工具的实际能力，选择更容易稳定呈现、也符合主题表达的视觉方案。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **先确定主题与音乐情绪，再组织画面**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "先明确作品想表达的主题和歌曲的情绪，再围绕音乐内容构思场景与镜头，避免画面只是彼此独立的生成片段。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "**设计判断：**音乐、歌词与视觉内容需要围绕同一创作方向展开，让画面能够回应音乐，而不是简单叠加素材。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **通过场景与镜头构思，建立 MV 的画面变化**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "在生成视频前先构思场景内容和镜头运动，并考虑不同画面之间的变化与衔接，为视频生成提供相对明确的画面目标。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "**设计判断：**AI 负责生成画面素材，镜头如何呈现、场景如何安排，仍需要由创作者提前规划。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **利用后期剪辑整合生成内容**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "将 AI 生成的视频素材导入剪映进行剪辑与整理，使音乐、画面和镜头片段形成完整的 MV。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "**设计判断：**生成素材并不等于最终作品，后期剪辑是组织节奏、连接画面和完成表达的重要环节。"
+            }
+          ]
+        }
+      ]
     },
     "outcome": {
-      "modules": []
+      "modules": [
+        {
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 20,
+          "radius": 8,
+          "layout": "outcome-grid",
+          "items": [
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **完成一支动漫风格 AI 音乐 MV**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **实现音乐、歌词与视频画面的 AI 生成**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **完成从主题构思到视频剪辑的创作流程**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **积累多模态 AI 内容制作实践经验**"
+            }
+          ]
+        }
+      ]
     }
   }
 }
