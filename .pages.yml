@@ -599,6 +599,7 @@ components:
           - name: items
             label: 内容项（文字 / 图片组，可排序）
             type: block
+            list: true
             list:
               max: 40
               collapsible:
