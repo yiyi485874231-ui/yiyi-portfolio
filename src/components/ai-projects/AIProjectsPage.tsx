@@ -212,7 +212,7 @@ function Detail({ project }: { project: Project }) {
         {caseSections.map((section) => {
           const modules = project.sections?.[section.key]?.modules ?? [];
           return (
-            <article className="ai-case-section" key={section.number}>
+            <article className={`ai-case-section ai-case-section-${section.key}`} key={section.number}>
               <div className="ai-case-number">{section.number}</div>
               <div className="ai-case-section-title"><span>{section.en}</span><h2>{section.title}</h2></div>
               <div className="ai-case-section-content">
