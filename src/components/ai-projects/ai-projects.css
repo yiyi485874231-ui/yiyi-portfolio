@@ -125,7 +125,7 @@
 .ai-case-section { display: grid; grid-template-columns: 54px 1fr 1.1fr; gap: 22px; align-items: start; padding: 28px 0; border-top: 1px solid #e2ded6; }
 .ai-case-number { padding-top: 4px; }
 .ai-case-section-title > span { font-size: 9px; }
-.ai-case-section-title h2 { margin: 8px 0 0; font-size: 23px; font-weight: 520; letter-spacing: -.035em; }
+.ai-case-section-title h2 { margin: 8px 0 0; font-size: 30px; font-weight: 520; letter-spacing: -.035em; }
 .ai-case-section > p { margin: 2px 0 0; color: #77746d; font-size: 13px; line-height: 1.8; }
 .ai-evidence-placeholder { grid-column: 2 / -1; min-height: 92px; display: flex; align-items: center; justify-content: center; margin-top: 4px; border: 1px dashed #d5d0c7; color: #aaa59b; font-size: 11px; letter-spacing: .08em; }
 .ai-five-questions { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 62px 0 76px; border-top: 1px solid #dcd8d0; }
