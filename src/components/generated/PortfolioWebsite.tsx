@@ -342,6 +342,7 @@ function SectionHeading({
 export function PortfolioWebsite() {
   const [active, setActive] = useState("首页");
   const [guideSection, setGuideSection] = useState<string | null>(null);
+  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
   const guideCopy: Record<string, { title: string; speech: string; desktopSpeech: string }> = {
     "运营": { title: "内容运营与策划", speech: "上下滑动浏览作品卡片，点击卡片查看详情", desktopSpeech: "浏览作品卡片，点击卡片查看项目详情" },
     "视频": { title: "视频与 AI 创作", speech: "拨动弧线切换作品，点击卡片查看作品", desktopSpeech: "滚动页面或点击左侧刻盘标题切换作品，点击封面查看详情" },
@@ -444,7 +445,6 @@ export function PortfolioWebsite() {
     };
   }, [welcomeActive]);
   const [selected, setSelected] = useState<Work | null>(null);
-  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [activeVideo, setActiveVideo] = useState(0);
   const [activeOther, setActiveOther] = useState(0);
