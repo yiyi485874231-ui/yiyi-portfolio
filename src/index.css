@@ -179,3 +179,8 @@ img.broken-image-fallback {
     opacity: 1;
   }
 }
+
+
+/* Click-to-zoom affordance for standalone portfolio images only */
+main img:not(button img):not(a img) { cursor: zoom-in; }
+main img:not(button img):not(a img):hover { filter: brightness(.97); }
