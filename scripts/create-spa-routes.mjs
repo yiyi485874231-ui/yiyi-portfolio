@@ -5,7 +5,7 @@ const source = join('dist', 'index.html');
 const routes = [
   'ai-projects',
   'ai-projects/portfolio-website',
-  'ai-projects/virtual-character',
+  'ai-projects/ai-virtual-character',
   'ai-projects/ai-music-mv',
 ];
 
