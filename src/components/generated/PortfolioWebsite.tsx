@@ -405,7 +405,7 @@ export function PortfolioWebsite() {
     const handleImageClick = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof HTMLImageElement)) return;
-      if (target.closest(".portfolio-image-lightbox")) return;
+      if (target.closest("button, a, video, iframe, .portfolio-image-lightbox")) return;
       event.preventDefault();
       event.stopPropagation();
       setLightboxImage(target.currentSrc || target.src);
