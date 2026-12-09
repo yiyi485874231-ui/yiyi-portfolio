@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 
 type ContentItem =
-  | { _block: 'text'; body?: string }
+  | { _block: 'text'; body?: string; fontSize?: number }
   | { _block: 'images'; images?: string[]; columns?: string; imageRatio?: string; imageFit?: string; caption?: string };
 
 type Module = {
@@ -128,7 +128,7 @@ function InlineText({ text }: { text: string }) {
 
 function RichText({ body }: { body: string }) {
   return (
-    <div className="ai-rich-text">
+    <div className="ai-rich-text" style={fontSize ? { "--ai-text-size": `${fontSize}px` } as CSSProperties : undefined}>
       {body.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => {
         const trimmed = paragraph.trim();
         if (trimmed.startsWith('### ')) {
@@ -157,7 +157,7 @@ function ContentModule({ module, onImageClick }: { module: Module; onImageClick:
       <div className="ai-module-items">
         {items.map((item, index) => {
           if (item._block === 'text') {
-            return item.body ? <RichText body={item.body} key={index} /> : null;
+            return item.body ? <RichText body={item.body} fontSize={item.fontSize} key={index} /> : null;
           }
           const images = (item.images ?? []).filter(Boolean);
           if (!images.length) return null;
