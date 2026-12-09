@@ -54,7 +54,7 @@
           "width": "full",
           "moduleAlign": "left",
           "spacing": "standard",
-          "padding": 16,
+          "padding": 20,
           "radius": 8,
           "items": [
             {
