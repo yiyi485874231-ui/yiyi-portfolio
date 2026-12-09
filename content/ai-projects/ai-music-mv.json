@@ -1,0 +1,27 @@
+{
+  "slug": "ai-music-mv",
+  "number": "03",
+  "title": "AI 音乐 MV 创作",
+  "english": "AI MUSIC VIDEO",
+  "discipline": "AI 音乐与视听内容制作",
+  "summary": "结合 AI 音乐生成、视觉素材与视频剪辑，复盘一次完整的个人视听创作。",
+  "capability": "AI 音乐 · 视听策划 · 视频剪辑",
+  "sortOrder": 3,
+  "sections": {
+    "problem": {
+      "modules": []
+    },
+    "responsibilities": {
+      "modules": []
+    },
+    "aiContribution": {
+      "modules": []
+    },
+    "designDecisions": {
+      "modules": []
+    },
+    "outcome": {
+      "modules": []
+    }
+  }
+}
