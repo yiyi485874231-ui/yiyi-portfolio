@@ -672,12 +672,14 @@ export function PortfolioWebsite() {
         <button onClick={() => go("首页")} className="font-semibold tracking-[.14em] text-xs md:text-sm whitespace-nowrap">TANG YI DAN<span className="text-stone-400">.</span></button>
         <nav className="hidden lg:flex items-center gap-6">
           {["首页", "运营", "视频", "视觉", "其他", "关于我"].map(n => <button key={n} onClick={() => go(n)} className={"text-sm transition-colors " + (active === n ? "text-stone-950" : "text-stone-400 hover:text-stone-800")}>{n === "运营" ? "内容运营" : n === "视频" ? "视频与 AI" : n === "视觉" ? "视觉设计" : n === "其他" ? "其他作品" : n}</button>)}
+          <a href="/ai-projects" className="text-sm font-medium text-stone-700 hover:text-stone-950 border-l border-stone-300 pl-6 transition-colors">AI 实践案例</a>
         </nav>
         <button onClick={() => setMobileMenu(!mobileMenu)} className="lg:hidden border border-stone-300 rounded-full px-3 py-2 text-xs">{mobileMenu ? "收起" : "菜单"}</button>
         <button onClick={() => go("关于我")} className="hidden sm:block text-xs tracking-wider border border-stone-300 rounded-full px-4 py-2 hover:bg-stone-900 hover:text-white transition">联系 / 关于</button>
       </div>
       {mobileMenu && <nav className="lg:hidden border-t border-stone-200 px-5 py-3 grid grid-cols-3 gap-2 bg-[#faf9f6]">
         {["首页", "运营", "视频", "视觉", "其他", "关于我"].map(n => <button key={n} onClick={() => go(n)} className="text-sm py-2 text-stone-600">{n === "运营" ? "内容运营" : n === "视频" ? "视频与AI" : n === "视觉" ? "视觉设计" : n === "其他" ? "其他作品" : n}</button>)}
+        <a href="/ai-projects" className="text-sm py-2 text-stone-900 font-semibold">AI 实践案例</a>
       </nav>}
     </header>
 
