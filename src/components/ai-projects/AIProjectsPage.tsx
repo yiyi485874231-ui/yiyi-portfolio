@@ -119,22 +119,24 @@ function Overview() {
 }
 
 function InlineText({ text }: { text: string }) {
-  return <>{text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
-    part.startsWith('**') && part.endsWith('**')
-      ? <strong key={index}>{part.slice(2, -2)}</strong>
-      : part
-  )}</>;
+  const tokens = text.split(/(\\*\\*[^*]+\\*\\*|\\*[^*]+\\*|<u>.*?<\\/u>)/g);
+  return <>{tokens.map((part, index) => {
+    if (part.startsWith('**') && part.endsWith('**')) return <strong key={index}>{part.slice(2, -2)}</strong>;
+    if (part.startsWith('*') && part.endsWith('*')) return <em key={index}>{part.slice(1, -1)}</em>;
+    if (part.startsWith('<u>') && part.endsWith('</u>')) return <u key={index}>{part.slice(3, -4)}</u>;
+    return part;
+  })}</>;
 }
 
-function RichText({ body }: { body: string }) {
+function RichText({ body, fontSize }: { body: string; fontSize?: number }) {
   return (
     <div className="ai-rich-text" style={fontSize ? { "--ai-text-size": `${fontSize}px` } as CSSProperties : undefined}>
-      {body.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => {
+      {body.split(/\\n\\s*\\n/).filter(Boolean).map((paragraph, index) => {
         const trimmed = paragraph.trim();
         if (trimmed.startsWith('### ')) {
-          return <h3 key={index}><InlineText text={trimmed.slice(4).replace(/^\*\*(.*)\*\*$/, '$1')} /></h3>;
+          return <h3 key={index}><InlineText text={trimmed.slice(4)} /></h3>;
         }
-        return <p key={index}><InlineText text={trimmed.replace(/\n/g, ' ')} /></p>;
+        return <p key={index}><InlineText text={trimmed.replace(/\\n/g, ' ')} /></p>;
       })}
     </div>
   );
