@@ -214,18 +214,6 @@
   .ai-lightbox-close { top: -38px; right: 0; }
 }
 
-/* Responsibilities: clear title-description hierarchy */
-.ai-case-section-responsibilities .ai-rich-text h3 {
-  margin: 0 0 4px;
-  font-size: 16px;
-  line-height: 1.5;
-  font-weight: 600;
-  letter-spacing: -.015em;
-}
-.ai-case-section-responsibilities .ai-rich-text p {
-  margin: 0 0 16px;
-  color: #77746d;
-  font-size: 13px;
-  line-height: 1.8;
-}
-.ai-case-section-responsibilities .ai-rich-text p:last-child { margin-bottom: 0; }
+/* Responsibilities: keep the existing module style; adjust typography only */
+.ai-case-section-responsibilities .ai-rich-text h3 { font-size: 16px; }
+.ai-case-section-responsibilities .ai-rich-text p { font-size: 13px; }
