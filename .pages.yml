@@ -620,6 +620,19 @@ components:
                   - name: body
                     label: 文字内容
                     type: rich-text
+                  - name: fontSize
+                    label: 字号（像素）
+                    type: select
+                    options:
+                      values:
+                        - { label: 默认 14px, value: 14 }
+                        - { label: 12px, value: 12 }
+                        - { label: 13px, value: 13 }
+                        - { label: 16px, value: 16 }
+                        - { label: 18px, value: 18 }
+                        - { label: 20px, value: 20 }
+                        - { label: 24px, value: 24 }
+                        - { label: 28px, value: 28 }
               - name: images
                 label: 图片组
                 fields:
