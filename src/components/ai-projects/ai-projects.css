@@ -172,7 +172,7 @@
 .ai-module-title { margin: 0 0 14px; color: #292a27; font-size: 18px; font-weight: 550; }
 .ai-module-items { display: flex; flex-direction: column; gap: 18px; }
 .ai-rich-text { color: #5f5e58; font-size: var(--ai-text-size, 14px); line-height: 2; }
-.ai-rich-text h3 { margin: 0 0 14px; color: #292a27; font-size: clamp(20px, 2.3vw, 27px); line-height: 1.5; font-weight: 600; letter-spacing: -.025em; }
+.ai-rich-text h3 { margin: 0 0 14px; color: #292a27; font-size: var(--ai-text-size, clamp(20px, 2.3vw, 27px)); line-height: 1.5; font-weight: 600; letter-spacing: -.025em; }
 .ai-rich-text p { margin: 0 0 12px; }
 .ai-rich-text p:last-child { margin-bottom: 0; }
 .ai-rich-text strong { color: #292a27; font-weight: 650; }
@@ -220,7 +220,7 @@
 .ai-case-section-responsibilities .ai-rich-text h3 {
   margin: 0 0 3px;
   color: #292a27;
-  font-size: 18px;
+  font-size: var(--ai-text-size, 18px);
   line-height: 1.5;
   font-weight: 600;
   letter-spacing: -.02em;
