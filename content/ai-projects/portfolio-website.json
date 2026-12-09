@@ -1,0 +1,27 @@
+{
+  "slug": "portfolio-website",
+  "number": "01",
+  "title": "个人作品集网站设计与开发",
+  "english": "PORTFOLIO WEBSITE",
+  "discipline": "AI 协同设计与开发",
+  "summary": "从需求梳理、信息架构到页面实现，记录一次由人主导判断、AI 辅助落地的网站搭建实践。",
+  "capability": "需求拆解 · 视觉判断 · AI 辅助开发",
+  "sortOrder": 1,
+  "sections": {
+    "problem": {
+      "modules": []
+    },
+    "responsibilities": {
+      "modules": []
+    },
+    "aiContribution": {
+      "modules": []
+    },
+    "designDecisions": {
+      "modules": []
+    },
+    "outcome": {
+      "modules": []
+    }
+  }
+}
