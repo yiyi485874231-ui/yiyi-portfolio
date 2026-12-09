@@ -1,4 +1,5 @@
 import './ai-projects.css';
+import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 
 type ContentItem =
@@ -139,7 +140,7 @@ function RichText({ body }: { body: string }) {
   );
 }
 
-function ContentModule({ module }: { module: Module }) {
+function ContentModule({ module, onImageClick }: { module: Module; onImageClick: (images: string[], index: number) => void }) {
   const items = module.items ?? [];
   if (!items.length) return null;
   const moduleStyle: CSSProperties = {
@@ -164,12 +165,10 @@ function ContentModule({ module }: { module: Module }) {
             <figure className="ai-image-group" key={index}>
               <div className="ai-image-grid" style={{ gridTemplateColumns: `repeat(${Math.min(4, Math.max(1, Number(item.columns) || 1))}, minmax(0, 1fr))` }}>
                 {images.map((src, imageIndex) => (
-                  <img
-                    src={src}
-                    alt={`项目展示图片 ${imageIndex + 1}`}
-                    key={src + imageIndex}
-                    style={{ objectFit: item.imageFit === 'cover' ? 'cover' : 'contain', aspectRatio: item.imageRatio === 'original' || !item.imageRatio ? 'auto' : item.imageRatio === 'landscape' ? '4 / 3' : item.imageRatio === 'square' ? '1 / 1' : '3 / 4' }}
-                  />
+                  <button className="ai-image-zoom-trigger" type="button" onClick={() => onImageClick(images, imageIndex)} aria-label={`放大查看项目展示图片 ${imageIndex + 1}`} key={src + imageIndex}>
+                    <img src={src} alt={`项目展示图片 ${imageIndex + 1}`} style={{ objectFit: item.imageFit === 'cover' ? 'cover' : 'contain', aspectRatio: item.imageRatio === 'original' || !item.imageRatio ? 'auto' : item.imageRatio === 'landscape' ? '4 / 3' : item.imageRatio === 'square' ? '1 / 1' : '3 / 4' }} />
+                    <span className="ai-image-zoom-hint" aria-hidden="true">↗ 点击放大</span>
+                  </button>
                 ))}
               </div>
               {item.caption && <figcaption>{item.caption}</figcaption>}
@@ -182,6 +181,19 @@ function ContentModule({ module }: { module: Module }) {
 }
 
 function Detail({ project }: { project: Project }) {
+  const [lightbox, setLightbox] = useState<{ images: string[]; index: number } | null>(null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLightbox(null);
+      if (event.key === 'ArrowRight') setLightbox((current) => current ? { ...current, index: (current.index + 1) % current.images.length } : null);
+      if (event.key === 'ArrowLeft') setLightbox((current) => current ? { ...current, index: (current.index - 1 + current.images.length) % current.images.length } : null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightbox]);
+
   return (
     <main className="ai-page ai-detail-page">
       <Header detail />
@@ -204,13 +216,24 @@ function Detail({ project }: { project: Project }) {
               <div className="ai-case-number">{section.number}</div>
               <div className="ai-case-section-title"><span>{section.en}</span><h2>{section.title}</h2></div>
               <div className="ai-case-section-content">
-                {modules.length ? modules.map((module, index) => <ContentModule module={module} key={index} />) : <div className="ai-evidence-placeholder">内容整理中</div>}
+                {modules.length ? modules.map((module, index) => <ContentModule module={module} onImageClick={(images, imageIndex) => setLightbox({ images, index: imageIndex })} key={index} />) : <div className="ai-evidence-placeholder">内容整理中</div>}
               </div>
             </article>
           );
         })}
       </section>
       <footer className="ai-footer"><a href="/ai-projects">← ALL CASE STUDIES</a><a href="/">BACK TO HOME ↑</a></footer>
+      {lightbox && (
+        <div className="ai-lightbox" role="presentation" onClick={() => setLightbox(null)}>
+          <div className="ai-lightbox-dialog" role="dialog" aria-modal="true" aria-label="图片放大预览" onClick={(event) => event.stopPropagation()}>
+            <button className="ai-lightbox-close" type="button" onClick={() => setLightbox(null)} aria-label="关闭图片预览">×</button>
+            {lightbox.images.length > 1 && <button className="ai-lightbox-nav ai-lightbox-prev" type="button" onClick={() => setLightbox((current) => current ? { ...current, index: (current.index - 1 + current.images.length) % current.images.length } : null)} aria-label="上一张">‹</button>}
+            <img src={lightbox.images[lightbox.index]} alt={`项目展示图片 ${lightbox.index + 1}`} />
+            {lightbox.images.length > 1 && <button className="ai-lightbox-nav ai-lightbox-next" type="button" onClick={() => setLightbox((current) => current ? { ...current, index: (current.index + 1) % current.images.length } : null)} aria-label="下一张">›</button>}
+            <div className="ai-lightbox-count">{lightbox.index + 1} / {lightbox.images.length} · 点击空白处或按 Esc 关闭</div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
