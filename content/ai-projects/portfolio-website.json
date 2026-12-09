@@ -20,7 +20,7 @@
           "items": [
             {
               "_block": "text",
-              "fontSize": 20,
+              "fontSize": 24,
               "body": "### **让一份静态 PDF 作品集，变成可以持续更新的个人作品展示网站**"
             },
             {
@@ -65,7 +65,7 @@
           "items": [
             {
               "_block": "text",
-              "fontSize": 20,
+              "fontSize": 24,
               "body": "### **需求分析与项目规划**"
             },
             {
@@ -75,7 +75,7 @@
             },
             {
               "_block": "text",
-              "fontSize": 20,
+              "fontSize": 24,
               "body": "### **页面设计与内容组织**"
             },
             {
@@ -85,7 +85,7 @@
             },
             {
               "_block": "text",
-              "fontSize": 20,
+              "fontSize": 24,
               "body": "### **AI 协作与功能开发**"
             },
             {
@@ -95,7 +95,7 @@
             },
             {
               "_block": "text",
-              "fontSize": 20,
+              "fontSize": 24,
               "body": "### **测试迭代与上线管理**"
             },
             {
