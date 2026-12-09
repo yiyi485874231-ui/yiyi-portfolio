@@ -1,5 +1,24 @@
 import './ai-projects.css';
 
+type ContentItem =
+  | { _block: 'text'; body?: string }
+  | { _block: 'images'; images?: string[]; columns?: string; imageRatio?: string; imageFit?: string; caption?: string };
+
+type Module = {
+  title?: string;
+  background?: string;
+  width?: string;
+  moduleAlign?: string;
+  spacing?: string;
+  size?: string;
+  height?: number;
+  padding?: number;
+  radius?: number;
+  layout?: string;
+  items?: ContentItem[];
+};
+
+type CaseSection = { modules?: Module[] };
 type Project = {
   slug: string;
   number: string;
@@ -8,48 +27,31 @@ type Project = {
   discipline: string;
   summary: string;
   capability: string;
-  focus: string;
+  sortOrder?: number;
+  sections?: {
+    problem?: CaseSection;
+    responsibilities?: CaseSection;
+    aiContribution?: CaseSection;
+    designDecisions?: CaseSection;
+    outcome?: CaseSection;
+  };
 };
 
-const projects: Project[] = [
-  {
-    slug: 'portfolio-website',
-    number: '01',
-    title: '个人作品集网站设计与开发',
-    english: 'PORTFOLIO WEBSITE',
-    discipline: 'AI 协同设计与开发',
-    summary: '从需求梳理、信息架构到页面实现，记录一次由人主导判断、AI 辅助落地的网站搭建实践。',
-    capability: '需求拆解 · 视觉判断 · AI 辅助开发',
-    focus: '重点呈现人如何提出需求、判断方案、检查结果并推动迭代'
-  },
-  {
-    slug: 'virtual-character',
-    number: '02',
-    title: 'AI 虚拟人物创作',
-    english: 'VIRTUAL CHARACTER',
-    discipline: 'AI 生成与视觉控制',
-    summary: '围绕角色设定与视觉一致性，记录从人物设定、提示词测试到生成结果筛选的创作过程。',
-    capability: '角色设定 · 提示词迭代 · 一致性控制',
-    focus: '重点呈现如何建立角色锚点，并通过筛选与迭代控制生成结果'
-  },
-  {
-    slug: 'ai-music-mv',
-    number: '03',
-    title: 'AI 音乐 MV 创作',
-    english: 'AI MUSIC VIDEO',
-    discipline: 'AI 音乐与视听内容制作',
-    summary: '结合 AI 音乐生成、视觉素材与视频剪辑，复盘一次完整的个人视听创作。',
-    capability: 'AI 音乐 · 视听策划 · 视频剪辑',
-    focus: '原始过程材料待进一步整理；后续会明确区分当时素材与事后复盘'
-  }
-];
+const projectFiles = import.meta.glob('../../../content/ai-projects/*.json', {
+  eager: true,
+  import: 'default'
+}) as Record<string, Project>;
 
-const caseSections = [
-  { number: '01', title: '解决了什么问题', en: 'PROBLEM SOLVED' },
-  { number: '02', title: '我负责什么', en: 'MY RESPONSIBILITIES' },
-  { number: '03', title: 'AI 参与了哪些环节', en: 'AI CONTRIBUTION' },
-  { number: '04', title: '关键设计判断', en: 'KEY DESIGN DECISIONS' },
-  { number: '05', title: '最终结果', en: 'FINAL OUTCOME' }
+const projects: Project[] = Object.values(projectFiles)
+  .filter((project) => project && project.slug)
+  .sort((a, b) => (a.sortOrder ?? 99) - (b.sortOrder ?? 99));
+
+const caseSections: { key: keyof NonNullable<Project['sections']>; number: string; title: string; en: string }[] = [
+  { key: 'problem', number: '01', title: '解决了什么问题', en: 'PROBLEM SOLVED' },
+  { key: 'responsibilities', number: '02', title: '我负责什么', en: 'MY RESPONSIBILITIES' },
+  { key: 'aiContribution', number: '03', title: 'AI 参与了哪些环节', en: 'AI CONTRIBUTION' },
+  { key: 'designDecisions', number: '04', title: '关键设计判断', en: 'KEY DESIGN DECISIONS' },
+  { key: 'outcome', number: '05', title: '最终结果', en: 'FINAL OUTCOME' }
 ];
 
 function Header({ detail = false }: { detail?: boolean }) {
@@ -81,7 +83,7 @@ function Overview() {
             <span>不只展示结果，也展示结果是如何被做出来的。</span>
           </div>
         </div>
-        <div className="ai-hero-bottom"><span>03 SELECTED PROJECTS</span><span>SCROLL TO EXPLORE ↓</span></div>
+        <div className="ai-hero-bottom"><span>{String(projects.length).padStart(2, '0')} SELECTED PROJECTS</span><span>SCROLL TO EXPLORE ↓</span></div>
       </section>
 
       <section className="ai-project-list" aria-label="AI 项目列表">
@@ -114,6 +116,70 @@ function Overview() {
   );
 }
 
+function InlineText({ text }: { text: string }) {
+  return <>{text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+    part.startsWith('**') && part.endsWith('**')
+      ? <strong key={index}>{part.slice(2, -2)}</strong>
+      : part
+  )}</>;
+}
+
+function RichText({ body }: { body: string }) {
+  return (
+    <div className="ai-rich-text">
+      {body.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => {
+        const trimmed = paragraph.trim();
+        if (trimmed.startsWith('### ')) {
+          return <h3 key={index}><InlineText text={trimmed.slice(4).replace(/^\*\*(.*)\*\*$/, '$1')} /></h3>;
+        }
+        return <p key={index}><InlineText text={trimmed.replace(/\n/g, ' ')} /></p>;
+      })}
+    </div>
+  );
+}
+
+function ContentModule({ module }: { module: Module }) {
+  const items = module.items ?? [];
+  if (!items.length) return null;
+  const moduleStyle: React.CSSProperties = {
+    background: module.background || '#FFFFFF',
+    padding: module.padding ?? 20,
+    borderRadius: module.radius ?? 8,
+    minHeight: module.height || undefined
+  };
+  const widthClass = module.width === 'half' ? 'is-half' : module.width === 'third' ? 'is-third' : 'is-full';
+
+  return (
+    <div className={`ai-content-module ${widthClass} ${module.spacing ? `space-${module.spacing}` : ''}`} style={moduleStyle}>
+      {module.title && <h3 className="ai-module-title">{module.title}</h3>}
+      <div className="ai-module-items">
+        {items.map((item, index) => {
+          if (item._block === 'text') {
+            return item.body ? <RichText body={item.body} key={index} /> : null;
+          }
+          const images = (item.images ?? []).filter(Boolean);
+          if (!images.length) return null;
+          return (
+            <figure className="ai-image-group" key={index}>
+              <div className="ai-image-grid" style={{ gridTemplateColumns: `repeat(${Math.min(4, Math.max(1, Number(item.columns) || 1))}, minmax(0, 1fr))` }}>
+                {images.map((src, imageIndex) => (
+                  <img
+                    src={src}
+                    alt={`项目展示图片 ${imageIndex + 1}`}
+                    key={src + imageIndex}
+                    style={{ objectFit: item.imageFit === 'cover' ? 'cover' : 'contain', aspectRatio: item.imageRatio === 'original' || !item.imageRatio ? 'auto' : item.imageRatio === 'landscape' ? '4 / 3' : item.imageRatio === 'square' ? '1 / 1' : '3 / 4' }}
+                  />
+                ))}
+              </div>
+              {item.caption && <figcaption>{item.caption}</figcaption>}
+            </figure>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function Detail({ project }: { project: Project }) {
   return (
     <main className="ai-page ai-detail-page">
@@ -121,16 +187,27 @@ function Detail({ project }: { project: Project }) {
       <section className="ai-detail-hero">
         <div className="ai-eyebrow"><span>CASE STUDY {project.number}</span><i /> {project.english}</div>
         <h1>{project.title}</h1>
+        {project.summary && <p className="ai-detail-intro">{project.summary}</p>}
+        <div className="ai-detail-meta">
+          <div><span>PROJECT TYPE</span><strong>{project.discipline}</strong></div>
+          <div><span>CORE CAPABILITIES</span><strong>{project.capability}</strong></div>
+          <div><span>CASE STUDY</span><strong>{project.number} / 03</strong></div>
+        </div>
       </section>
 
       <section className="ai-case-outline" aria-label="项目案例内容">
-        {caseSections.map((section) => (
-          <article className="ai-case-section" key={section.number}>
-            <div className="ai-case-number">{section.number}</div>
-            <div className="ai-case-section-title"><span>{section.en}</span><h2>{section.title}</h2></div>
-            <div className="ai-evidence-placeholder">内容待梳理</div>
-          </article>
-        ))}
+        {caseSections.map((section) => {
+          const modules = project.sections?.[section.key]?.modules ?? [];
+          return (
+            <article className="ai-case-section" key={section.number}>
+              <div className="ai-case-number">{section.number}</div>
+              <div className="ai-case-section-title"><span>{section.en}</span><h2>{section.title}</h2></div>
+              <div className="ai-case-section-content">
+                {modules.length ? modules.map((module, index) => <ContentModule module={module} key={index} />) : <div className="ai-evidence-placeholder">内容整理中</div>}
+              </div>
+            </article>
+          );
+        })}
       </section>
       <footer className="ai-footer"><a href="/ai-projects">← ALL CASE STUDIES</a><a href="/">BACK TO HOME ↑</a></footer>
     </main>
