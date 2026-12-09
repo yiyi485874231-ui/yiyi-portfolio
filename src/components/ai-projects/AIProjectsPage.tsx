@@ -45,11 +45,11 @@ const projects: Project[] = [
 ];
 
 const caseSections = [
-  { number: '01', title: '项目背景', en: 'PROJECT CONTEXT', note: '说明项目从哪里来、当时的目标与限制条件' },
-  { number: '02', title: '问题与目标', en: 'PROBLEM TO SOLVE', note: '具体要解决什么问题，为什么值得做' },
-  { number: '03', title: 'AI 协作过程', en: 'HUMAN × AI WORKFLOW', note: '呈现输入、AI 产出、人的判断与下一轮调整' },
-  { number: '04', title: '关键设计判断', en: 'DESIGN DECISIONS', note: '说明哪些地方由自己做判断，为什么这样选择' },
-  { number: '05', title: '结果与复盘', en: 'OUTCOME & REFLECTION', note: '展示最终成果、可验证结果，以及下一步优化方向' }
+  { number: '01', title: '解决了什么问题', en: 'PROBLEM SOLVED' },
+  { number: '02', title: '我负责什么', en: 'MY RESPONSIBILITIES' },
+  { number: '03', title: 'AI 参与了哪些环节', en: 'AI CONTRIBUTION' },
+  { number: '04', title: '关键设计判断', en: 'KEY DESIGN DECISIONS' },
+  { number: '05', title: '最终结果', en: 'FINAL OUTCOME' }
 ];
 
 function Header({ detail = false }: { detail?: boolean }) {
@@ -106,7 +106,7 @@ function Overview() {
         <div className="ai-method-label">HOW I WORK</div>
         <div>
           <h2>AI 参与执行，<br />人负责判断与方向</h2>
-          <p>每个案例都会围绕五个问题展开：解决了什么问题、我负责什么、AI 参与了哪些环节、我做出了哪些关键判断，以及最终结果如何。</p>
+          <p>每个案例聚焦五个问题：解决了什么问题、我负责什么、AI 参与了哪些环节、关键设计判断，以及最终结果。</p>
         </div>
       </section>
       <footer className="ai-footer"><span>TANG YI DAN · PORTFOLIO</span><a href="/">BACK TO HOME ↑</a></footer>
@@ -120,40 +120,17 @@ function Detail({ project }: { project: Project }) {
       <Header detail />
       <section className="ai-detail-hero">
         <div className="ai-eyebrow"><span>CASE STUDY {project.number}</span><i /> {project.english}</div>
-        <p className="ai-kicker">{project.discipline}</p>
         <h1>{project.title}</h1>
-        <p className="ai-detail-intro">{project.summary}</p>
-        <div className="ai-detail-meta">
-          <div><span>PROJECT TYPE</span><strong>{project.discipline}</strong></div>
-          <div><span>CORE FOCUS</span><strong>{project.capability}</strong></div>
-          <div><span>CASE NOTE</span><strong>{project.focus}</strong></div>
-        </div>
       </section>
 
-      <section className="ai-case-outline">
-        <div className="ai-case-outline-heading">
-          <span>CASE STRUCTURE</span>
-          <p>案例内容将按真实材料逐步补齐，不预设未经验证的过程或结果。</p>
-        </div>
+      <section className="ai-case-outline" aria-label="项目案例内容">
         {caseSections.map((section) => (
           <article className="ai-case-section" key={section.number}>
             <div className="ai-case-number">{section.number}</div>
             <div className="ai-case-section-title"><span>{section.en}</span><h2>{section.title}</h2></div>
-            <p>{section.note}</p>
-            <div className="ai-evidence-placeholder">待补充真实项目材料</div>
+            <div className="ai-evidence-placeholder">内容待梳理</div>
           </article>
         ))}
-      </section>
-      <section className="ai-five-questions">
-        <p className="ai-kicker">THE FIVE QUESTIONS</p>
-        <h2>一个完整案例，<br />必须把这五件事讲清楚</h2>
-        <ol>
-          <li>解决了什么问题</li>
-          <li>我负责什么</li>
-          <li>AI 参与了哪些环节</li>
-          <li>我作出了哪些关键设计判断</li>
-          <li>最终结果是什么</li>
-        </ol>
       </section>
       <footer className="ai-footer"><a href="/ai-projects">← ALL CASE STUDIES</a><a href="/">BACK TO HOME ↑</a></footer>
     </main>
