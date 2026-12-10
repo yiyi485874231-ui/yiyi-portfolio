@@ -251,7 +251,7 @@
 }
 .ai-content-module.layout-outcome-grid .ai-rich-text:nth-child(5) { margin-top: 14px; }
 .ai-content-module.layout-outcome-grid .ai-rich-text:nth-child(6) { margin-top: -10px; }
-.ai-content-module.layout-outcome-grid .ai-rich-text:nth-child(3) { grid-column: 1 / -1; }
+.ai-detail-ai-music-mv .ai-content-module.layout-outcome-grid .ai-rich-text:nth-child(3) { grid-column: 1 / -1; }
 .ai-image-grid.layout-device-showcase {
   display: flex;
   align-items: center;
