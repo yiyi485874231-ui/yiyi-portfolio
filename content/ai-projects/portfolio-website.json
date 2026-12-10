@@ -295,7 +295,7 @@
               "columns": "1",
               "imageRatio": "original",
               "imageFit": "contain",
-              "layout": "evidence-single"
+              "layout": "evidence-compact"
             }
           ]
         }
