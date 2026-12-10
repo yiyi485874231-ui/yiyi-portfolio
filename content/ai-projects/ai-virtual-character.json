@@ -166,6 +166,15 @@
               "body": "**设计判断：**角色设定先于单张画面效果，长期一致性比偶然生成一张满意的图片更重要。"
             },
             {
+              "_block": "images",
+              "images": [
+                "/uploads/ai-projects/1.png"
+              ],
+              "columns": "1",
+              "imageRatio": "original",
+              "imageFit": "contain"
+            },
+            {
               "_block": "text",
               "fontSize": "24",
               "body": "### **把识别特征拆成可检查的视觉锚点**"
@@ -179,6 +188,15 @@
               "_block": "text",
               "fontSize": "14",
               "body": "**设计判断：**不只用“像不像”做主观判断，而是把人物识别度拆解为具体、可复核的细节。"
+            },
+            {
+              "_block": "images",
+              "images": [
+                "/uploads/ai-projects/2-1.png"
+              ],
+              "columns": "1",
+              "imageRatio": "original",
+              "imageFit": "contain"
             },
             {
               "_block": "text",
@@ -196,6 +214,16 @@
               "body": "**设计判断：**角色资产需要支持多角度和多场景使用，不能只追求单张正脸的完成度。"
             },
             {
+              "_block": "images",
+              "images": [
+                "/uploads/ai-projects/3-2.jpg",
+                "/uploads/ai-projects/4.jpg"
+              ],
+              "columns": "2",
+              "imageRatio": "original",
+              "imageFit": "contain"
+            },
+            {
               "_block": "text",
               "fontSize": "24",
               "body": "### **通过多模型对比，选择适合当前任务的生成方式**"
@@ -211,6 +239,15 @@
               "body": "**设计判断：**工具选择服务于具体创作目标，模型输出需要经过比较与人工判断，不能直接把生成结果当作最终答案。"
             },
             {
+              "_block": "images",
+              "images": [
+                "/uploads/ai-projects/5-2.jpg"
+              ],
+              "columns": "1",
+              "imageRatio": "original",
+              "imageFit": "contain"
+            },
+            {
               "_block": "text",
               "fontSize": "24",
               "body": "### **先稳定角色，再推进双人关系与剧情**"
@@ -224,6 +261,15 @@
               "_block": "text",
               "fontSize": "14",
               "body": "**设计判断：**先解决角色本身的可识别性，再处理角色之间的关系与叙事连续性，降低后续制作返工。"
+            },
+            {
+              "_block": "images",
+              "images": [
+                "/uploads/ai-projects/6.jpg"
+              ],
+              "columns": "1",
+              "imageRatio": "original",
+              "imageFit": "contain"
             }
           ]
         }
