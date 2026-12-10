@@ -183,6 +183,45 @@ function ContentModule({ module, onImageClick }: { module: Module; onImageClick:
   );
 }
 
+function DesignDecisionContent({ modules, onImageClick }: { modules: Module[]; onImageClick: (images: string[], index: number) => void }) {
+  const groups = (modules.flatMap((module) => module.items ?? [])).reduce<ContentItem[][]>((result, item) => {
+    if (item._block === 'text' && item.body?.trim().startsWith('### ')) result.push([]);
+    if (!result.length) result.push([]);
+    result[result.length - 1].push(item);
+    return result;
+  }, []);
+
+  return (
+    <div className="ai-design-decision-grid">
+      {groups.map((group, groupIndex) => (
+        <div className="ai-design-decision-card" key={groupIndex}>
+          {group.map((item, itemIndex) => {
+            if (item._block === 'text') {
+              return item.body ? <RichText body={item.body} fontSize={item.fontSize} key={itemIndex} /> : null;
+            }
+            const images = (item.images ?? []).filter(Boolean);
+            if (!images.length) return null;
+            return (
+              <figure className="ai-image-group" key={itemIndex}>
+                <div className={`ai-image-grid ${item.layout ? `layout-${item.layout}` : ''}`} style={item.layout ? undefined : { gridTemplateColumns: `repeat(${Math.min(4, Math.max(1, Number(item.columns) || 1))}, minmax(0, 1fr))` }}>
+                  {images.map((src, imageIndex) => (
+                    <button className="ai-image-zoom-trigger" type="button" onClick={() => onImageClick(images, imageIndex)} aria-label={`放大查看项目展示图片 ${imageIndex + 1}`} key={src + imageIndex}>
+                      <img src={src} alt={`项目展示图片 ${imageIndex + 1}`} style={{ objectFit: item.imageFit === 'cover' ? 'cover' : 'contain', aspectRatio: item.imageRatio === 'original' || !item.imageRatio ? 'auto' : item.imageRatio === 'landscape' ? '4 / 3' : item.imageRatio === 'square' ? '1 / 1' : '3 / 4' }} />
+                      <span className="ai-image-zoom-hint" aria-hidden="true">↗ 点击放大</span>
+                      {item.imageLabels?.[imageIndex] && <span className="ai-image-label">{item.imageLabels[imageIndex]}</span>}
+                    </button>
+                  ))}
+                </div>
+                {item.caption && <figcaption>{item.caption}</figcaption>}
+              </figure>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Detail({ project }: { project: Project }) {
   const [lightbox, setLightbox] = useState<{ images: string[]; index: number } | null>(null);
 
@@ -218,9 +257,15 @@ function Detail({ project }: { project: Project }) {
             <article className={`ai-case-section ai-case-section-${section.key}`} key={section.number}>
               <div className="ai-case-number">{section.number}</div>
               <div className="ai-case-section-title"><span>{section.en}</span><h2>{section.title}</h2></div>
-              <div className="ai-case-section-content">
-                {modules.length ? modules.map((module, index) => <ContentModule module={module} onImageClick={(images, imageIndex) => setLightbox({ images, index: imageIndex })} key={index} />) : <div className="ai-evidence-placeholder">内容整理中</div>}
-              </div>
+              {section.key === 'designDecisions' && modules.length ? (
+                <div className="ai-case-section-content">
+                  <DesignDecisionContent modules={modules} onImageClick={(images, imageIndex) => setLightbox({ images, index: imageIndex })} />
+                </div>
+              ) : (
+                <div className="ai-case-section-content">
+                  {modules.length ? modules.map((module, index) => <ContentModule module={module} onImageClick={(images, imageIndex) => setLightbox({ images, index: imageIndex })} key={index} />) : <div className="ai-evidence-placeholder">内容整理中</div>}
+                </div>
+              )}
             </article>
           );
         })}
