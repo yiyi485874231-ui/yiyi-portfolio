@@ -247,6 +247,21 @@
               "_block": "text"
             }
           ]
+        },
+        {
+          "items": [
+            {
+              "images": [
+                "/uploads/ai-projects/1.jpg",
+                "/uploads/ai-projects/2-1.png",
+                "/uploads/ai-projects/3-2.jpg",
+                "/uploads/ai-projects/4.jpg",
+                "/uploads/ai-projects/5-2.jpg",
+                "/uploads/ai-projects/6.jpg"
+              ],
+              "_block": "images"
+            }
+          ]
         }
       ]
     },
@@ -259,6 +274,7 @@
           "spacing": "standard",
           "padding": 20,
           "radius": 8,
+          "layout": "vertical",
           "items": [
             {
               "body": "### **· 完成个人作品集网站的整体改版**",
@@ -290,8 +306,7 @@
               "fontSize": "14",
               "_block": "text"
             }
-          ],
-          "layout": "outcome-grid"
+          ]
         },
         {
           "background": "#FFFFFF",
@@ -304,17 +319,12 @@
             {
               "images": [
                 "/uploads/ai-projects/4.png",
-                "/uploads/ai-projects/3.jpg"
+                "/uploads/ai-projects/3-1.jpg"
               ],
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images",
-              "layout": "device-showcase",
-              "imageLabels": [
-                "网页端",
-                "手机端"
-              ]
+              "_block": "images"
             }
           ]
         }
