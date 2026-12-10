@@ -148,6 +148,30 @@
               "_block": "text"
             },
             {
+              "images": [
+                "/uploads/ai-projects/8.jpg"
+              ],
+              "columns": "1",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "imageLabels": [
+                "网页内嵌视频功能需求与实现讨论"
+              ],
+              "_block": "images"
+            },
+            {
+              "images": [
+                "/uploads/ai-projects/7.jpg"
+              ],
+              "columns": "1",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "imageLabels": [
+                "自由画布编辑能力的改造需求与方案讨论"
+              ],
+              "_block": "images"
+            },
+            {
               "body": "### **问题排查**",
               "fontSize": "24",
               "_block": "text"
@@ -156,16 +180,16 @@
               "body": "分析页面布局、文字层级及功能异常，定位相关代码问题，提供修改方案并协助完成迭代与部署验证。",
               "fontSize": "14",
               "_block": "text"
-            }
-          ]
-        },
-        {
-          "items": [
+            },
             {
               "images": [
-                "/uploads/ai-projects/7.jpg",
-                "/uploads/ai-projects/8.jpg",
                 "/uploads/ai-projects/9.jpg"
+              ],
+              "columns": "1",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "imageLabels": [
+                "首页轮盘交互问题排查与优化方案"
               ],
               "_block": "images"
             }
