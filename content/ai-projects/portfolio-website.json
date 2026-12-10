@@ -254,7 +254,12 @@
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images"
+              "_block": "images",
+              "layout": "device-showcase",
+              "imageLabels": [
+                "网页端",
+                "手机端"
+              ]
             },
             {
               "body": "### **扩展后台编辑能力，提升内容维护灵活性**",
@@ -302,7 +307,11 @@
               "columns": "1",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images"
+              "_block": "images",
+              "layout": "evidence-compact",
+              "imageLabels": [
+                "角色形象与分板块互动文案"
+              ]
             }
           ]
         }
@@ -367,7 +376,12 @@
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images"
+              "_block": "images",
+              "layout": "device-showcase",
+              "imageLabels": [
+                "网页端",
+                "手机端"
+              ]
             }
           ]
         }
