@@ -516,3 +516,52 @@
     grid-row: auto;
   }
 }
+
+
+/* Case 01 design decisions: unify evidence image frames, including the companion character */
+.ai-detail-portfolio-website .ai-design-decision-card .ai-image-group {
+  margin: 14px 0 0;
+}
+.ai-detail-portfolio-website .ai-design-decision-card .ai-image-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.ai-detail-portfolio-website .ai-design-decision-card .ai-image-grid.layout-device-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 12px;
+}
+.ai-detail-portfolio-website .ai-design-decision-card .ai-image-zoom-trigger {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  padding: 10px;
+}
+.ai-detail-portfolio-website .ai-design-decision-card .ai-image-zoom-trigger img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  object-fit: contain !important;
+}
+.ai-detail-portfolio-website .ai-design-decision-card .ai-image-label {
+  margin-top: 6px;
+  line-height: 1.4;
+}
+@media (max-width: 700px) {
+  .ai-detail-portfolio-website .ai-design-decision-card .ai-image-grid.layout-device-showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ai-detail-portfolio-website .ai-design-decision-card .ai-image-zoom-trigger {
+    padding: 8px;
+  }
+}
