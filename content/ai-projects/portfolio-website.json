@@ -194,7 +194,8 @@
               "columns": "1",
               "imageRatio": "original",
               "imageFit": "contain",
-              "layout": "evidence-single"
+              "layout": "evidence-single",
+              "imageLabels": ["对比不同视觉风格的呈现效果"]
             },
             {
               "body": "### **根据作品类型，设计差异化展示形式**",
@@ -219,7 +220,8 @@
               "columns": "1",
               "imageRatio": "original",
               "imageFit": "contain",
-              "layout": "evidence-single"
+              "layout": "evidence-single",
+              "imageLabels": ["支持视频在网页内直接播放"]
             },
             {
               "body": "### **针对电脑端与手机端，进行差异化页面设计**",
@@ -245,7 +247,8 @@
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
-              "layout": "device-showcase"
+              "layout": "device-showcase",
+              "imageLabels": ["视频与 AI 创作板块的网页端呈现", "适配手机屏幕的浏览体验"]
             },
             {
               "body": "### **扩展后台编辑能力，提升内容维护灵活性**",
@@ -270,7 +273,8 @@
               "columns": "1",
               "imageRatio": "original",
               "imageFit": "contain",
-              "layout": "evidence-single"
+              "layout": "evidence-single",
+              "imageLabels": ["灵活调整和管理作品内容"]
             },
             {
               "body": "### **加入陪伴精灵，丰富网站的互动体验**",
@@ -295,7 +299,8 @@
               "columns": "1",
               "imageRatio": "original",
               "imageFit": "contain",
-              "layout": "evidence-compact"
+              "layout": "evidence-compact",
+              "imageLabels": ["角色形象与分板块互动文案"]
             }
           ]
         }
