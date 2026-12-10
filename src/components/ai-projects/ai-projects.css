@@ -283,3 +283,43 @@
   .ai-image-grid.layout-device-showcase .ai-image-zoom-trigger:nth-child(2) { flex-basis: 24%; }
   .ai-image-grid.layout-device-showcase img { max-height: 300px; }
 }
+
+
+/* Design-decision evidence: keep every image in a consistent display frame */
+.ai-case-section-designDecisions .ai-image-group {
+  width: 100%;
+}
+.ai-case-section-designDecisions .ai-image-grid.layout-evidence-single {
+  width: 48%;
+  max-width: 520px;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ai-case-section-designDecisions .ai-image-grid.layout-evidence-pair {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ai-case-section-designDecisions .ai-image-zoom-trigger {
+  height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f4f2ee;
+}
+.ai-case-section-designDecisions .ai-image-zoom-trigger img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  background: transparent;
+}
+@media (max-width: 640px) {
+  .ai-case-section-designDecisions .ai-image-grid.layout-evidence-single {
+    width: 100%;
+  }
+  .ai-case-section-designDecisions .ai-image-zoom-trigger {
+    height: 230px;
+  }
+}
