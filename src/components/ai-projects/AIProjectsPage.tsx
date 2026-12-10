@@ -198,7 +198,7 @@ function Detail({ project }: { project: Project }) {
   }, [lightbox]);
 
   return (
-    <main className="ai-page ai-detail-page">
+    <main className={`ai-page ai-detail-page ai-detail-${project.slug}`}>
       <Header detail />
       <section className="ai-detail-hero">
         <div className="ai-eyebrow"><span>CASE STUDY {project.number}</span><i /> {project.english}</div>
