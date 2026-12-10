@@ -338,7 +338,7 @@
           "spacing": "standard",
           "padding": 20,
           "radius": 8,
-          "layout": "horizontal",
+          "layout": "outcome-grid",
           "items": [
             {
               "body": "### **· 完成个人作品集网站的整体改版**",
