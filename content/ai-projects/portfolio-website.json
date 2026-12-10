@@ -360,7 +360,12 @@
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images"
+              "_block": "images",
+              "layout": "device-showcase",
+              "imageLabels": [
+                "网页端",
+                "手机端"
+              ]
             }
           ]
         }
