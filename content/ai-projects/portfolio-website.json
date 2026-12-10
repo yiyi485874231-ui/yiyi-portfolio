@@ -163,19 +163,6 @@
           "items": [
             {
               "images": [
-                "/uploads/ai-projects/7.jpg"
-              ],
-              "columns": "1",
-              "imageRatio": "original",
-              "imageFit": "contain",
-              "_block": "images",
-              "layout": "evidence-single",
-              "imageLabels": [
-                "旧自由画布组件拆分与灵活编辑"
-              ]
-            },
-            {
-              "images": [
                 "/uploads/ai-projects/8.jpg"
               ],
               "columns": "1",
@@ -184,7 +171,20 @@
               "_block": "images",
               "layout": "evidence-single",
               "imageLabels": [
-                "视频作品网页内嵌播放的实现"
+                "支持视频在网页内直接播放"
+              ]
+            },
+            {
+              "images": [
+                "/uploads/ai-projects/7.jpg"
+              ],
+              "columns": "1",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "_block": "images",
+              "layout": "evidence-single",
+              "imageLabels": [
+                "灵活调整和管理作品内容"
               ]
             },
             {
