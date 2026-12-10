@@ -187,6 +187,15 @@
               "_block": "text"
             },
             {
+              "_block": "images",
+              "images": [
+                "/uploads/ai-projects/1.jpg"
+              ],
+              "columns": "1",
+              "imageRatio": "original",
+              "imageFit": "contain"
+            },
+            {
               "body": "### **根据作品类型，设计差异化展示形式**",
               "fontSize": "24",
               "_block": "text"
@@ -200,6 +209,15 @@
               "body": "**设计判断：**展示形式应当服务于作品本身，而不是让不同内容迁就同一种页面结构。",
               "fontSize": "14",
               "_block": "text"
+            },
+            {
+              "_block": "images",
+              "images": [
+                "/uploads/ai-projects/2-1.png"
+              ],
+              "columns": "1",
+              "imageRatio": "original",
+              "imageFit": "contain"
             },
             {
               "body": "### **针对电脑端与手机端，进行差异化页面设计**",
@@ -217,6 +235,16 @@
               "_block": "text"
             },
             {
+              "_block": "images",
+              "images": [
+                "/uploads/ai-projects/3-2.jpg",
+                "/uploads/ai-projects/4.jpg"
+              ],
+              "columns": "2",
+              "imageRatio": "original",
+              "imageFit": "contain"
+            },
+            {
               "body": "### **扩展后台编辑能力，提升内容维护灵活性**",
               "fontSize": "24",
               "_block": "text"
@@ -232,6 +260,15 @@
               "_block": "text"
             },
             {
+              "_block": "images",
+              "images": [
+                "/uploads/ai-projects/5-2.jpg"
+              ],
+              "columns": "1",
+              "imageRatio": "original",
+              "imageFit": "contain"
+            },
+            {
               "body": "### **加入陪伴精灵，丰富网站的互动体验**",
               "fontSize": "24",
               "_block": "text"
@@ -245,21 +282,15 @@
               "body": "**设计判断：**在满足基础展示功能之外，通过细节设计提升网站的亲和力与探索体验。",
               "fontSize": "14",
               "_block": "text"
-            }
-          ]
-        },
-        {
-          "items": [
+            },
             {
+              "_block": "images",
               "images": [
-                "/uploads/ai-projects/1.jpg",
-                "/uploads/ai-projects/2-1.png",
-                "/uploads/ai-projects/3-2.jpg",
-                "/uploads/ai-projects/4.jpg",
-                "/uploads/ai-projects/5-2.jpg",
                 "/uploads/ai-projects/6.jpg"
               ],
-              "_block": "images"
+              "columns": "1",
+              "imageRatio": "original",
+              "imageFit": "contain"
             }
           ]
         }
