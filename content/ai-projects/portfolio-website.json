@@ -205,7 +205,11 @@
               "columns": "1",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images"
+              "_block": "images",
+              "imageLabels": [
+                "对比不同视觉风格的呈现效果"
+              ],
+              "layout": "evidence-single"
             },
             {
               "body": "### **根据作品类型，设计差异化展示形式**",
@@ -229,7 +233,11 @@
               "columns": "1",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images"
+              "_block": "images",
+              "imageLabels": [
+                "支持视频在网页内直接播放"
+              ],
+              "layout": "evidence-single"
             },
             {
               "body": "### **针对电脑端与手机端，进行差异化页面设计**",
@@ -257,8 +265,8 @@
               "_block": "images",
               "layout": "device-showcase",
               "imageLabels": [
-                "网页端",
-                "手机端"
+                "视频与 AI 创作板块的网页端呈现",
+                "适配手机屏幕的浏览体验"
               ]
             },
             {
@@ -283,7 +291,11 @@
               "columns": "1",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images"
+              "_block": "images",
+              "imageLabels": [
+                "灵活调整和管理作品内容"
+              ],
+              "layout": "evidence-single"
             },
             {
               "body": "### **加入陪伴精灵，丰富网站的互动体验**",
