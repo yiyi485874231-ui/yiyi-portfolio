@@ -293,6 +293,12 @@
 .ai-case-section-designDecisions .ai-image-group:last-child {
   margin-bottom: 0;
 }
+.ai-case-section-designDecisions .ai-image-grid.layout-evidence-compact {
+  width: 58%;
+  max-width: 640px;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+}
 .ai-case-section-designDecisions .ai-image-grid.layout-evidence-single {
   width: 82%;
   max-width: 900px;
@@ -330,6 +336,9 @@
   bottom: 20px;
 }
 @media (max-width: 640px) {
+  .ai-case-section-designDecisions .ai-image-grid.layout-evidence-compact {
+    width: 82%;
+  }
   .ai-case-section-designDecisions .ai-image-grid.layout-evidence-single {
     width: 100%;
   }
