@@ -412,3 +412,23 @@
     padding: 10px;
   }
 }
+
+
+/* AI contribution text: keep each heading directly paired with its explanation.
+   The second module (evidence images) retains its existing three-column grid. */
+.ai-case-section-aiContribution .ai-content-module:first-child .ai-module-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.ai-case-section-aiContribution .ai-content-module:first-child .ai-rich-text h3 {
+  margin: 0 0 2px;
+  line-height: 1.5;
+}
+.ai-case-section-aiContribution .ai-content-module:first-child .ai-rich-text p {
+  margin: 0 0 18px;
+  line-height: 1.9;
+}
+.ai-case-section-aiContribution .ai-content-module:first-child .ai-rich-text:last-child p {
+  margin-bottom: 0;
+}
