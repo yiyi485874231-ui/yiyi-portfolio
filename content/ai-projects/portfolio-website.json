@@ -163,13 +163,50 @@
           "items": [
             {
               "images": [
-                "/uploads/ai-projects/7.jpg",
-                "/uploads/ai-projects/8.jpg",
+                "/uploads/ai-projects/7.jpg"
+              ],
+              "columns": "1",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "_block": "images",
+              "layout": "evidence-single",
+              "imageLabels": [
+                "旧自由画布组件拆分与灵活编辑"
+              ]
+            },
+            {
+              "images": [
+                "/uploads/ai-projects/8.jpg"
+              ],
+              "columns": "1",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "_block": "images",
+              "layout": "evidence-single",
+              "imageLabels": [
+                "视频作品网页内嵌播放的实现"
+              ]
+            },
+            {
+              "images": [
                 "/uploads/ai-projects/9.jpg"
               ],
-              "_block": "images"
+              "columns": "1",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "_block": "images",
+              "layout": "evidence-single",
+              "imageLabels": [
+                "首页轮盘交互问题排查与调整"
+              ]
             }
-          ]
+          ],
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 20,
+          "radius": 8
         }
       ]
     },
