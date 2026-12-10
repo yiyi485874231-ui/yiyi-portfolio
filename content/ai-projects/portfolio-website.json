@@ -158,6 +158,18 @@
               "_block": "text"
             }
           ]
+        },
+        {
+          "items": [
+            {
+              "images": [
+                "/uploads/ai-projects/7.jpg",
+                "/uploads/ai-projects/8.jpg",
+                "/uploads/ai-projects/9.jpg"
+              ],
+              "_block": "images"
+            }
+          ]
         }
       ]
     },
@@ -187,15 +199,13 @@
               "_block": "text"
             },
             {
-              "_block": "images",
               "images": [
                 "/uploads/ai-projects/1.jpg"
               ],
               "columns": "1",
               "imageRatio": "original",
               "imageFit": "contain",
-              "layout": "evidence-single",
-              "imageLabels": ["对比不同视觉风格的呈现效果"]
+              "_block": "images"
             },
             {
               "body": "### **根据作品类型，设计差异化展示形式**",
@@ -213,15 +223,13 @@
               "_block": "text"
             },
             {
-              "_block": "images",
               "images": [
                 "/uploads/ai-projects/2-1.png"
               ],
               "columns": "1",
               "imageRatio": "original",
               "imageFit": "contain",
-              "layout": "evidence-single",
-              "imageLabels": ["支持视频在网页内直接播放"]
+              "_block": "images"
             },
             {
               "body": "### **针对电脑端与手机端，进行差异化页面设计**",
@@ -239,7 +247,6 @@
               "_block": "text"
             },
             {
-              "_block": "images",
               "images": [
                 "/uploads/ai-projects/3-2.jpg",
                 "/uploads/ai-projects/4.jpg"
@@ -247,8 +254,7 @@
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
-              "layout": "device-showcase",
-              "imageLabels": ["视频与 AI 创作板块的网页端呈现", "适配手机屏幕的浏览体验"]
+              "_block": "images"
             },
             {
               "body": "### **扩展后台编辑能力，提升内容维护灵活性**",
@@ -266,15 +272,13 @@
               "_block": "text"
             },
             {
-              "_block": "images",
               "images": [
                 "/uploads/ai-projects/5-2.jpg"
               ],
               "columns": "1",
               "imageRatio": "original",
               "imageFit": "contain",
-              "layout": "evidence-single",
-              "imageLabels": ["灵活调整和管理作品内容"]
+              "_block": "images"
             },
             {
               "body": "### **加入陪伴精灵，丰富网站的互动体验**",
@@ -292,15 +296,13 @@
               "_block": "text"
             },
             {
-              "_block": "images",
               "images": [
                 "/uploads/ai-projects/6.jpg"
               ],
               "columns": "1",
               "imageRatio": "original",
               "imageFit": "contain",
-              "layout": "evidence-compact",
-              "imageLabels": ["角色形象与分板块互动文案"]
+              "_block": "images"
             }
           ]
         }
@@ -315,7 +317,7 @@
           "spacing": "standard",
           "padding": 20,
           "radius": 8,
-          "layout": "outcome-grid",
+          "layout": "horizontal",
           "items": [
             {
               "body": "### **· 完成个人作品集网站的整体改版**",
@@ -365,12 +367,7 @@
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images",
-              "layout": "device-showcase",
-              "imageLabels": [
-                "网页端",
-                "手机端"
-              ]
+              "_block": "images"
             }
           ]
         }
