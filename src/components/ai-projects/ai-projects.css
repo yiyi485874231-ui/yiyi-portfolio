@@ -553,7 +553,7 @@
   line-height: 1.4;
 }
 @media (max-width: 700px) {
-  .ai-detail-portfolio-website .ai-design-decision-card:nth-child(5) .ai-design-decision-card:nth-child(5) .ai-image-zoom-trigger {
+  .ai-detail-portfolio-website .ai-design-decision-card:nth-child(5) .ai-image-zoom-trigger {
     padding: 8px;
   }
 }
