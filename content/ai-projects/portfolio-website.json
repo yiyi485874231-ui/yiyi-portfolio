@@ -193,7 +193,8 @@
               ],
               "columns": "1",
               "imageRatio": "original",
-              "imageFit": "contain"
+              "imageFit": "contain",
+              "layout": "evidence-single"
             },
             {
               "body": "### **根据作品类型，设计差异化展示形式**",
@@ -217,7 +218,8 @@
               ],
               "columns": "1",
               "imageRatio": "original",
-              "imageFit": "contain"
+              "imageFit": "contain",
+              "layout": "evidence-single"
             },
             {
               "body": "### **针对电脑端与手机端，进行差异化页面设计**",
@@ -242,7 +244,8 @@
               ],
               "columns": "2",
               "imageRatio": "original",
-              "imageFit": "contain"
+              "imageFit": "contain",
+              "layout": "evidence-pair"
             },
             {
               "body": "### **扩展后台编辑能力，提升内容维护灵活性**",
@@ -266,7 +269,8 @@
               ],
               "columns": "1",
               "imageRatio": "original",
-              "imageFit": "contain"
+              "imageFit": "contain",
+              "layout": "evidence-single"
             },
             {
               "body": "### **加入陪伴精灵，丰富网站的互动体验**",
@@ -290,7 +294,8 @@
               ],
               "columns": "1",
               "imageRatio": "original",
-              "imageFit": "contain"
+              "imageFit": "contain",
+              "layout": "evidence-single"
             }
           ]
         }
@@ -305,7 +310,7 @@
           "spacing": "standard",
           "padding": 20,
           "radius": 8,
-          "layout": "vertical",
+          "layout": "outcome-grid",
           "items": [
             {
               "body": "### **· 完成个人作品集网站的整体改版**",
