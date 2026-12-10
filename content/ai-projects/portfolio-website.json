@@ -245,7 +245,7 @@
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
-              "layout": "evidence-pair"
+              "layout": "device-showcase"
             },
             {
               "body": "### **扩展后台编辑能力，提升内容维护灵活性**",
