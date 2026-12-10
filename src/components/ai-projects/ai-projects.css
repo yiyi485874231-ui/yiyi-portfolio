@@ -357,3 +357,57 @@
     bottom: 16px;
   }
 }
+
+
+/* AI contribution evidence: mirror design-decision image presentation, scoped to this section only */
+.ai-case-section-aiContribution .ai-image-group {
+  width: 100%;
+  margin: 10px 0 54px;
+}
+.ai-case-section-aiContribution .ai-image-group:last-child {
+  margin-bottom: 0;
+}
+.ai-case-section-aiContribution .ai-image-grid.layout-evidence-single {
+  width: 82%;
+  max-width: 900px;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ai-case-section-aiContribution .ai-image-zoom-trigger {
+  height: auto;
+  min-width: 0;
+  display: block;
+  padding: 14px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e8e3da;
+}
+.ai-case-section-aiContribution .ai-image-zoom-trigger img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 560px;
+  margin: 0 auto;
+  object-fit: contain !important;
+  background: transparent;
+}
+.ai-case-section-aiContribution .ai-image-zoom-hint {
+  right: 20px;
+  bottom: 20px;
+}
+@media (max-width: 640px) {
+  .ai-case-section-aiContribution .ai-image-grid.layout-evidence-single {
+    width: 100%;
+  }
+  .ai-case-section-aiContribution .ai-image-group {
+    margin-bottom: 38px;
+  }
+  .ai-case-section-aiContribution .ai-image-zoom-trigger {
+    padding: 10px;
+  }
+  .ai-case-section-aiContribution .ai-image-zoom-hint {
+    right: 16px;
+    bottom: 16px;
+  }
+}
