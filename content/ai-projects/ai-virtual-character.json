@@ -249,7 +249,10 @@
               "columns": "1",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images"
+              "_block": "images",
+              "imageLabels": [
+                "双人关系与剧情构思"
+              ]
             },
             {
               "body": "### **通过多模型对比，选择适合当前任务的生成方式**",
