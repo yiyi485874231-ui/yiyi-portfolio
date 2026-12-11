@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react';
 
 type ContentItem =
   | { _block: 'text'; body?: string; fontSize?: number }
-  | { _block: 'images'; images?: string[]; columns?: string; imageRatio?: string; imageFit?: string; caption?: string; layout?: string; imageLabels?: string[] };
+  | { _block: 'images'; images?: string[]; columns?: string; imageRatio?: string; imageFit?: string; caption?: string; layout?: string; imageLabels?: string[] }\n  | { _block: 'video'; src?: string; title?: string };
 
 type Module = {
   title?: string;
@@ -138,6 +138,36 @@ function RichText({ body, fontSize, forceVisible = false }: { body: string; font
         }
         return <p key={index} style={forceVisible ? { display: 'block', visibility: 'visible', opacity: 1, color: '#5f5e58', WebkitTextFillColor: '#5f5e58', fontSize: '13px', lineHeight: 1.85, fontWeight: 400, height: 'auto', maxHeight: 'none', overflow: 'visible', margin: '0 0 10px', textIndent: 0 } : undefined}><InlineText text={trimmed.replace(/\n/g, ' ')} /></p>;
       })}
+    </div>
+  );
+}
+
+
+function VideoEmbed({ src, title }: { src: string; title?: string }) {
+  useEffect(() => {
+    const scriptId = 'codapan-embed-script';
+    if (!document.getElementById(scriptId)) {
+      const script = document.createElement('script');
+      script.id = scriptId;
+      script.src = 'https://www.codapan.com/statics/js/coda-embed.js?v=20260911embedSync1';
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  }, []);
+
+  return (
+    <div className="ai-video-embed" style={{ gridColumn: '1 / -1', position: 'relative', width: '100%', height: 0, paddingBottom: '56.25%', background: '#000', borderRadius: 8, overflow: 'hidden' }}>
+      <iframe
+        src={src}
+        title={title || '项目视频作品'}
+        width="100%"
+        height="100%"
+        frameBorder="0"
+        allowFullScreen
+        allow="autoplay *; fullscreen *; encrypted-media *; picture-in-picture *"
+        referrerPolicy="strict-origin-when-cross-origin"
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
+      />
     </div>
   );
 }
