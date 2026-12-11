@@ -3,268 +3,138 @@ media:
   output: /uploads
   rename: safe
 
+
 content:
-  - name: works
+  - name: workManagement
     label: 作品管理
-    type: collection
-    path: content/works
-    format: json
-    filename: "{primary}.json"
-    exclude:
-      - .gitkeep
-    view:
-      primary: title
-      fields:
-        - title
-        - category
-        - type
-        - sortOrder
-      sort: [sortOrder, title]
-      default:
-        sort: sortOrder
-        order: asc
-    fields:
-      - name: id
-        label: 作品 ID
-        type: string
-        required: true
-      - name: title
-        label: 作品名称
-        type: string
-        required: true
-      - name: category
-        label: 所属分类
-        type: select
-        options:
-          values:
-            - label: 内容运营与策划
-              value: 运营
-            - label: 视频与 AI 创作
-              value: 视频
-            - label: 视觉设计作品
-              value: 视觉
-            - label: 其他作品
-              value: 其他
-      - name: type
-        label: 作品类型
-        type: string
-      - name: desc
-        label: 作品简介
-        type: text
-      - name: role
-        label: 个人职责
-        type: text
-      - name: result
-        label: 项目成果
-        type: text
-      - name: tags
-        label: 作品标签
-        type: string
-        list: true
-      - name: detail
-        label: 详细说明
-        type: text
-        list: true
-      - name: tone
-        label: 卡片底色
-        type: select
-        options:
-          values:
-            - peach
-            - lavender
-            - sage
-            - sand
-            - rose
-      - name: coverImage
-        label: 封面图片
-        type: image
-        options:
-          path: public/uploads/covers
-      - name: gallery
-        label: 作品图片 / 视觉展示
-        type: image
-        options:
-          multiple:
-            max: 30
-          path: public/uploads/gallery
-      - name: coverFit
-        label: 封面图片显示
-        type: select
-        options:
-          values:
-            - label: 完整显示（不裁切）
-              value: contain
-            - label: 填充区域（允许裁切）
-              value: cover
-      - name: coverRatio
-        label: 封面图片比例
-        type: select
-        options:
-          values:
-            - label: 横版 16:7
-              value: wide
-            - label: 横版 4:3
-              value: landscape
-            - label: 正方形 1:1
-              value: square
-            - label: 竖版 3:4
-              value: portrait
-      - name: galleryColumns
-        label: 作品图片每行数量
-        type: select
-        options:
-          values:
-            - label: 单列（大图）
-              value: "1"
-            - label: 双列
-              value: "2"
-            - label: 三列
-              value: "3"
-      - name: galleryRatio
-        label: 作品图片比例
-        type: select
-        options:
-          values:
-            - label: 保持原始比例
-              value: original
-            - label: 横版 4:3
-              value: landscape
-            - label: 正方形 1:1
-              value: square
-            - label: 竖版 3:4
-              value: portrait
-      - name: galleryFit
-        label: 作品图片显示
-        type: select
-        options:
-          values:
-            - label: 完整显示（不裁切）
-              value: contain
-            - label: 填充区域（允许裁切）
-              value: cover
-      - name: galleryPosition
-        label: 作品图片位置
-        type: select
-        options:
-          values:
-            - label: 项目说明之前
-              value: before
-            - label: 项目说明之后
-              value: after
-      - name: canvasBlocks
-        label: 自由展示模块（可重复添加）
-        type: block
-        list:
-          max: 20
-          collapsible:
-            collapsed: true
-            summary: "{title} ({index})"
-        blockKey: type
-        blocks:
-          - name: canvas
-            label: 自由画布模块（推荐）
+    type: group
+    items:
+      - name: portfolioCollection
+        label: 原作品集
+        type: group
+        items:
+          - name: works
+            label: 作品管理
+            type: collection
+            path: content/works
+            format: json
+            filename: "{primary}.json"
+            exclude:
+              - .gitkeep
+            view:
+              primary: title
+              fields:
+                - title
+                - category
+                - type
+                - sortOrder
+              sort: [sortOrder, title]
+              default:
+                sort: sortOrder
+                order: asc
             fields:
-              - name: placement
-                label: 模块在页面中的位置
-                type: select
-                options:
-                  values:
-                    - label: 封面之后
-                      value: after_cover
-                    - label: 作品图片之前
-                      value: before_gallery
-                    - label: 作品图片之后
-                      value: after_gallery
-                    - label: 项目介绍之前
-                      value: before_project_info
-                    - label: 项目介绍之后
-                      value: after_project_info
-                    - label: 页面底部
-                      value: bottom
+              - name: id
+                label: 作品 ID
+                type: string
+                required: true
               - name: title
-                label: 模块标题
+                label: 作品名称
                 type: string
-              - name: background
-                label: 背景颜色（HEX）
+                required: true
+              - name: category
+                label: 所属分类
+                type: select
+                options:
+                  values:
+                    - label: 内容运营与策划
+                      value: 运营
+                    - label: 视频与 AI 创作
+                      value: 视频
+                    - label: 视觉设计作品
+                      value: 视觉
+                    - label: 其他作品
+                      value: 其他
+              - name: type
+                label: 作品类型
                 type: string
-                description: 例如 #F1E7DF
-              - name: width
-                label: 模块宽度
+              - name: desc
+                label: 作品简介
+                type: text
+              - name: role
+                label: 个人职责
+                type: text
+              - name: result
+                label: 项目成果
+                type: text
+              - name: tags
+                label: 作品标签
+                type: string
+                list: true
+              - name: detail
+                label: 详细说明
+                type: text
+                list: true
+              - name: tone
+                label: 卡片底色
                 type: select
                 options:
                   values:
-                    - label: 整行
-                      value: full
-                    - label: 半行
-                      value: half
-                    - label: 三分之一
-                      value: third
-              - name: moduleAlign
-                label: 模块在页面中的对齐
-                type: select
-                options:
-                  values:
-                    - label: 靠左
-                      value: left
-                    - label: 居中
-                      value: center
-                    - label: 靠右
-                      value: right
-              - name: spacing
-                label: 模块上下间距
-                type: select
-                options:
-                  values:
-                    - label: 紧凑
-                      value: compact
-                    - label: 标准
-                      value: standard
-                    - label: 宽松
-                      value: spacious
-              - name: size
-                label: 模块尺寸
-                type: select
-                options:
-                  values:
-                    - label: 紧凑
-                      value: compact
-                    - label: 标准
-                      value: standard
-                    - label: 宽松
-                      value: spacious
-              - name: height
-                label: 自定义最小高度（高级选项，可留空）
-                type: number
-              - name: padding
-                label: 自定义内边距（高级选项，可留空）
-                type: number
-              - name: radius
-                label: 圆角大小（像素）
-                type: number
-              - name: layout
-                label: 图片与文字排列
-                type: select
-                options:
-                  values:
-                    - label: 图片在上，文字在下
-                      value: vertical
-                    - label: 图片与文字左右排列
-                      value: horizontal
-              - name: image
-                label: 模块图片
+                    - peach
+                    - lavender
+                    - sage
+                    - sand
+                    - rose
+              - name: coverImage
+                label: 封面图片
                 type: image
                 options:
+                  path: public/uploads/covers
+              - name: gallery
+                label: 作品图片 / 视觉展示
+                type: image
+                options:
+                  multiple:
+                    max: 30
                   path: public/uploads/gallery
-              - name: imageWidth
-                label: 图片显示宽度（百分比）
-                type: number
-                description: 填写 25–100，例如 50 表示占模块宽度的一半；留空默认 100
-              - name: imageRatio
-                label: 图片显示比例
+              - name: coverFit
+                label: 封面图片显示
                 type: select
                 options:
                   values:
-                    - label: 保持原图比例
+                    - label: 完整显示（不裁切）
+                      value: contain
+                    - label: 填充区域（允许裁切）
+                      value: cover
+              - name: coverRatio
+                label: 封面图片比例
+                type: select
+                options:
+                  values:
+                    - label: 横版 16:7
+                      value: wide
+                    - label: 横版 4:3
+                      value: landscape
+                    - label: 正方形 1:1
+                      value: square
+                    - label: 竖版 3:4
+                      value: portrait
+              - name: galleryColumns
+                label: 作品图片每行数量
+                type: select
+                options:
+                  values:
+                    - label: 单列（大图）
+                      value: "1"
+                    - label: 双列
+                      value: "2"
+                    - label: 三列
+                      value: "3"
+              - name: galleryRatio
+                label: 作品图片比例
+                type: select
+                options:
+                  values:
+                    - label: 保持原始比例
                       value: original
                     - label: 横版 4:3
                       value: landscape
@@ -272,205 +142,527 @@ content:
                       value: square
                     - label: 竖版 3:4
                       value: portrait
-              - name: imageAlign
-                label: 图片对齐方式
+              - name: galleryFit
+                label: 作品图片显示
                 type: select
                 options:
                   values:
-                    - label: 左对齐
-                      value: left
-                    - label: 居中
-                      value: center
-                    - label: 右对齐
-                      value: right
-              - name: imagePosition
-                label: 图片位置
+                    - label: 完整显示（不裁切）
+                      value: contain
+                    - label: 填充区域（允许裁切）
+                      value: cover
+              - name: galleryPosition
+                label: 作品图片位置
                 type: select
                 options:
                   values:
-                    - label: 左侧 / 上方
-                      value: start
-                    - label: 右侧 / 下方
-                      value: end
-              - name: body
-                label: 模块说明文字
-                type: text
-          - name: color_panel
-            label: 旧版色块画布（兼容已有内容）
+                    - label: 项目说明之前
+                      value: before
+                    - label: 项目说明之后
+                      value: after
+              - name: canvasBlocks
+                label: 自由展示模块（可重复添加）
+                type: block
+                list:
+                  max: 20
+                  collapsible:
+                    collapsed: true
+                    summary: "{title} ({index})"
+                blockKey: type
+                blocks:
+                  - name: canvas
+                    label: 自由画布模块（推荐）
+                    fields:
+                      - name: placement
+                        label: 模块在页面中的位置
+                        type: select
+                        options:
+                          values:
+                            - label: 封面之后
+                              value: after_cover
+                            - label: 作品图片之前
+                              value: before_gallery
+                            - label: 作品图片之后
+                              value: after_gallery
+                            - label: 项目介绍之前
+                              value: before_project_info
+                            - label: 项目介绍之后
+                              value: after_project_info
+                            - label: 页面底部
+                              value: bottom
+                      - name: title
+                        label: 模块标题
+                        type: string
+                      - name: background
+                        label: 背景颜色（HEX）
+                        type: string
+                        description: 例如 #F1E7DF
+                      - name: width
+                        label: 模块宽度
+                        type: select
+                        options:
+                          values:
+                            - label: 整行
+                              value: full
+                            - label: 半行
+                              value: half
+                            - label: 三分之一
+                              value: third
+                      - name: moduleAlign
+                        label: 模块在页面中的对齐
+                        type: select
+                        options:
+                          values:
+                            - label: 靠左
+                              value: left
+                            - label: 居中
+                              value: center
+                            - label: 靠右
+                              value: right
+                      - name: spacing
+                        label: 模块上下间距
+                        type: select
+                        options:
+                          values:
+                            - label: 紧凑
+                              value: compact
+                            - label: 标准
+                              value: standard
+                            - label: 宽松
+                              value: spacious
+                      - name: size
+                        label: 模块尺寸
+                        type: select
+                        options:
+                          values:
+                            - label: 紧凑
+                              value: compact
+                            - label: 标准
+                              value: standard
+                            - label: 宽松
+                              value: spacious
+                      - name: height
+                        label: 自定义最小高度（高级选项，可留空）
+                        type: number
+                      - name: padding
+                        label: 自定义内边距（高级选项，可留空）
+                        type: number
+                      - name: radius
+                        label: 圆角大小（像素）
+                        type: number
+                      - name: layout
+                        label: 图片与文字排列
+                        type: select
+                        options:
+                          values:
+                            - label: 图片在上，文字在下
+                              value: vertical
+                            - label: 图片与文字左右排列
+                              value: horizontal
+                      - name: image
+                        label: 模块图片
+                        type: image
+                        options:
+                          path: public/uploads/gallery
+                      - name: imageWidth
+                        label: 图片显示宽度（百分比）
+                        type: number
+                        description: 填写 25–100，例如 50 表示占模块宽度的一半；留空默认 100
+                      - name: imageRatio
+                        label: 图片显示比例
+                        type: select
+                        options:
+                          values:
+                            - label: 保持原图比例
+                              value: original
+                            - label: 横版 4:3
+                              value: landscape
+                            - label: 正方形 1:1
+                              value: square
+                            - label: 竖版 3:4
+                              value: portrait
+                      - name: imageAlign
+                        label: 图片对齐方式
+                        type: select
+                        options:
+                          values:
+                            - label: 左对齐
+                              value: left
+                            - label: 居中
+                              value: center
+                            - label: 右对齐
+                              value: right
+                      - name: imagePosition
+                        label: 图片位置
+                        type: select
+                        options:
+                          values:
+                            - label: 左侧 / 上方
+                              value: start
+                            - label: 右侧 / 下方
+                              value: end
+                      - name: body
+                        label: 模块说明文字
+                        type: text
+                  - name: color_panel
+                    label: 旧版色块画布（兼容已有内容）
+                    fields:
+                      - name: placement
+                        label: 模块在页面中的位置
+                        type: select
+                        options:
+                          values:
+                            - label: 封面之后
+                              value: after_cover
+                            - label: 作品图片之前
+                              value: before_gallery
+                            - label: 作品图片之后
+                              value: after_gallery
+                            - label: 项目介绍之前
+                              value: before_project_info
+                            - label: 项目介绍之后
+                              value: after_project_info
+                            - label: 页面底部
+                              value: bottom
+                      - name: title
+                        label: 模块标题
+                        type: string
+                      - name: background
+                        label: 背景颜色（HEX）
+                        type: string
+                      - name: width
+                        label: 模块宽度
+                        type: select
+                        options:
+                          values:
+                            - label: 整行
+                              value: full
+                            - label: 半行
+                              value: half
+                            - label: 三分之一
+                              value: third
+                      - name: size
+                        label: 模块尺寸
+                        type: select
+                        options:
+                          values:
+                            - compact
+                            - standard
+                            - spacious
+                      - name: height
+                        label: 自定义最小高度
+                        type: number
+                      - name: padding
+                        label: 自定义内边距
+                        type: number
+                      - name: radius
+                        label: 圆角大小
+                        type: number
+                      - name: layout
+                        label: 图片与文字排列
+                        type: select
+                        options:
+                          values:
+                            - vertical
+                            - horizontal
+                      - name: image
+                        label: 色块内图片
+                        type: image
+                        options:
+                          path: public/uploads/gallery
+                      - name: imagePosition
+                        label: 图片位置
+                        type: select
+                        options:
+                          values:
+                            - start
+                            - end
+                      - name: body
+                        label: 模块说明文字
+                        type: text
+                  - name: image
+                    label: 旧版独立图片模块（兼容已有内容）
+                    fields:
+                      - name: placement
+                        label: 模块在页面中的位置
+                        type: select
+                        options:
+                          values:
+                            - label: 封面之后
+                              value: after_cover
+                            - label: 作品图片之前
+                              value: before_gallery
+                            - label: 作品图片之后
+                              value: after_gallery
+                            - label: 项目介绍之前
+                              value: before_project_info
+                            - label: 项目介绍之后
+                              value: after_project_info
+                            - label: 页面底部
+                              value: bottom
+                      - name: image
+                        label: 图片
+                        type: image
+                        options:
+                          path: public/uploads/gallery
+                      - name: width
+                        label: 图片宽度
+                        type: select
+                        options:
+                          values:
+                            - full
+                            - half
+                            - third
+                  - name: text
+                    label: 旧版文字模块（兼容已有内容）
+                    fields:
+                      - name: placement
+                        label: 模块在页面中的位置
+                        type: select
+                        options:
+                          values:
+                            - label: 封面之后
+                              value: after_cover
+                            - label: 作品图片之前
+                              value: before_gallery
+                            - label: 作品图片之后
+                              value: after_gallery
+                            - label: 项目介绍之前
+                              value: before_project_info
+                            - label: 项目介绍之后
+                              value: after_project_info
+                            - label: 页面底部
+                              value: bottom
+                      - name: title
+                        label: 标题
+                        type: string
+                      - name: body
+                        label: 说明文字
+                        type: text
+                      - name: width
+                        label: 模块宽度
+                        type: select
+                        options:
+                          values:
+                            - full
+                            - half
+                            - third
+              - name: videoUrl
+                label: 视频链接
+                type: string
+              - name: videoFile
+                label: 视频文件
+                type: file
+                options:
+                  categories: [video]
+                  path: public/uploads/videos
+              - name: externalLinks
+                label: 外部作品链接（可添加多条）
+                type: block
+                list:
+                  max: 20
+                  collapsible:
+                    collapsed: true
+                    summary: "{title}"
+                blockKey: type
+                blocks:
+                  - name: link
+                    label: 外部链接
+                    fields:
+                      - name: title
+                        label: 文章标题
+                        type: string
+                        required: true
+                      - name: url
+                        label: 文章链接
+                        type: string
+                        required: true
+              - name: externalUrl
+                label: 旧版外部作品链接（兼容已有内容）
+                type: string
+              - name: sortOrder
+                label: 排序数字
+                type: number
+      - name: aiCaseCollection
+        label: AI 项目案例
+        type: group
+        items:
+          - name: aiProjects
+            label: AI 项目案例
+            type: collection
+            path: content/ai-projects
+            format: json
+            filename: "{primary}.json"
+            exclude: [.gitkeep]
+            view:
+              primary: title
+              fields: [title, slug, sortOrder]
+              sort: [sortOrder, title]
+              default: { sort: sortOrder, order: asc }
             fields:
-              - name: placement
-                label: 模块在页面中的位置
-                type: select
-                options:
-                  values:
-                    - label: 封面之后
-                      value: after_cover
-                    - label: 作品图片之前
-                      value: before_gallery
-                    - label: 作品图片之后
-                      value: after_gallery
-                    - label: 项目介绍之前
-                      value: before_project_info
-                    - label: 项目介绍之后
-                      value: after_project_info
-                    - label: 页面底部
-                      value: bottom
+              - name: slug
+                label: 页面路径
+                type: string
+                required: true
               - name: title
-                label: 模块标题
+                label: 案例名称
                 type: string
-              - name: background
-                label: 背景颜色（HEX）
+                required: true
+              - name: english
+                label: 英文标题
                 type: string
-              - name: width
-                label: 模块宽度
-                type: select
-                options:
-                  values:
-                    - label: 整行
-                      value: full
-                    - label: 半行
-                      value: half
-                    - label: 三分之一
-                      value: third
-              - name: size
-                label: 模块尺寸
-                type: select
-                options:
-                  values:
-                    - compact
-                    - standard
-                    - spacious
-              - name: height
-                label: 自定义最小高度
-                type: number
-              - name: padding
-                label: 自定义内边距
-                type: number
-              - name: radius
-                label: 圆角大小
-                type: number
-              - name: layout
-                label: 图片与文字排列
-                type: select
-                options:
-                  values:
-                    - vertical
-                    - horizontal
-              - name: image
-                label: 色块内图片
-                type: image
-                options:
-                  path: public/uploads/gallery
-              - name: imagePosition
-                label: 图片位置
-                type: select
-                options:
-                  values:
-                    - start
-                    - end
-              - name: body
-                label: 模块说明文字
+              - name: number
+                label: 案例编号
+                type: string
+              - name: discipline
+                label: 项目方向
+                type: string
+              - name: summary
+                label: 案例简介
                 type: text
-          - name: image
-            label: 旧版独立图片模块（兼容已有内容）
-            fields:
-              - name: placement
-                label: 模块在页面中的位置
-                type: select
-                options:
-                  values:
-                    - label: 封面之后
-                      value: after_cover
-                    - label: 作品图片之前
-                      value: before_gallery
-                    - label: 作品图片之后
-                      value: after_gallery
-                    - label: 项目介绍之前
-                      value: before_project_info
-                    - label: 项目介绍之后
-                      value: after_project_info
-                    - label: 页面底部
-                      value: bottom
-              - name: image
-                label: 图片
-                type: image
-                options:
-                  path: public/uploads/gallery
-              - name: width
-                label: 图片宽度
-                type: select
-                options:
-                  values:
-                    - full
-                    - half
-                    - third
-          - name: text
-            label: 旧版文字模块（兼容已有内容）
-            fields:
-              - name: placement
-                label: 模块在页面中的位置
-                type: select
-                options:
-                  values:
-                    - label: 封面之后
-                      value: after_cover
-                    - label: 作品图片之前
-                      value: before_gallery
-                    - label: 作品图片之后
-                      value: after_gallery
-                    - label: 项目介绍之前
-                      value: before_project_info
-                    - label: 项目介绍之后
-                      value: after_project_info
-                    - label: 页面底部
-                      value: bottom
-              - name: title
-                label: 标题
+              - name: capability
+                label: 能力标签
                 type: string
-              - name: body
-                label: 说明文字
-                type: text
-              - name: width
-                label: 模块宽度
-                type: select
-                options:
-                  values:
-                    - full
-                    - half
-                    - third
-      - name: videoUrl
-        label: 视频链接
-        type: string
-      - name: videoFile
-        label: 视频文件
-        type: file
-        options:
-          categories: [video]
-          path: public/uploads/videos
-      - name: externalLinks
-        label: 外部作品链接（可添加多条）
-        type: block
+              - name: sortOrder
+                label: 排序数字
+                type: number
+              - name: sections
+                label: 五个 HR 内容分区
+                type: object
+                fields:
+                  - name: problem
+                    label: 01｜解决了什么问题
+                    component: aiSection
+                  - name: responsibilities
+                    label: 02｜我负责什么
+                    component: aiSection
+                  - name: aiContribution
+                    label: 03｜AI 参与了哪些环节
+                    component: aiSection
+                  - name: designDecisions
+                    label: 04｜关键设计判断
+                    component: aiSection
+                  - name: outcome
+                    label: 05｜最终结果
+                    component: aiSection
+
+components:
+  aiSection:
+    type: object
+    fields:
+      - name: modules
+        label: 自由布局模块（可重复添加）
+        type: object
         list:
-          max: 20
+          max: 30
           collapsible:
             collapsed: true
-            summary: "{title}"
-        blockKey: type
-        blocks:
-          - name: link
-            label: 外部链接
-            fields:
-              - name: title
-                label: 文章标题
-                type: string
-                required: true
-              - name: url
-                label: 文章链接
-                type: string
-                required: true
-      - name: externalUrl
-        label: 旧版外部作品链接（兼容已有内容）
-        type: string
-      - name: sortOrder
-        label: 排序数字
-        type: number
+            summary: "{index}. {title}"
+        fields:
+          - name: title
+            label: 模块标题
+            type: string
+          - name: background
+            label: 背景颜色（HEX）
+            type: string
+            description: 例如 #F1E7DF；留空使用默认背景
+          - name: width
+            label: 模块宽度
+            type: select
+            options:
+              values:
+                - { label: 整行, value: full }
+                - { label: 半行, value: half }
+                - { label: 三分之一, value: third }
+          - name: moduleAlign
+            label: 模块对齐
+            type: select
+            options:
+              values: [left, center, right]
+          - name: spacing
+            label: 模块间距
+            type: select
+            options:
+              values: [compact, standard, spacious]
+          - name: size
+            label: 模块尺寸
+            type: select
+            options:
+              values: [compact, standard, spacious]
+          - name: height
+            label: 最小高度（高级，可留空）
+            type: number
+          - name: padding
+            label: 内边距（高级，可留空）
+            type: number
+          - name: radius
+            label: 圆角大小（像素）
+            type: number
+          - name: layout
+            label: 内容排列
+            type: select
+            options:
+              values:
+                - { label: 纵向排列, value: vertical }
+                - { label: 横向排列, value: horizontal }
+          - name: items
+            label: 内容项（文字 / 图片组，可排序）
+            type: block
+            list:
+              max: 40
+              collapsible:
+                collapsed: true
+                summary: "{_block} · {index}"
+            blocks:
+              - name: text
+                label: 文字段落
+                fields:
+                  - name: body
+                    label: 文字内容
+                    type: rich-text
+                  - name: fontSize
+                    label: 字号（像素）
+                    type: select
+                    options:
+                      values:
+                        - { label: 默认 14px, value: 14 }
+                        - { label: 12px, value: 12 }
+                        - { label: 13px, value: 13 }
+                        - { label: 16px, value: 16 }
+                        - { label: 18px, value: 18 }
+                        - { label: 20px, value: 20 }
+                        - { label: 24px, value: 24 }
+                        - { label: 28px, value: 28 }
+              - name: images
+                label: 图片组
+                fields:
+                  - name: images
+                    label: 图片（可多张上传）
+                    type: image
+                    list: true
+                    options:
+                      path: public/uploads/ai-projects
+                  - name: columns
+                    label: 每行图片数量
+                    type: select
+                    options:
+                      values:
+                        - { label: 单列, value: "1" }
+                        - { label: 双列, value: "2" }
+                        - { label: 三列, value: "3" }
+                        - { label: 四列, value: "4" }
+                  - name: imageRatio
+                    label: 图片比例
+                    type: select
+                    options:
+                      values: [original, landscape, square, portrait]
+                  - name: imageFit
+                    label: 图片显示
+                    type: select
+                    options:
+                      values:
+                        - { label: 完整显示, value: contain }
+                        - { label: 填充裁切, value: cover }
+                  - name: caption
+                    label: 图片组说明
+                    type: text

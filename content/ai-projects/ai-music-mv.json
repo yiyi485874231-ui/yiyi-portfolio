@@ -1,0 +1,243 @@
+{
+  "slug": "ai-music-mv",
+  "number": "03",
+  "title": "AI 音乐 MV 创作",
+  "english": "AI MUSIC VIDEO",
+  "discipline": "AI 音乐与视听内容制作",
+  "summary": "围绕主题与 R&B 音乐风格进行创意策划，结合 AI 歌词、音乐及动漫视频生成，完成 MV 制作与后期剪辑。",
+  "capability": "创意策划 · 多模态生成 · 视频剪辑",
+  "sortOrder": 3,
+  "sections": {
+    "problem": {
+      "modules": [
+        {
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 20,
+          "radius": 8,
+          "items": [
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **从音乐主题出发，完成一支风格统一的 AI 音乐 MV**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "围绕作品主题进行整体创意策划，确定音乐风格与视觉表达方向，并将音乐、歌词、场景和镜头设计整合为一套完整的 MV 创作方案。"
+            }
+          ]
+        }
+      ]
+    },
+    "responsibilities": {
+      "modules": [
+        {
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 20,
+          "radius": 8,
+          "items": [
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **主题与创意策划**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "确定 MV 的主题、内容方向与整体情绪基调，规划音乐和画面需要共同表达的核心内容。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **音乐风格与歌词设计**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "结合主题与情绪表达，筛选并确定 R&B 作为歌曲风格，明确音乐的听感方向；围绕主题设定歌词表达方向，并借助 AI 生成歌曲与歌词。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **视觉风格与分镜构思**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "确定动漫风格的整体视觉方向，围绕歌曲内容构思 MV 场景、画面表现与镜头运动，规划不同镜头之间的衔接。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **AI 视频生成与后期剪辑**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "根据前期构思生成 MV 动态画面，并使用剪映完成素材筛选、节奏编排与后期剪辑，输出完整成片。"
+            }
+          ]
+        }
+      ]
+    },
+    "aiContribution": {
+      "modules": [
+        {
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 20,
+          "radius": 8,
+          "items": [
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **AI 音乐生成**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "依据确定的 R&B 风格与歌曲方向生成音乐素材。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **AI 歌词生成**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "围绕 MV 主题生成歌词内容，为歌曲建立文字表达。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **AI 动态画面生成**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "根据动漫视觉设定、场景构思与镜头设计生成视频素材，支持 MV 画面呈现。"
+            }
+          ]
+        }
+      ]
+    },
+    "designDecisions": {
+      "modules": [
+        {
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 20,
+          "radius": 8,
+          "items": [
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **以 R&B 确立音乐基调，让声音与主题形成统一表达**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "结合主题氛围与希望呈现的情绪，比较不同音乐方向后选择 R&B，作为歌曲的风格基础，并据此推进歌词与画面构思。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "**设计判断：**音乐风格不只是听感选择，也决定了 MV 的情绪节奏与视觉表达，需要在创作前期明确。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **以动漫风格建立鲜明的视觉识别**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "将动漫风格作为整支 MV 的视觉基调，统一人物、场景与画面氛围，使生成的动态素材保持相对一致的审美方向。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "**设计判断：**先确立清晰的视觉风格，再展开场景与镜头设计，能让不同生成画面更容易形成整体。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **围绕歌曲情绪设计场景与镜头变化**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "根据歌曲主题、歌词内容和 R&B 的情绪节奏构思场景与运镜，让画面变化与音乐表达相互呼应，而不是简单拼接素材。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "**设计判断：**MV 的画面需要服务于音乐情绪，镜头设计应与歌曲节奏和内容建立联系。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **通过后期剪辑完成视听节奏整合**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "将生成的视频素材导入剪映，结合音乐节奏调整镜头顺序与片段时长，完成整体剪辑。"
+            },
+            {
+              "_block": "text",
+              "fontSize": "14",
+              "body": "**设计判断：**AI 生成提供画面素材，最终的节奏控制与视听衔接仍由创作者完成。"
+            }
+          ]
+        }
+      ]
+    },
+    "outcome": {
+      "modules": [
+        {
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 20,
+          "radius": 8,
+          "layout": "outcome-grid",
+          "items": [
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **· 完成一支动漫风格 AI 音乐 MV**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **· 确定 R&B 音乐方向并完成歌曲生成**"
+            },
+            {
+              "_block": "text",
+              "fontSize": "24",
+              "body": "### **· 实现从主题策划、画面生成到后期剪辑的完整制作**"
+            },
+            {
+              "_block": "video",
+              "src": "https://www.codapan.com/s/ravt7HGKBrMS?embed=1&layout=full",
+              "title": "AI 音乐 MV"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
