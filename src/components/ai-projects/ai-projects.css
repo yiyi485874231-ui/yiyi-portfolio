@@ -708,8 +708,8 @@
 
 /* Case 02 character overview: smaller paired previews with visible captions. */
 .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-overview-pair {
-  width: 72%;
-  max-width: 680px;
+  width: 100%;
+  max-width: none;
   margin: 12px auto 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -742,7 +742,7 @@
 }
 @media (max-width: 700px) {
   .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-overview-pair {
-    width: 88%;
+    width: 100%;
     gap: 8px;
   }
   .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-overview-pair .ai-image-zoom-trigger {
