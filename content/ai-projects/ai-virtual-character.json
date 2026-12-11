@@ -170,15 +170,10 @@
                 "/uploads/ai-projects/file.png",
                 "/uploads/ai-projects/file-1.png"
               ],
-              "_block": "images",
-              "imageLabels": [
-                "女主角色档案",
-                "男主角色档案"
-              ],
-              "layout": "evidence-pair",
               "columns": "2",
               "imageRatio": "original",
-              "imageFit": "contain"
+              "imageFit": "contain",
+              "_block": "images"
             },
             {
               "body": "### **把识别特征拆成可检查的视觉锚点**",
@@ -200,15 +195,10 @@
                 "/uploads/ai-projects/file-2.jpg",
                 "/uploads/ai-projects/file-2.png"
               ],
-              "_block": "images",
-              "imageLabels": [
-                "女主角色视觉锚点",
-                "男主角色视觉锚点"
-              ],
-              "layout": "evidence-anchor-pair",
               "columns": "2",
               "imageRatio": "original",
-              "imageFit": "contain"
+              "imageFit": "contain",
+              "_block": "images"
             },
             {
               "body": "### **先稳定角色，再推进双人关系与剧情**",
@@ -229,14 +219,10 @@
               "images": [
                 "/uploads/ai-projects/file-3.png"
               ],
-              "_block": "images",
-              "imageLabels": [
-                "双角色关系与剧情构思"
-              ],
-              "layout": "evidence-single",
               "columns": "1",
               "imageRatio": "original",
-              "imageFit": "contain"
+              "imageFit": "contain",
+              "_block": "images"
             },
             {
               "body": "### **通过多模型对比，选择适合当前任务的生成方式**",
@@ -258,15 +244,10 @@
                 "/uploads/ai-projects/banana.png",
                 "/uploads/ai-projects/seedream.png"
               ],
-              "_block": "images",
-              "imageLabels": [
-                "Banana 模型测试",
-                "Seedream 模型测试"
-              ],
-              "layout": "evidence-pair",
               "columns": "2",
               "imageRatio": "original",
-              "imageFit": "contain"
+              "imageFit": "contain",
+              "_block": "images"
             },
             {
               "body": "### **用不同角度的参考图补足角色信息**",
@@ -288,15 +269,10 @@
                 "/uploads/ai-projects/file-3.jpg",
                 "/uploads/ai-projects/file-4.jpg"
               ],
-              "_block": "images",
-              "imageLabels": [
-                "女主角色设定总览",
-                "男主角色设定总览"
-              ],
-              "layout": "evidence-overview-pair",
               "columns": "2",
               "imageRatio": "original",
-              "imageFit": "contain"
+              "imageFit": "contain",
+              "_block": "images"
             }
           ]
         }
@@ -331,6 +307,15 @@
               "body": "### **· 推进双角色关系与短片内容构思**",
               "fontSize": "24",
               "_block": "text"
+            },
+            {
+              "images": [
+                "/uploads/ai-projects/file-5.jpg",
+                "/uploads/ai-projects/file-6.jpg",
+                "/uploads/ai-projects/file-7.jpg",
+                "/uploads/ai-projects/file-8.jpg"
+              ],
+              "_block": "images"
             }
           ]
         }
