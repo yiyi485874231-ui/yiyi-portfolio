@@ -886,6 +886,11 @@
   flex-direction: column;
   align-self: stretch;
 }
+/* Keep the adjacent story card stretched to the same grid-row height as the visual-anchor card. */
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card:nth-child(3) {
+  align-self: stretch;
+}
+
 .ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card:nth-child(2) .ai-image-group {
   margin-top: 10px;
   padding-top: 0;
