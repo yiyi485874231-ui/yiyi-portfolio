@@ -855,10 +855,19 @@
 .ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text p:last-child {
   margin-bottom: 0;
 }
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card:nth-child(2) .ai-image-group {
+  margin-top: auto;
+  padding-top: 12px;
+}
 .ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair {
-  width: 58%;
-  max-width: 500px;
-  margin: 12px auto 0;
+  width: 46%;
+  max-width: 360px;
+  margin: 0 auto;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
@@ -875,7 +884,8 @@
 }
 @media (max-width: 700px) {
   .ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair {
-    width: 78%;
+    width: 72%;
+    max-width: 320px;
     gap: 8px;
   }
 }
