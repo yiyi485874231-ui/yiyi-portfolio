@@ -293,7 +293,7 @@
                 "女主角色设定总览",
                 "男主角色设定总览"
               ],
-              "layout": "evidence-pair",
+              "layout": "evidence-overview-pair",
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain"
