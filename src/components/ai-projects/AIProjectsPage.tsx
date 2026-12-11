@@ -192,6 +192,9 @@ function ContentModule({ module, onImageClick }: { module: Module; onImageClick:
           if (item._block === 'text') {
             return item.body ? <RichText body={item.body} fontSize={item.fontSize} key={index} /> : null;
           }
+          if (item._block === 'video') {
+            return item.src ? <VideoEmbed src={item.src} title={item.title} key={index} /> : null;
+          }
           const images = (item.images ?? []).filter(Boolean);
           if (!images.length) return null;
           return (
@@ -226,7 +229,7 @@ function DesignDecisionContent({ modules, onImageClick }: { modules: Module[]; o
     <div className="ai-design-decision-grid">
       {groups.map((group, groupIndex) => {
         const textItems = group.filter((item): item is Extract<ContentItem, { _block: 'text' }> => item._block === 'text' && Boolean(item.body?.trim()));
-        const imageItems = group.filter((item): item is Extract<ContentItem, { _block: 'images' }> => item._block === 'images' && (item.images ?? []).some(Boolean));
+        const imageItems = group.filter((item) => item._block === 'images' && (item.images ?? []).some(Boolean)) as Extract<ContentItem, { _block: 'images' }>[];
         const copy = textItems.map((item) => item.body!.trim()).join('\n\n');
         return (
           <div className="ai-design-decision-card" key={groupIndex}>
