@@ -925,3 +925,35 @@
   -webkit-text-fill-color: #292a27 !important;
   font-weight: 650 !important;
 }
+
+/* Case 02: keep explanatory copy above card fills and image layers without changing layout or sizing. */
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card {
+  position: relative;
+  isolation: isolate;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card > .ai-design-decision-copy {
+  position: relative !important;
+  z-index: 5 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  color: #5f5e58 !important;
+  -webkit-text-fill-color: #5f5e58 !important;
+  transform: none !important;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card > .ai-design-decision-copy h3,
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card > .ai-design-decision-copy p {
+  position: relative !important;
+  z-index: 5 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  text-shadow: none !important;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card > .ai-image-group {
+  position: relative;
+  z-index: 1;
+}
