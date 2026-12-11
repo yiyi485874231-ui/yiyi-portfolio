@@ -315,9 +315,20 @@
                 "/uploads/ai-projects/file-7.jpg",
                 "/uploads/ai-projects/file-8.jpg"
               ],
-              "_block": "images"
+              "_block": "images",
+              "layout": "final-character-grid",
+              "columns": "2",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "imageLabels": [
+                "女主角色总览",
+                "女主人像表情参考库",
+                "男主角色总览",
+                "男主人像表情参考库"
+              ]
             }
-          ]
+          ],
+          "layout": "outcome-grid"
         }
       ]
     }
