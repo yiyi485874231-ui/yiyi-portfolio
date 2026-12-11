@@ -128,15 +128,15 @@ function InlineText({ text }: { text: string }) {
   })}</>;
 }
 
-function RichText({ body, fontSize }: { body: string; fontSize?: number }) {
+function RichText({ body, fontSize, forceVisible = false }: { body: string; fontSize?: number; forceVisible?: boolean }) {
   return (
-    <div className="ai-rich-text" style={fontSize ? { "--ai-text-size": `${fontSize}px` } as CSSProperties : undefined}>
+    <div className={`ai-rich-text${forceVisible ? ' ai-design-decision-copy' : ''}`} style={fontSize ? { "--ai-text-size": `${fontSize}px` } as CSSProperties : undefined}>
       {body.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => {
         const trimmed = paragraph.trim();
         if (trimmed.startsWith('### ')) {
-          return <h3 key={index}><InlineText text={trimmed.slice(4)} /></h3>;
+          return <h3 key={index} style={forceVisible ? { display: 'block', visibility: 'visible', opacity: 1, color: '#292a27', fontSize: '19px', lineHeight: 1.55, margin: '0 0 10px' } : undefined}><InlineText text={trimmed.slice(4)} /></h3>;
         }
-        return <p key={index}><InlineText text={trimmed.replace(/\n/g, ' ')} /></p>;
+        return <p key={index} style={forceVisible ? { display: 'block', visibility: 'visible', opacity: 1, color: '#5f5e58', WebkitTextFillColor: '#5f5e58', fontSize: '13px', lineHeight: 1.85, fontWeight: 400, height: 'auto', maxHeight: 'none', overflow: 'visible', margin: '0 0 10px', textIndent: 0 } : undefined}><InlineText text={trimmed.replace(/\n/g, ' ')} /></p>;
       })}
     </div>
   );
@@ -197,7 +197,7 @@ function DesignDecisionContent({ modules, onImageClick }: { modules: Module[]; o
         <div className="ai-design-decision-card" key={groupIndex}>
           {group.map((item, itemIndex) => {
             if (item._block === 'text') {
-              return item.body ? <RichText body={item.body} fontSize={item.fontSize} key={itemIndex} /> : null;
+              return item.body ? <RichText body={item.body} fontSize={item.fontSize} forceVisible key={itemIndex} /> : null;
             }
             const images = (item.images ?? []).filter(Boolean);
             if (!images.length) return null;
