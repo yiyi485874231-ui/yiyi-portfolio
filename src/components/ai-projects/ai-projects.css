@@ -679,3 +679,51 @@
     gap: 8px;
   }
 }
+
+
+/* Case 02 character overview: smaller paired previews with visible captions. */
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-overview-pair {
+  width: 72%;
+  max-width: 680px;
+  margin: 12px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-overview-pair .ai-image-zoom-trigger {
+  width: 100%;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: #fff;
+  border-radius: 6px;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-overview-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-overview-pair .ai-image-label {
+  display: block;
+  margin-top: 8px;
+  color: #77746d;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-overview-pair {
+    width: 88%;
+    gap: 8px;
+  }
+  .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-overview-pair .ai-image-zoom-trigger {
+    padding: 6px;
+  }
+  .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-overview-pair .ai-image-label {
+    font-size: 10px;
+  }
+}
