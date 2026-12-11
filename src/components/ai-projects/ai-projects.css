@@ -879,3 +879,27 @@
     gap: 8px;
   }
 }
+
+/* Case 02 only: explicitly restore every heading and explanatory paragraph in all five design-decision cards. */
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text,
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text h3,
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text p {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text h3 {
+  color: #292a27 !important;
+  font-size: 19px !important;
+  line-height: 1.55 !important;
+  margin: 0 0 10px !important;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text p {
+  color: #5f5e58 !important;
+  font-size: 13px !important;
+  line-height: 1.85 !important;
+  margin: 0 0 10px !important;
+}
