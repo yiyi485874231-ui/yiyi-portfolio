@@ -892,9 +892,11 @@
   overflow: visible !important;
 }
 .ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text h3 {
-  color: #292a27 !important;
-  font-size: 19px !important;
-  line-height: 1.55 !important;
+  color: #1f1f1f !important;
+  -webkit-text-fill-color: #1f1f1f !important;
+  font-size: 24px !important;
+  line-height: 1.5 !important;
+  font-weight: 600 !important;
   margin: 0 0 10px !important;
 }
 .ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text p {
