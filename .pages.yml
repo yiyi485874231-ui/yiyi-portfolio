@@ -474,3 +474,189 @@ content:
       - name: sortOrder
         label: 排序数字
         type: number
+      - name: aiCaseCollection
+        label: AI 项目案例
+        type: group
+        items:
+          - name: aiProjects
+            label: AI 项目案例
+            type: collection
+            path: content/ai-projects
+            format: json
+            filename: "{primary}.json"
+            exclude: [.gitkeep]
+            view:
+              primary: title
+              fields: [title, slug, sortOrder]
+              sort: [sortOrder, title]
+              default: { sort: sortOrder, order: asc }
+            fields:
+              - name: slug
+                label: 页面路径
+                type: string
+                required: true
+              - name: title
+                label: 案例名称
+                type: string
+                required: true
+              - name: english
+                label: 英文标题
+                type: string
+              - name: number
+                label: 案例编号
+                type: string
+              - name: discipline
+                label: 项目方向
+                type: string
+              - name: summary
+                label: 案例简介
+                type: text
+              - name: capability
+                label: 能力标签
+                type: string
+              - name: sortOrder
+                label: 排序数字
+                type: number
+              - name: sections
+                label: 五个 HR 内容分区
+                type: object
+                fields:
+                  - name: problem
+                    label: 01｜解决了什么问题
+                    component: aiSection
+                  - name: responsibilities
+                    label: 02｜我负责什么
+                    component: aiSection
+                  - name: aiContribution
+                    label: 03｜AI 参与了哪些环节
+                    component: aiSection
+                  - name: designDecisions
+                    label: 04｜关键设计判断
+                    component: aiSection
+                  - name: outcome
+                    label: 05｜最终结果
+                    component: aiSection
+
+components:
+  aiSection:
+    type: object
+    fields:
+      - name: modules
+        label: 自由布局模块（可重复添加）
+        type: object
+        list:
+          max: 30
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title}"
+        fields:
+          - name: title
+            label: 模块标题
+            type: string
+          - name: background
+            label: 背景颜色（HEX）
+            type: string
+            description: 例如 #F1E7DF；留空使用默认背景
+          - name: width
+            label: 模块宽度
+            type: select
+            options:
+              values:
+                - { label: 整行, value: full }
+                - { label: 半行, value: half }
+                - { label: 三分之一, value: third }
+          - name: moduleAlign
+            label: 模块对齐
+            type: select
+            options:
+              values: [left, center, right]
+          - name: spacing
+            label: 模块间距
+            type: select
+            options:
+              values: [compact, standard, spacious]
+          - name: size
+            label: 模块尺寸
+            type: select
+            options:
+              values: [compact, standard, spacious]
+          - name: height
+            label: 最小高度（高级，可留空）
+            type: number
+          - name: padding
+            label: 内边距（高级，可留空）
+            type: number
+          - name: radius
+            label: 圆角大小（像素）
+            type: number
+          - name: layout
+            label: 内容排列
+            type: select
+            options:
+              values:
+                - { label: 纵向排列, value: vertical }
+                - { label: 横向排列, value: horizontal }
+          - name: items
+            label: 内容项（文字 / 图片 / 视频，可排序）
+            type: block
+            list:
+              max: 40
+              collapsible:
+                collapsed: true
+                summary: "{_block} · {index}"
+            blocks:
+              - name: text
+                label: 文字段落
+                fields:
+                  - name: body
+                    label: 文字内容
+                    type: rich-text
+                  - name: fontSize
+                    label: 字号（像素）
+                    type: number
+              - name: images
+                label: 图片组
+                fields:
+                  - name: images
+                    label: 图片（可多张上传）
+                    type: image
+                    list: true
+                    options:
+                      path: public/uploads/ai-projects
+                  - name: columns
+                    label: 每行图片数量
+                    type: select
+                    options:
+                      values: ["1", "2", "3", "4"]
+                  - name: imageRatio
+                    label: 图片比例
+                    type: select
+                    options:
+                      values: [original, landscape, square, portrait]
+                  - name: imageFit
+                    label: 图片显示
+                    type: select
+                    options:
+                      values:
+                        - { label: 完整显示, value: contain }
+                        - { label: 填充裁切, value: cover }
+                  - name: caption
+                    label: 图片组说明
+                    type: text
+                  - name: layout
+                    label: 图片布局样式
+                    type: string
+                    description: 高级字段，控制案例中的特殊图片布局
+                  - name: imageLabels
+                    label: 每张图片的说明（按图片顺序填写）
+                    type: string
+                    list: true
+              - name: video
+                label: 视频嵌入
+                fields:
+                  - name: src
+                    label: 视频嵌入地址
+                    type: string
+                  - name: title
+                    label: 视频标题
+                    type: string
