@@ -1,0 +1,1005 @@
+/* AI Projects — scoped styles, aligned with the existing warm editorial portfolio language */
+.ai-page {
+  min-height: 100vh;
+  background: #faf9f6;
+  color: #292a27;
+  font-family: var(--font-body, inherit);
+}
+.ai-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 68px;
+  padding: 0 clamp(20px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid rgba(120, 113, 108, .2);
+  background: rgba(250, 249, 246, .95);
+  backdrop-filter: blur(14px);
+}
+.ai-wordmark {
+  color: #292a27;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .14em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ai-wordmark span { color: #a8a29e; }
+.ai-header-nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 38px); }
+.ai-header-nav a, .ai-back-link {
+  color: #898780;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.ai-header-nav a:hover, .ai-back-link:hover { color: #292a27; }
+.ai-header-nav a.is-current { color: #292a27; font-weight: 650; }
+.ai-back-link { white-space: nowrap; }
+.ai-hero, .ai-project-list, .ai-method-note, .ai-detail-hero, .ai-case-outline, .ai-five-questions, .ai-footer {
+  width: min(1160px, calc(100% - 48px));
+  margin-inline: auto;
+}
+.ai-hero { padding: clamp(66px, 9vw, 124px) 0 30px; }
+.ai-eyebrow, .ai-kicker, .ai-project-en, .ai-project-index, .ai-project-side-label, .ai-method-label, .ai-case-outline-heading > span, .ai-case-section-title > span, .ai-case-number, .ai-detail-meta span, .ai-footer {
+  font-size: 10px;
+  letter-spacing: .19em;
+  color: #96938b;
+}
+.ai-eyebrow { display: flex; align-items: center; gap: 12px; }
+.ai-eyebrow i { width: 28px; height: 1px; background: #c8c3ba; display: inline-block; }
+.ai-hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 9vw;
+  align-items: end;
+  margin-top: 52px;
+}
+.ai-kicker { margin: 0 0 20px; }
+.ai-hero h1, .ai-detail-hero h1 {
+  margin: 0;
+  font-size: clamp(42px, 6.8vw, 84px);
+  line-height: 1.12;
+  letter-spacing: -.065em;
+  font-weight: 520;
+}
+.ai-hero h1 em { color: #99958c; font-style: normal; }
+.ai-hero-aside { max-width: 360px; padding-bottom: 8px; }
+.ai-hero-aside p { margin: 0; font-size: 15px; line-height: 2; color: #5f5e58; }
+.ai-hero-aside span { display: block; margin-top: 20px; font-size: 12px; color: #99958c; }
+.ai-hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: clamp(64px, 9vw, 116px);
+  padding-bottom: 16px;
+  border-bottom: 1px solid #dcd8d0;
+  color: #99958c;
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+.ai-project-list { padding-bottom: 90px; }
+.ai-project-card {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) 100px;
+  gap: 28px;
+  padding: 34px 0 38px;
+  border-bottom: 1px solid #e2ded6;
+  color: inherit;
+  text-decoration: none;
+  transition: padding .25s ease, background .25s ease;
+}
+.ai-project-card:hover { padding-inline: 14px; background: rgba(255,255,255,.58); }
+.ai-project-index { padding-top: 5px; }
+.ai-project-index span { color: #c0bbb2; }
+.ai-project-en { margin: 0 0 12px; }
+.ai-project-main h2 { margin: 0; font-size: clamp(24px, 3vw, 38px); font-weight: 520; letter-spacing: -.04em; }
+.ai-project-summary { max-width: 660px; margin: 14px 0 20px; color: #77746d; font-size: 14px; line-height: 1.9; }
+.ai-project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.ai-project-tags span { border: 1px solid #dedad2; border-radius: 99px; padding: 7px 11px; color: #77746d; font-size: 10px; }
+.ai-project-side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; color: #96938b; }
+.ai-project-arrow { font-size: 28px; line-height: 1; transition: transform .2s ease; }
+.ai-project-card:hover .ai-project-arrow { transform: translate(4px, -4px); color: #292a27; }
+.ai-method-note {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 50px;
+  padding: 56px 0 72px;
+  border-top: 1px solid #dcd8d0;
+}
+.ai-method-note h2, .ai-five-questions h2 { margin: 0; font-size: clamp(30px, 4vw, 48px); line-height: 1.25; letter-spacing: -.05em; font-weight: 520; }
+.ai-method-note p { max-width: 620px; margin: 20px 0 0; color: #77746d; font-size: 14px; line-height: 2; }
+.ai-footer { display: flex; justify-content: space-between; padding: 22px 0 28px; border-top: 1px solid #e2ded6; }
+.ai-footer a { color: inherit; text-decoration: none; }
+.ai-detail-hero { padding: clamp(62px, 8vw, 110px) 0 58px; }
+.ai-detail-hero .ai-kicker { margin-top: 58px; }
+.ai-detail-hero h1 { font-size: clamp(38px, 5.6vw, 68px); }
+.ai-detail-intro { max-width: 680px; margin: 24px 0 42px; color: #77746d; font-size: 15px; line-height: 2; }
+.ai-detail-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-top: 22px; border-top: 1px solid #dcd8d0; }
+.ai-detail-meta div { display: flex; flex-direction: column; gap: 10px; }
+.ai-detail-meta strong { font-size: 12px; line-height: 1.8; font-weight: 500; color: #55534e; }
+.ai-case-outline { padding: 58px 0 30px; border-top: 1px solid #dcd8d0; }
+.ai-case-outline-heading { display: flex; justify-content: space-between; gap: 24px; align-items: baseline; margin-bottom: 30px; }
+.ai-case-outline-heading p { margin: 0; color: #99958c; font-size: 12px; }
+.ai-case-section { display: grid; grid-template-columns: 54px 1fr 1.1fr; gap: 22px; align-items: start; padding: 28px 0; border-top: 1px solid #e2ded6; }
+.ai-case-number { padding-top: 4px; }
+.ai-case-section-title > span { font-size: 9px; }
+.ai-case-section-title h2 { margin: 8px 0 0; font-size: 30px; font-weight: 520; letter-spacing: -.035em; }
+.ai-case-section > p { margin: 2px 0 0; color: #77746d; font-size: 13px; line-height: 1.8; }
+.ai-evidence-placeholder { grid-column: 2 / -1; min-height: 92px; display: flex; align-items: center; justify-content: center; margin-top: 4px; border: 1px dashed #d5d0c7; color: #aaa59b; font-size: 11px; letter-spacing: .08em; }
+.ai-five-questions { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 62px 0 76px; border-top: 1px solid #dcd8d0; }
+.ai-five-questions .ai-kicker { grid-column: 1 / -1; margin: 0; }
+.ai-five-questions ol { margin: 0; padding: 0; list-style: none; counter-reset: question; }
+.ai-five-questions li { counter-increment: question; padding: 12px 0; border-bottom: 1px solid #e2ded6; color: #69665f; font-size: 14px; }
+.ai-five-questions li::before { content: '0' counter(question); display: inline-block; width: 40px; color: #aaa59b; font-size: 10px; letter-spacing: .1em; }
+@media (max-width: 700px) {
+  .ai-header { height: 60px; padding-inline: 18px; gap: 12px; }
+  .ai-header-nav { gap: 12px; }
+  .ai-header-nav a, .ai-back-link { font-size: 11px; }
+  .ai-wordmark { font-size: 10px; }
+  .ai-hero, .ai-project-list, .ai-method-note, .ai-detail-hero, .ai-case-outline, .ai-five-questions, .ai-footer { width: calc(100% - 36px); }
+  .ai-hero-grid { grid-template-columns: 1fr; gap: 28px; margin-top: 38px; }
+  .ai-hero-aside { max-width: 520px; }
+  .ai-project-card { grid-template-columns: 42px minmax(0, 1fr) 28px; gap: 12px; padding: 26px 0; }
+  .ai-project-main h2 { font-size: 23px; }
+  .ai-project-summary { font-size: 12px; }
+  .ai-project-tags span { font-size: 9px; }
+  .ai-project-side-label { display: none; }
+  .ai-method-note { grid-template-columns: 1fr; gap: 22px; }
+  .ai-detail-meta { grid-template-columns: 1fr; gap: 18px; }
+  .ai-case-outline-heading { display: block; }
+  .ai-case-outline-heading p { margin-top: 12px; }
+  .ai-case-section { grid-template-columns: 34px 1fr; gap: 10px 14px; }
+  .ai-case-section > p { grid-column: 2; }
+  .ai-evidence-placeholder { grid-column: 2; }
+  .ai-five-questions { grid-template-columns: 1fr; gap: 22px; }
+  .ai-five-questions .ai-kicker { grid-column: auto; }
+  .ai-footer { font-size: 8px; letter-spacing: .12em; }
+}
+
+
+/* CMS-driven case content */
+.ai-case-section { grid-template-columns: 54px minmax(190px, .72fr) minmax(0, 1.45fr); }
+.ai-case-section-content { min-width: 0; display: flex; flex-wrap: wrap; gap: 18px; }
+.ai-content-module { min-width: 0; color: #55534e; }
+.ai-content-module.is-full { flex: 1 1 100%; }
+.ai-content-module.is-half { flex: 1 1 calc(50% - 9px); }
+.ai-content-module.is-third { flex: 1 1 calc(33.333% - 12px); }
+.ai-content-module.space-compact { margin-bottom: 0; }
+.ai-content-module.space-standard { margin-bottom: 8px; }
+.ai-content-module.space-spacious { margin-bottom: 18px; }
+.ai-module-title { margin: 0 0 14px; color: #292a27; font-size: 18px; font-weight: 550; }
+.ai-module-items { display: flex; flex-direction: column; gap: 18px; }
+.ai-rich-text { color: #5f5e58; font-size: var(--ai-text-size, 14px); line-height: 2; }
+.ai-rich-text h3 { margin: 0 0 14px; color: #292a27; font-size: var(--ai-text-size, clamp(20px, 2.3vw, 27px)); line-height: 1.5; font-weight: 600; letter-spacing: -.025em; }
+.ai-rich-text p { margin: 0 0 12px; }
+.ai-rich-text p:last-child { margin-bottom: 0; }
+.ai-rich-text strong { color: #292a27; font-weight: 650; }
+.ai-rich-text em { font-style: italic; }
+.ai-rich-text u { text-decoration: underline; text-underline-offset: 3px; }
+.ai-image-group { min-width: 0; margin: 0; }
+.ai-image-grid { display: grid; gap: 12px; align-items: start; }
+.ai-image-grid img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 4px; background: #f4f2ee; }
+.ai-image-group figcaption { margin-top: 12px; color: #96938b; font-size: 11px; line-height: 1.8; text-align: center; }
+.ai-case-section-content .ai-evidence-placeholder { width: 100%; min-height: 80px; margin-top: 0; }
+@media (max-width: 700px) {
+  .ai-case-section { grid-template-columns: 34px minmax(0, 1fr); }
+  .ai-case-section-content { grid-column: 2; }
+  .ai-content-module.is-half, .ai-content-module.is-third { flex-basis: 100%; }
+  .ai-image-grid { gap: 8px; }
+}
+
+
+/* Click-to-zoom image lightbox */
+.ai-image-zoom-trigger { position: relative; display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; text-align: inherit; }
+.ai-image-zoom-trigger img { transition: filter .2s ease; }
+.ai-image-zoom-trigger:hover img { filter: brightness(.94); }
+.ai-image-zoom-hint { position: absolute; right: 10px; bottom: 10px; padding: 5px 9px; border-radius: 999px; background: rgba(35,35,32,.72); color: #fff; font-size: 11px; opacity: 0; transition: opacity .2s ease; }
+.ai-image-zoom-trigger:hover .ai-image-zoom-hint, .ai-image-zoom-trigger:focus-visible .ai-image-zoom-hint { opacity: 1; }
+.ai-image-zoom-trigger:focus-visible { outline: 2px solid #8b887e; outline-offset: 3px; }
+.ai-lightbox { position: fixed; z-index: 9999; inset: 0; display: flex; align-items: center; justify-content: center; padding: 5vh 5vw; background: rgba(18,18,17,.88); backdrop-filter: blur(5px); }
+.ai-lightbox-dialog { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.ai-lightbox-dialog > img { display: block; max-width: min(100%, 1200px); max-height: 86vh; width: auto; height: auto; object-fit: contain; box-shadow: 0 18px 70px rgba(0,0,0,.28); }
+.ai-lightbox-close, .ai-lightbox-nav { position: absolute; z-index: 1; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(20,20,20,.45); color: #fff; cursor: pointer; }
+.ai-lightbox-close { top: 0; right: 0; width: 42px; height: 42px; font-size: 28px; line-height: 1; }
+.ai-lightbox-nav { top: 50%; width: 44px; height: 44px; transform: translateY(-50%); font-size: 34px; line-height: 1; }
+.ai-lightbox-prev { left: 0; }
+.ai-lightbox-next { right: 0; }
+.ai-lightbox-count { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.76); font-size: 11px; white-space: nowrap; }
+@media (max-width: 700px) {
+  .ai-lightbox { padding: 7vh 14px; }
+  .ai-lightbox-dialog > img { max-width: 100%; max-height: 82vh; }
+  .ai-lightbox-nav { width: 36px; height: 36px; }
+  .ai-lightbox-prev { left: 2px; }
+  .ai-lightbox-next { right: 2px; }
+  .ai-lightbox-close { top: -38px; right: 0; }
+}
+
+/* Responsibilities: match the case-study typography system with a clear two-level hierarchy */
+.ai-case-section-responsibilities .ai-rich-text h3 {
+  margin: 0 0 3px;
+  color: #292a27;
+  font-size: var(--ai-text-size, 18px);
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+.ai-case-section-responsibilities .ai-rich-text p {
+  margin: 0 0 18px;
+  color: #5f5e58;
+  font-size: 14px;
+  line-height: 2;
+}
+.ai-case-section-responsibilities .ai-rich-text p:last-child { margin-bottom: 0; }
+
+
+/* Outcome section: concise 2×2 result grid and desktop-led device showcase */
+.ai-content-module.layout-outcome-grid .ai-module-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+  row-gap: 16px;
+}
+.ai-content-module.layout-outcome-grid .ai-rich-text h3 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.55;
+}
+.ai-content-module.layout-outcome-grid .ai-rich-text:nth-child(n + 5) {
+  grid-column: 1 / -1;
+}
+.ai-content-module.layout-outcome-grid .ai-rich-text:nth-child(5) { margin-top: 14px; }
+.ai-content-module.layout-outcome-grid .ai-rich-text:nth-child(6) { margin-top: -10px; }
+.ai-detail-ai-music-mv .ai-content-module.layout-outcome-grid .ai-rich-text:nth-child(3) { grid-column: 1 / -1; }
+.ai-image-grid.layout-device-showcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 4vw, 42px);
+  width: 100%;
+}
+.ai-image-grid.layout-device-showcase .ai-image-zoom-trigger:first-child { flex: 0 1 72%; }
+.ai-image-grid.layout-device-showcase .ai-image-zoom-trigger:nth-child(2) { flex: 0 1 22%; }
+.ai-image-grid.layout-device-showcase img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain !important;
+  background: transparent;
+}
+.ai-image-label {
+  display: block;
+  margin-top: 9px;
+  color: #77746d;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .ai-content-module.layout-outcome-grid .ai-module-items { column-gap: 14px; row-gap: 12px; }
+  .ai-content-module.layout-outcome-grid .ai-rich-text h3 { font-size: 15px; }
+  .ai-image-grid.layout-device-showcase { gap: 12px; }
+  .ai-image-grid.layout-device-showcase .ai-image-zoom-trigger:first-child { flex-basis: 70%; }
+  .ai-image-grid.layout-device-showcase .ai-image-zoom-trigger:nth-child(2) { flex-basis: 24%; }
+  .ai-image-grid.layout-device-showcase img { max-height: 300px; }
+}
+
+
+/* Design-decision evidence: image cards adapt to each source image's natural ratio */
+.ai-case-section-designDecisions .ai-image-group {
+  width: 100%;
+  margin: 10px 0 54px;
+}
+.ai-case-section-designDecisions .ai-image-group:last-child {
+  margin-bottom: 0;
+}
+.ai-case-section-designDecisions .ai-image-grid.layout-evidence-compact {
+  width: 58%;
+  max-width: 640px;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ai-case-section-designDecisions .ai-image-grid.layout-evidence-single {
+  width: 82%;
+  max-width: 900px;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ai-case-section-designDecisions .ai-image-grid.layout-evidence-pair {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.ai-case-section-designDecisions .ai-image-zoom-trigger {
+  height: auto;
+  min-width: 0;
+  display: block;
+  padding: 14px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e8e3da;
+}
+.ai-case-section-designDecisions .ai-image-zoom-trigger img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 560px;
+  margin: 0 auto;
+  object-fit: contain !important;
+  background: transparent;
+}
+.ai-case-section-designDecisions .ai-image-zoom-hint {
+  right: 20px;
+  bottom: 20px;
+}
+@media (max-width: 640px) {
+  .ai-case-section-designDecisions .ai-image-grid.layout-evidence-compact {
+    width: 82%;
+  }
+  .ai-case-section-designDecisions .ai-image-grid.layout-evidence-single {
+    width: 100%;
+  }
+  .ai-case-section-designDecisions .ai-image-grid.layout-evidence-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .ai-case-section-designDecisions .ai-image-group {
+    margin-bottom: 38px;
+  }
+  .ai-case-section-designDecisions .ai-image-zoom-trigger {
+    padding: 10px;
+  }
+  .ai-case-section-designDecisions .ai-image-zoom-hint {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+
+/* AI contribution evidence: three images in one horizontal row; scoped to this section only */
+.ai-case-section-aiContribution .ai-module-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.ai-case-section-aiContribution .ai-image-group {
+  width: 100%;
+  min-width: 0;
+  margin: 10px 0 0;
+}
+.ai-case-section-aiContribution .ai-image-grid.layout-evidence-single {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ai-case-section-aiContribution .ai-image-zoom-trigger {
+  height: auto;
+  min-width: 0;
+  display: block;
+  padding: 10px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e8e3da;
+}
+.ai-case-section-aiContribution .ai-image-zoom-trigger img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 360px;
+  margin: 0 auto;
+  object-fit: contain !important;
+  background: transparent;
+}
+.ai-case-section-aiContribution .ai-image-zoom-hint {
+  right: 16px;
+  bottom: 16px;
+}
+@media (max-width: 760px) {
+  .ai-case-section-aiContribution .ai-module-items {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .ai-case-section-aiContribution .ai-image-grid.layout-evidence-single {
+    width: 100%;
+  }
+  .ai-case-section-aiContribution .ai-image-zoom-trigger {
+    padding: 10px;
+  }
+}
+
+
+/* Case 02 AI contribution: show the two process images as a full-width paired gallery. */
+.ai-detail-ai-virtual-character .ai-case-section-aiContribution .ai-content-module:nth-child(2) .ai-module-items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.ai-detail-ai-virtual-character .ai-case-section-aiContribution .ai-content-module:nth-child(2) .ai-image-group {
+  width: 100%;
+  margin: 0;
+}
+.ai-detail-ai-virtual-character .ai-case-section-aiContribution .ai-content-module:nth-child(2) .ai-image-grid {
+  width: 100%;
+  max-width: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.ai-detail-ai-virtual-character .ai-case-section-aiContribution .ai-content-module:nth-child(2) .ai-image-zoom-trigger img {
+  max-height: 520px;
+}
+@media (max-width: 760px) {
+  .ai-detail-ai-virtual-character .ai-case-section-aiContribution .ai-content-module:nth-child(2) .ai-image-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+/* AI contribution text: keep each heading directly paired with its explanation.
+   The second module (evidence images) retains its existing three-column grid. */
+.ai-case-section-aiContribution .ai-content-module:first-child .ai-module-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.ai-case-section-aiContribution .ai-content-module:first-child .ai-rich-text h3 {
+  margin: 0 0 2px;
+  line-height: 1.5;
+}
+.ai-case-section-aiContribution .ai-content-module:first-child .ai-rich-text p {
+  margin: 0 0 18px;
+  line-height: 1.9;
+}
+.ai-case-section-aiContribution .ai-content-module:first-child .ai-rich-text:last-child p {
+  margin-bottom: 0;
+}
+
+
+/* Case 01 only: compact two-column design-decision cards */
+.ai-detail-portfolio-website .ai-case-section-designDecisions {
+  grid-template-columns: 54px repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+  row-gap: 22px;
+}
+.ai-detail-portfolio-website .ai-case-section-designDecisions > .ai-case-section-title {
+  grid-column: 2;
+  grid-row: 1;
+}
+.ai-detail-portfolio-website .ai-case-section-designDecisions > .ai-case-section-content {
+  display: contents;
+}
+.ai-detail-portfolio-website .ai-design-decision-grid {
+  display: contents;
+}
+.ai-detail-portfolio-website .ai-design-decision-card {
+  min-width: 0;
+  padding: 18px;
+  border-radius: 8px;
+  background: #f7f4ee;
+}
+.ai-detail-portfolio-website .ai-design-decision-card:first-child {
+  grid-column: 3;
+  grid-row: 1;
+}
+.ai-detail-portfolio-website .ai-design-decision-card:nth-child(n + 2) {
+  grid-column: 2;
+}
+.ai-detail-portfolio-website .ai-design-decision-card:nth-child(2n + 1):not(:first-child) {
+  grid-column: 3;
+}
+.ai-detail-portfolio-website .ai-design-decision-card .ai-rich-text h3 {
+  margin-bottom: 10px;
+  font-size: 19px;
+  line-height: 1.55;
+}
+.ai-detail-portfolio-website .ai-design-decision-card .ai-rich-text p {
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.85;
+}
+.ai-detail-portfolio-website .ai-design-decision-card .ai-rich-text p:last-child {
+  margin-bottom: 0;
+}
+.ai-detail-portfolio-website .ai-design-decision-card .ai-image-group {
+  margin: 12px 0 0;
+}
+.ai-detail-portfolio-website .ai-design-decision-card .ai-image-grid.layout-evidence-single,
+.ai-detail-portfolio-website .ai-design-decision-card .ai-image-grid.layout-evidence-compact {
+  width: 100%;
+  max-width: none;
+}
+.ai-detail-portfolio-website .ai-design-decision-card .ai-image-zoom-trigger {
+  padding: 10px;
+}
+@media (max-width: 700px) {
+  .ai-detail-portfolio-website .ai-case-section-designDecisions {
+    grid-template-columns: 34px minmax(0, 1fr);
+    row-gap: 14px;
+  }
+  .ai-detail-portfolio-website .ai-case-section-designDecisions > .ai-case-section-title {
+    grid-column: 2;
+    grid-row: auto;
+  }
+  .ai-detail-portfolio-website .ai-case-section-designDecisions > .ai-case-section-content {
+    display: block;
+    grid-column: 2;
+  }
+  .ai-detail-portfolio-website .ai-design-decision-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .ai-detail-portfolio-website .ai-design-decision-card,
+  .ai-detail-portfolio-website .ai-design-decision-card:first-child,
+  .ai-detail-portfolio-website .ai-design-decision-card:nth-child(n + 2),
+  .ai-detail-portfolio-website .ai-design-decision-card:nth-child(2n + 1):not(:first-child) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+
+/* Case 01 only: retain the unified evidence frame for the companion character.
+   All other design-decision images keep their original, content-led sizing. */
+.ai-detail-portfolio-website .ai-design-decision-card:nth-child(5) .ai-image-group {
+  margin: 14px 0 0;
+}
+.ai-detail-portfolio-website .ai-design-decision-card:nth-child(5) .ai-image-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.ai-detail-portfolio-website .ai-design-decision-card:nth-child(5) .ai-image-zoom-trigger {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  padding: 10px;
+}
+.ai-detail-portfolio-website .ai-design-decision-card:nth-child(5) .ai-image-zoom-trigger img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  object-fit: contain !important;
+}
+.ai-detail-portfolio-website .ai-design-decision-card:nth-child(5) .ai-image-label {
+  margin-top: 6px;
+  line-height: 1.4;
+}
+@media (max-width: 700px) {
+  .ai-detail-portfolio-website .ai-design-decision-card:nth-child(5) .ai-image-zoom-trigger {
+    padding: 8px;
+  }
+}
+
+
+/* Case 02 only: two-column design-decision cards with paired character evidence. */
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions {
+  grid-template-columns: 54px repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+  row-gap: 22px;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions > .ai-case-section-title {
+  grid-column: 2;
+  grid-row: 1;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions > .ai-case-section-content {
+  display: contents;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-grid {
+  display: contents;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card {
+  min-width: 0;
+  padding: 18px;
+  border-radius: 8px;
+  background: #f7f4ee;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card:first-child {
+  grid-column: 3;
+  grid-row: 1;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card:nth-child(n + 2) {
+  grid-column: 2;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card:nth-child(2n + 1):not(:first-child) {
+  grid-column: 3;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-rich-text h3 {
+  margin-bottom: 10px;
+  font-size: 19px;
+  line-height: 1.55;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-rich-text p {
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.85;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-rich-text p:last-child {
+  margin-bottom: 0;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-group {
+  margin: 12px 0 0;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-pair,
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-single {
+  width: 100%;
+  max-width: none;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-zoom-trigger {
+  padding: 10px;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-label {
+  margin-top: 8px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+@media (max-width: 700px) {
+  .ai-detail-ai-virtual-character .ai-case-section-designDecisions {
+    grid-template-columns: 34px minmax(0, 1fr);
+    row-gap: 14px;
+  }
+  .ai-detail-ai-virtual-character .ai-case-section-designDecisions > .ai-case-section-title {
+    grid-column: 2;
+    grid-row: auto;
+  }
+  .ai-detail-ai-virtual-character .ai-case-section-designDecisions > .ai-case-section-content {
+    display: block;
+    grid-column: 2;
+  }
+  .ai-detail-ai-virtual-character .ai-design-decision-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .ai-detail-ai-virtual-character .ai-design-decision-card,
+  .ai-detail-ai-virtual-character .ai-design-decision-card:first-child,
+  .ai-detail-ai-virtual-character .ai-design-decision-card:nth-child(n + 2),
+  .ai-detail-ai-virtual-character .ai-design-decision-card:nth-child(2n + 1):not(:first-child) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+
+/* Case 02 anchor portraits: equal visual frames, crop excess lower clothing. */
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair {
+  width: 72%;
+  max-width: 680px;
+  margin: 12px auto 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair .ai-image-zoom-trigger {
+  width: 100%;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: visible;
+  background: #fff;
+  border-radius: 6px;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair .ai-image-label {
+  display: block;
+  margin-top: 8px;
+  color: #77746d;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair {
+    width: 88%;
+    gap: 8px;
+  }
+  .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair .ai-image-zoom-trigger {
+    padding: 6px;
+  }
+  .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair .ai-image-label {
+    font-size: 10px;
+  }
+}
+
+
+/* Case 02 character overview: smaller paired previews with visible captions. */
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-overview-pair {
+  width: 100%;
+  max-width: none;
+  margin: 12px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-overview-pair .ai-image-zoom-trigger {
+  width: 100%;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: #fff;
+  border-radius: 6px;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-overview-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-overview-pair .ai-image-label {
+  display: block;
+  margin-top: 8px;
+  color: #77746d;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-overview-pair {
+    width: 100%;
+    gap: 8px;
+  }
+  .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-overview-pair .ai-image-zoom-trigger {
+    padding: 6px;
+  }
+  .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-overview-pair .ai-image-label {
+    font-size: 10px;
+  }
+}
+
+
+/* Case 02 only: final character assets in a balanced two-by-two gallery. */
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid {
+  width: 100%;
+}
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-module-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+  row-gap: 16px;
+}
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  align-items: start;
+}
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid .ai-image-zoom-trigger {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: #fff;
+  border-radius: 6px;
+}
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  object-fit: contain !important;
+}
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid .ai-image-label {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-module-items {
+    column-gap: 14px;
+    row-gap: 12px;
+  }
+  .ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid {
+    gap: 10px;
+  }
+  .ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid .ai-image-zoom-trigger {
+    padding: 6px;
+  }
+}
+
+
+/* Case 02 final result: let the gallery span the full card width beneath the text. */
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-module-items > .ai-image-group {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 4px 0 0;
+}
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid {
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid .ai-image-zoom-trigger {
+  padding: 12px;
+}
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid img {
+  width: 100%;
+  max-height: 480px;
+}
+@media (max-width: 700px) {
+  .ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-module-items > .ai-image-group {
+    grid-column: 1 / -1;
+  }
+  .ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid {
+    gap: 10px;
+  }
+}
+
+
+/* Case 02 design decisions: restore explanatory copy and keep anchor evidence compact. */
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  color: #5f5e58;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text p {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  margin: 0 0 10px;
+  color: #5f5e58;
+  font-size: 13px;
+  line-height: 1.85;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text p:last-child {
+  margin-bottom: 0;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card:nth-child(2) .ai-image-group {
+  margin-top: 10px;
+  padding-top: 0;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair {
+  width: 74%;
+  max-width: 560px;
+  margin: 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair .ai-image-zoom-trigger {
+  padding: 7px;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair .ai-image-label {
+  display: block;
+  margin-top: 7px;
+  color: #77746d;
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card:nth-child(3) .ai-image-label {
+  display: block;
+  margin-top: 8px;
+  color: #77746d;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair {
+    width: 92%;
+    max-width: 560px;
+    gap: 8px;
+  }
+}
+
+/* Case 02 only: explicitly restore every heading and explanatory paragraph in all five design-decision cards. */
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text,
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text h3,
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text p {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text h3 {
+  color: #1f1f1f !important;
+  -webkit-text-fill-color: #1f1f1f !important;
+  font-size: 24px !important;
+  line-height: 1.5 !important;
+  font-weight: 600 !important;
+  margin: 0 0 10px !important;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text p {
+  color: #5f5e58 !important;
+  font-size: 13px !important;
+  line-height: 1.85 !important;
+  margin: 0 0 10px !important;
+}
+
+/* Case 02 only: restore the existing small explanatory copy in all five design-decision cards. No layout or image rules. */
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text > p {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #5f5e58 !important;
+  -webkit-text-fill-color: #5f5e58 !important;
+  font-size: 13px !important;
+  line-height: 1.85 !important;
+  font-weight: 400 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 0 0 10px !important;
+  text-indent: 0 !important;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text > p strong {
+  color: #292a27 !important;
+  -webkit-text-fill-color: #292a27 !important;
+  font-weight: 650 !important;
+}
+
+/* Case 02: keep explanatory copy above card fills and image layers without changing layout or sizing. */
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card {
+  position: relative;
+  isolation: isolate;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card > .ai-design-decision-copy {
+  position: relative !important;
+  z-index: 5 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  color: #5f5e58 !important;
+  -webkit-text-fill-color: #5f5e58 !important;
+  transform: none !important;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card > .ai-design-decision-copy h3,
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card > .ai-design-decision-copy p {
+  position: relative !important;
+  z-index: 5 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  text-shadow: none !important;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card > .ai-image-group {
+  position: relative;
+  z-index: 1;
+}

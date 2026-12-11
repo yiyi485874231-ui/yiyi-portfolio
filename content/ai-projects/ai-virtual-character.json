@@ -1,0 +1,378 @@
+{
+  "slug": "ai-virtual-character",
+  "title": "AI 虚拟人物创作与角色一致性探索",
+  "english": "AI VIRTUAL CHARACTER",
+  "number": "02",
+  "discipline": "AI 图像生成与角色设计",
+  "summary": "从人物设定、形象生成到角色一致性控制，探索如何借助 AI 将虚拟人物从单张肖像延展为可持续创作的角色资产。",
+  "capability": "角色设定 · 提示词设计 · 一致性控制",
+  "sortOrder": 2,
+  "sections": {
+    "problem": {
+      "modules": [
+        {
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 20,
+          "radius": 8,
+          "items": [
+            {
+              "body": "### **让 AI 生成的人物，不止是一张好看的图，而是一个能够持续创作的角色**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "body": "AI 图像生成可以快速产出人物肖像，但当创作需要延伸到不同角度、造型、场景和连续镜头时，人物的五官、发型与整体气质容易发生变化，单张效果好看并不代表角色能够稳定复现。\n\n因此，这个项目从虚拟人物设定出发，尝试建立相对完整的人物档案与视觉参考，通过提示词拆解、参考图管理和多轮筛选，让角色从单张形象逐步发展为能够进入不同场景与内容创作的视觉资产。",
+              "fontSize": "14",
+              "_block": "text"
+            }
+          ]
+        }
+      ]
+    },
+    "responsibilities": {
+      "modules": [
+        {
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 20,
+          "radius": 8,
+          "items": [
+            {
+              "body": "### **人物设定与视觉定位**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "body": "确定角色的基础身份、外形特征、性格气质与整体视觉方向，整理人物档案，明确需要长期保持的识别特征。",
+              "fontSize": "14",
+              "_block": "text"
+            },
+            {
+              "body": "### **提示词设计与图像生成**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "body": "围绕人物肖像、全身形象、不同角度及造型变化编写和调整提示词，使用不同 AI 模型进行生成测试。",
+              "fontSize": "14",
+              "_block": "text"
+            },
+            {
+              "body": "### **生成结果筛选与一致性校正**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "body": "对比不同轮次的生成结果，检查面部特征、发型、身材比例与服装细节，筛选可作为后续参考的角色图像。",
+              "fontSize": "14",
+              "_block": "text"
+            },
+            {
+              "body": "### **角色关系与内容构思**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "body": "在主要角色形象逐步稳定后，继续设计双角色关系、场景氛围与短片内容方向，规划角色从静态形象向叙事内容延展。",
+              "fontSize": "14",
+              "_block": "text"
+            }
+          ]
+        }
+      ]
+    },
+    "aiContribution": {
+      "modules": [
+        {
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 20,
+          "radius": 8,
+          "items": [
+            {
+              "body": "### **人物图像生成**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "body": "根据人物设定与提示词生成肖像、全身形象及不同角度的角色图像，为角色视觉资产提供初始素材。",
+              "fontSize": "14",
+              "_block": "text"
+            },
+            {
+              "body": "### **提示词迭代辅助**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "body": "协助拆解面部、发型、妆容、服装、比例和摄影质感等描述维度，根据生成偏差调整提示词表达。",
+              "fontSize": "14",
+              "_block": "text"
+            },
+            {
+              "body": "### **多模型生成测试**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "body": "参与 Banana、Seedream / 豆包不同版本及 Qwen 等工具的生成测试，用于比较不同模型在人物细节、真实感与指令理解上的表现。",
+              "fontSize": "14",
+              "_block": "text"
+            },
+            {
+              "body": "### **场景与镜头方案辅助**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "body": "协助整理角色短片的故事构想、场景顺序与镜头提示词框架，为后续图像和视频制作提供可执行的内容方案。",
+              "fontSize": "14",
+              "_block": "text"
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "images": [
+                "/uploads/ai-projects/file-4.png",
+                "/uploads/ai-projects/file-5.png"
+              ],
+              "_block": "images",
+              "columns": "2",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "imageLabels": [
+                "提示词迭代过程",
+                "人物图像生成结果"
+              ]
+            }
+          ],
+          "background": "#F7F4EE",
+          "width": "full",
+          "padding": 20,
+          "radius": 8
+        }
+      ]
+    },
+    "designDecisions": {
+      "modules": [
+        {
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 20,
+          "radius": 8,
+          "items": [
+            {
+              "body": "### **先建立人物档案，再开始批量生成**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "body": "先明确角色的身份、外形、气质与视觉锚点，再将这些信息整理进人物设定，避免每次生成都从零描述，导致角色方向不断漂移。",
+              "fontSize": "14",
+              "_block": "text"
+            },
+            {
+              "body": "**设计判断：**角色设定先于单张画面效果，长期一致性比偶然生成一张满意的图片更重要。",
+              "fontSize": "14",
+              "_block": "text"
+            },
+            {
+              "images": [
+                "/uploads/ai-projects/file.png",
+                "/uploads/ai-projects/file-1.png"
+              ],
+              "columns": "2",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "_block": "images",
+              "imageLabels": [
+                "女主角色档案",
+                "男主角色档案"
+              ]
+            },
+            {
+              "body": "### **把识别特征拆成可检查的视觉锚点**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "body": "将面部轮廓、五官特征、标志性痣、发型与整体比例作为重点检查项；每轮生成后围绕这些特征判断是否仍然是同一个角色。",
+              "fontSize": "14",
+              "_block": "text"
+            },
+            {
+              "body": "**设计判断：**不只用“像不像”做主观判断，而是把人物识别度拆解为具体、可复核的细节。",
+              "fontSize": "14",
+              "_block": "text"
+            },
+            {
+              "images": [
+                "/uploads/ai-projects/file-2.jpg",
+                "/uploads/ai-projects/file-2.png"
+              ],
+              "columns": "2",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "_block": "images",
+              "layout": "evidence-anchor-pair",
+              "imageLabels": [
+                "女主角色视觉锚点",
+                "男主角色视觉锚点"
+              ]
+            },
+            {
+              "body": "### **先稳定角色，再推进双人关系与剧情**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "body": "在主要角色形象资产逐步完成后，再推进双人互动、场景和短片脚本构思，避免人物设定尚未稳定就进入复杂镜头制作。",
+              "fontSize": "14",
+              "_block": "text"
+            },
+            {
+              "body": "**设计判断：**先解决角色本身的可识别性，再处理角色之间的关系与叙事连续性，降低后续制作返工。",
+              "fontSize": "14",
+              "_block": "text"
+            },
+            {
+              "images": [
+                "/uploads/ai-projects/file-3.png"
+              ],
+              "columns": "1",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "_block": "images",
+              "imageLabels": [
+                "双人关系与剧情构思"
+              ]
+            },
+            {
+              "body": "### **通过多模型对比，选择适合当前任务的生成方式**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "body": "针对不同模型的生成表现进行测试，不预设某一个工具在所有任务中都最好，而是结合人物细节、画面真实感和提示词响应情况筛选结果。",
+              "fontSize": "14",
+              "_block": "text"
+            },
+            {
+              "body": "**设计判断：**工具选择服务于具体创作目标，模型输出需要经过比较与人工判断，不能直接把生成结果当作最终答案。",
+              "fontSize": "14",
+              "_block": "text"
+            },
+            {
+              "images": [
+                "/uploads/ai-projects/banana.png",
+                "/uploads/ai-projects/seedream.png"
+              ],
+              "columns": "2",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "_block": "images",
+              "imageLabels": [
+                "Banana模型测试",
+                "Seedream模型测试"
+              ]
+            },
+            {
+              "body": "### **用不同角度的参考图补足角色信息**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "body": "逐步整理正面、侧面与背面视图，并关注不同角度下的发型、服装轮廓和身体比例，让角色不局限于单一正面肖像。",
+              "fontSize": "14",
+              "_block": "text"
+            },
+            {
+              "body": "**设计判断：**角色资产需要支持多角度和多场景使用，不能只追求单张正脸的完成度。",
+              "fontSize": "14",
+              "_block": "text"
+            },
+            {
+              "images": [
+                "/uploads/ai-projects/file-3.jpg",
+                "/uploads/ai-projects/file-4.jpg"
+              ],
+              "columns": "2",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "_block": "images",
+              "imageLabels": [
+                "女主角色设定总览",
+                "男主角色设定总览"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "outcome": {
+      "modules": [
+        {
+          "background": "#F7F4EE",
+          "width": "full",
+          "moduleAlign": "left",
+          "spacing": "standard",
+          "padding": 20,
+          "radius": 8,
+          "items": [
+            {
+              "body": "### **· 建立虚拟人物基础设定与视觉档案**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "body": "### **· 完成主要角色多角度形象资产**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "body": "### **· 形成提示词迭代与生成筛选流程**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "body": "### **· 推进双角色关系与短片内容构思**",
+              "fontSize": "24",
+              "_block": "text"
+            },
+            {
+              "images": [
+                "/uploads/ai-projects/file-5.jpg",
+                "/uploads/ai-projects/file-7.jpg",
+                "/uploads/ai-projects/file-6.jpg",
+                "/uploads/ai-projects/file-8.jpg"
+              ],
+              "columns": "2",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "_block": "images",
+              "layout": "final-character-grid",
+              "imageLabels": [
+                "女主角色总览",
+                "男主角色总览",
+                "女主人像表情参考库",
+                "男主人像表情参考库"
+              ]
+            }
+          ],
+          "layout": "outcome-grid"
+        }
+      ]
+    }
+  }
+}
