@@ -4,7 +4,8 @@ import type { CSSProperties } from 'react';
 
 type ContentItem =
   | { _block: 'text'; body?: string; fontSize?: number }
-  | { _block: 'images'; images?: string[]; columns?: string; imageRatio?: string; imageFit?: string; caption?: string; layout?: string; imageLabels?: string[] }\n  | { _block: 'video'; src?: string; title?: string };
+  | { _block: 'images'; images?: string[]; columns?: string; imageRatio?: string; imageFit?: string; caption?: string; layout?: string; imageLabels?: string[] }
+  | { _block: 'video'; src?: string; title?: string };
 
 type Module = {
   title?: string;
