@@ -229,6 +229,11 @@
               "_block": "text",
               "fontSize": "24",
               "body": "### **· 实现从主题策划、画面生成到后期剪辑的完整制作**"
+            },
+            {
+              "_block": "video",
+              "src": "https://www.codapan.com/s/ravt7HGKBrMS?embed=1&layout=full",
+              "title": "AI 音乐 MV"
             }
           ]
         }
