@@ -414,6 +414,32 @@
 }
 
 
+/* Case 02 AI contribution: show the two process images as a full-width paired gallery. */
+.ai-detail-ai-virtual-character .ai-case-section-aiContribution .ai-content-module:nth-child(2) .ai-module-items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.ai-detail-ai-virtual-character .ai-case-section-aiContribution .ai-content-module:nth-child(2) .ai-image-group {
+  width: 100%;
+  margin: 0;
+}
+.ai-detail-ai-virtual-character .ai-case-section-aiContribution .ai-content-module:nth-child(2) .ai-image-grid {
+  width: 100%;
+  max-width: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.ai-detail-ai-virtual-character .ai-case-section-aiContribution .ai-content-module:nth-child(2) .ai-image-zoom-trigger img {
+  max-height: 520px;
+}
+@media (max-width: 760px) {
+  .ai-detail-ai-virtual-character .ai-case-section-aiContribution .ai-content-module:nth-child(2) .ai-image-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
 /* AI contribution text: keep each heading directly paired with its explanation.
    The second module (evidence images) retains its existing three-column grid. */
 .ai-case-section-aiContribution .ai-content-module:first-child .ai-module-items {
@@ -861,15 +887,15 @@
   align-self: stretch;
 }
 .ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card:nth-child(2) .ai-image-group {
-  margin-top: auto;
-  padding-top: 12px;
+  margin-top: 10px;
+  padding-top: 0;
 }
 .ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair {
-  width: 46%;
-  max-width: 360px;
+  width: 88%;
+  max-width: 680px;
   margin: 0 auto;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
 }
 .ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair .ai-image-zoom-trigger {
   padding: 7px;
@@ -884,8 +910,8 @@
 }
 @media (max-width: 700px) {
   .ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair {
-    width: 72%;
-    max-width: 320px;
+    width: 100%;
+    max-width: 680px;
     gap: 8px;
   }
 }
