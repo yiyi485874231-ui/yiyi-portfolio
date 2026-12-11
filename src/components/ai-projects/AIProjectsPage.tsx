@@ -193,31 +193,33 @@ function DesignDecisionContent({ modules, onImageClick }: { modules: Module[]; o
 
   return (
     <div className="ai-design-decision-grid">
-      {groups.map((group, groupIndex) => (
-        <div className="ai-design-decision-card" key={groupIndex}>
-          {group.map((item, itemIndex) => {
-            if (item._block === 'text') {
-              return item.body ? <RichText body={item.body} fontSize={item.fontSize} forceVisible key={itemIndex} /> : null;
-            }
-            const images = (item.images ?? []).filter(Boolean);
-            if (!images.length) return null;
-            return (
-              <figure className="ai-image-group" key={itemIndex}>
-                <div className={`ai-image-grid ${item.layout ? `layout-${item.layout}` : ''}`} style={item.layout ? undefined : { gridTemplateColumns: `repeat(${Math.min(4, Math.max(1, Number(item.columns) || 1))}, minmax(0, 1fr))` }}>
-                  {images.map((src, imageIndex) => (
-                    <button className="ai-image-zoom-trigger" type="button" onClick={() => onImageClick(images, imageIndex)} aria-label={`放大查看项目展示图片 ${imageIndex + 1}`} key={src + imageIndex}>
-                      <img src={src} alt={`项目展示图片 ${imageIndex + 1}`} style={{ objectFit: item.imageFit === 'cover' ? 'cover' : 'contain', aspectRatio: item.imageRatio === 'original' || !item.imageRatio ? 'auto' : item.imageRatio === 'landscape' ? '4 / 3' : item.imageRatio === 'square' ? '1 / 1' : '3 / 4' }} />
-                      <span className="ai-image-zoom-hint" aria-hidden="true">↗ 点击放大</span>
-                      {item.imageLabels?.[imageIndex] && <span className="ai-image-label">{item.imageLabels[imageIndex]}</span>}
-                    </button>
-                  ))}
-                </div>
-                {item.caption && <figcaption>{item.caption}</figcaption>}
-              </figure>
-            );
-          })}
-        </div>
-      ))}
+      {groups.map((group, groupIndex) => {
+        const textItems = group.filter((item): item is Extract<ContentItem, { _block: 'text' }> => item._block === 'text' && Boolean(item.body?.trim()));
+        const imageItems = group.filter((item): item is Extract<ContentItem, { _block: 'images' }> => item._block === 'images' && (item.images ?? []).some(Boolean));
+        const copy = textItems.map((item) => item.body!.trim()).join('\n\n');
+        return (
+          <div className="ai-design-decision-card" key={groupIndex}>
+            {copy && <RichText body={copy} fontSize={14} forceVisible key="copy" />}
+            {imageItems.map((item, itemIndex) => {
+              const images = (item.images ?? []).filter(Boolean);
+              return (
+                <figure className="ai-image-group" key={itemIndex}>
+                  <div className={`ai-image-grid ${item.layout ? `layout-${item.layout}` : ''}`} style={item.layout ? undefined : { gridTemplateColumns: `repeat(${Math.min(4, Math.max(1, Number(item.columns) || 1))}, minmax(0, 1fr))` }}>
+                    {images.map((src, imageIndex) => (
+                      <button className="ai-image-zoom-trigger" type="button" onClick={() => onImageClick(images, imageIndex)} aria-label={`放大查看项目展示图片 ${imageIndex + 1}`} key={src + imageIndex}>
+                        <img src={src} alt={`项目展示图片 ${imageIndex + 1}`} style={{ objectFit: item.imageFit === 'cover' ? 'cover' : 'contain', aspectRatio: item.imageRatio === 'original' || !item.imageRatio ? 'auto' : item.imageRatio === 'landscape' ? '4 / 3' : item.imageRatio === 'square' ? '1 / 1' : '3 / 4' }} />
+                        <span className="ai-image-zoom-hint" aria-hidden="true">↗ 点击放大</span>
+                        {item.imageLabels?.[imageIndex] && <span className="ai-image-label">{item.imageLabels[imageIndex]}</span>}
+                      </button>
+                    ))}
+                  </div>
+                  {item.caption && <figcaption>{item.caption}</figcaption>}
+                </figure>
+              );
+            })}
+          </div>
+        );
+      })}
     </div>
   );
 }
