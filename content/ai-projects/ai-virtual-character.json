@@ -166,6 +166,21 @@
               "_block": "text"
             },
             {
+              "images": [
+                "/uploads/ai-projects/file.png",
+                "/uploads/ai-projects/file-1.png"
+              ],
+              "_block": "images",
+              "imageLabels": [
+                "女主角色档案",
+                "男主角色档案"
+              ],
+              "layout": "evidence-pair",
+              "columns": "2",
+              "imageRatio": "original",
+              "imageFit": "contain"
+            },
+            {
               "body": "### **把识别特征拆成可检查的视觉锚点**",
               "fontSize": "24",
               "_block": "text"
@@ -179,6 +194,21 @@
               "body": "**设计判断：**不只用“像不像”做主观判断，而是把人物识别度拆解为具体、可复核的细节。",
               "fontSize": "14",
               "_block": "text"
+            },
+            {
+              "images": [
+                "/uploads/ai-projects/file-2.jpg",
+                "/uploads/ai-projects/file-2.png"
+              ],
+              "_block": "images",
+              "imageLabels": [
+                "女主角色视觉锚点",
+                "男主角色视觉锚点"
+              ],
+              "layout": "evidence-pair",
+              "columns": "2",
+              "imageRatio": "original",
+              "imageFit": "contain"
             },
             {
               "body": "### **用不同角度的参考图补足角色信息**",
@@ -196,6 +226,21 @@
               "_block": "text"
             },
             {
+              "images": [
+                "/uploads/ai-projects/file-3.jpg",
+                "/uploads/ai-projects/file-4.jpg"
+              ],
+              "_block": "images",
+              "imageLabels": [
+                "女主角色设定总览",
+                "男主角色设定总览"
+              ],
+              "layout": "evidence-pair",
+              "columns": "2",
+              "imageRatio": "original",
+              "imageFit": "contain"
+            },
+            {
               "body": "### **通过多模型对比，选择适合当前任务的生成方式**",
               "fontSize": "24",
               "_block": "text"
@@ -211,6 +256,21 @@
               "_block": "text"
             },
             {
+              "images": [
+                "/uploads/ai-projects/banana.png",
+                "/uploads/ai-projects/seedream.png"
+              ],
+              "_block": "images",
+              "imageLabels": [
+                "Banana 模型测试",
+                "Seedream 模型测试"
+              ],
+              "layout": "evidence-pair",
+              "columns": "2",
+              "imageRatio": "original",
+              "imageFit": "contain"
+            },
+            {
               "body": "### **先稳定角色，再推进双人关系与剧情**",
               "fontSize": "24",
               "_block": "text"
@@ -224,44 +284,19 @@
               "body": "**设计判断：**先解决角色本身的可识别性，再处理角色之间的关系与叙事连续性，降低后续制作返工。",
               "fontSize": "14",
               "_block": "text"
-            }
-          ]
-        },
-        {
-          "items": [
-            {
-              "images": [
-                "/uploads/ai-projects/file.png",
-                "/uploads/ai-projects/file-1.png"
-              ],
-              "_block": "images"
-            },
-            {
-              "images": [
-                "/uploads/ai-projects/file-2.jpg",
-                "/uploads/ai-projects/file-2.png"
-              ],
-              "_block": "images"
-            },
-            {
-              "images": [
-                "/uploads/ai-projects/file-3.jpg",
-                "/uploads/ai-projects/file-4.jpg"
-              ],
-              "_block": "images"
-            },
-            {
-              "images": [
-                "/uploads/ai-projects/banana.png",
-                "/uploads/ai-projects/seedream.png"
-              ],
-              "_block": "images"
             },
             {
               "images": [
                 "/uploads/ai-projects/file-3.png"
               ],
-              "_block": "images"
+              "_block": "images",
+              "imageLabels": [
+                "双角色关系与剧情构思"
+              ],
+              "layout": "evidence-single",
+              "columns": "1",
+              "imageRatio": "original",
+              "imageFit": "contain"
             }
           ]
         }
