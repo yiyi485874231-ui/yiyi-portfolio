@@ -183,6 +183,21 @@ function ContentModule({ module, onImageClick }: { module: Module; onImageClick:
   );
 }
 
+function DesignDecisionText({ body }: { body: string }) {
+  const paragraphs = body.split(/\n\s*\n/).filter(Boolean);
+  return (
+    <div style={{ display: 'block', position: 'relative', zIndex: 10, width: '100%', height: 'auto', maxHeight: 'none', overflow: 'visible', visibility: 'visible', opacity: 1, color: '#5f5e58', background: 'transparent' }}>
+      {paragraphs.map((paragraph, index) => {
+        const trimmed = paragraph.trim();
+        if (trimmed.startsWith('### ')) {
+          return <h3 key={index} style={{ display: 'block', margin: '0 0 10px', color: '#292a27', fontSize: '19px', lineHeight: 1.55, fontWeight: 650, visibility: 'visible', opacity: 1 }}>{<InlineText text={trimmed.slice(4)} />}</h3>;
+        }
+        return <p key={index} style={{ display: 'block', margin: '0 0 10px', color: '#5f5e58', fontSize: '13px', lineHeight: 1.85, fontWeight: 400, visibility: 'visible', opacity: 1, height: 'auto', maxHeight: 'none', overflow: 'visible' }}><InlineText text={trimmed.replace(/\n/g, ' ')} /></p>;
+      })}
+    </div>
+  );
+}
+
 function DesignDecisionContent({ modules, onImageClick }: { modules: Module[]; onImageClick: (images: string[], index: number) => void }) {
   const groups = (modules.flatMap((module) => module.items ?? [])).reduce<ContentItem[][]>((result, item) => {
     if (item._block === 'text' && item.body?.trim().startsWith('### ')) result.push([]);
@@ -197,7 +212,7 @@ function DesignDecisionContent({ modules, onImageClick }: { modules: Module[]; o
         <div className="ai-design-decision-card" key={groupIndex}>
           {group.map((item, itemIndex) => {
             if (item._block === 'text') {
-              return item.body ? <RichText body={item.body} fontSize={item.fontSize} forceVisible key={itemIndex} /> : null;
+              return item.body ? <DesignDecisionText body={item.body} key={itemIndex} /> : null;
             }
             const images = (item.images ?? []).filter(Boolean);
             if (!images.length) return null;
