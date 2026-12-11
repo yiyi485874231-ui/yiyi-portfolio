@@ -658,25 +658,50 @@
 
 /* Case 02 anchor portraits: equal visual frames, crop excess lower clothing. */
 .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair {
+  width: 72%;
+  max-width: 680px;
+  margin: 12px auto 0;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
+  align-items: start;
 }
 .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair .ai-image-zoom-trigger {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  display: block;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: visible;
+  background: #fff;
+  border-radius: 6px;
 }
 .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair img {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center top;
 }
+.ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair .ai-image-label {
+  display: block;
+  margin-top: 8px;
+  color: #77746d;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  text-align: center;
+}
 @media (max-width: 700px) {
   .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 88%;
     gap: 8px;
+  }
+  .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair .ai-image-zoom-trigger {
+    padding: 6px;
+  }
+  .ai-detail-ai-virtual-character .ai-design-decision-card .ai-image-grid.layout-evidence-anchor-pair .ai-image-label {
+    font-size: 10px;
   }
 }
 
