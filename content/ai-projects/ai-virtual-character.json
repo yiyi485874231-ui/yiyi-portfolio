@@ -198,7 +198,12 @@
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images"
+              "_block": "images",
+              "imageLabels": [
+                "女主角色视觉锚点",
+                "男主角色视觉锚点"
+              ],
+              "layout": "evidence-anchor-pair"
             },
             {
               "body": "### **先稳定角色，再推进双人关系与剧情**",
