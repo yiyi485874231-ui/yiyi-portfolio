@@ -195,7 +195,11 @@
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images"
+              "_block": "images",
+              "imageLabels": [
+                "女主角色档案",
+                "男主角色档案"
+              ]
             },
             {
               "body": "### **把识别特征拆成可检查的视觉锚点**",
@@ -277,7 +281,11 @@
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images"
+              "_block": "images",
+              "imageLabels": [
+                "Banana模型测试",
+                "Seedream模型测试"
+              ]
             },
             {
               "body": "### **用不同角度的参考图补足角色信息**",
@@ -302,7 +310,11 @@
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images"
+              "_block": "images",
+              "imageLabels": [
+                "女主三视图",
+                "男主三视图"
+              ]
             }
           ]
         }
