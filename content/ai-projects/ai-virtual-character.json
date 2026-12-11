@@ -145,9 +145,21 @@
                 "/uploads/ai-projects/file-4.png",
                 "/uploads/ai-projects/file-5.png"
               ],
-              "_block": "images"
+              "_block": "images",
+              "columns": "2",
+              "imageRatio": "original",
+              "imageFit": "contain",
+              "imageLabels": [
+                "提示词迭代过程",
+                "人物图像生成结果"
+              ]
             }
-          ]
+          ],
+          "title": "提示词迭代与人物图像生成",
+          "background": "#F7F4EE",
+          "width": "full",
+          "padding": 20,
+          "radius": 8
         }
       ]
     },
@@ -209,7 +221,12 @@
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images"
+              "_block": "images",
+              "layout": "evidence-anchor-pair",
+              "imageLabels": [
+                "女主角色视觉锚点",
+                "男主角色视觉锚点"
+              ]
             },
             {
               "body": "### **先稳定角色，再推进双人关系与剧情**",
@@ -329,9 +346,17 @@
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images"
+              "_block": "images",
+              "layout": "final-character-grid",
+              "imageLabels": [
+                "女主角色总览",
+                "男主角色总览",
+                "女主人像表情参考库",
+                "男主人像表情参考库"
+              ]
             }
-          ]
+          ],
+          "layout": "outcome-grid"
         }
       ]
     }
