@@ -1003,33 +1003,3 @@
   position: relative;
   z-index: 1;
 }
-
-
-/* Case 02 only: balance the five design-decision card frames with their image areas. */
-.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card {
-  padding: 16px;
-}
-.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card:not(:nth-child(2)) .ai-image-zoom-trigger {
-  box-sizing: border-box;
-  min-height: 220px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card:not(:nth-child(2)) .ai-image-zoom-trigger img {
-  width: 100%;
-  max-height: 220px;
-  object-fit: contain !important;
-}
-@media (max-width: 700px) {
-  .ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card {
-    padding: 14px;
-  }
-  .ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card:not(:nth-child(2)) .ai-image-zoom-trigger {
-    min-height: 180px;
-  }
-  .ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card:not(:nth-child(2)) .ai-image-zoom-trigger img {
-    max-height: 180px;
-  }
-}
