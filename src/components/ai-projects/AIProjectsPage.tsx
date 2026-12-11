@@ -196,8 +196,8 @@ function DesignDecisionContent({ modules, onImageClick }: { modules: Module[]; o
       {groups.map((group, groupIndex) => (
         <div className="ai-design-decision-card" key={groupIndex}>
           {(() => {
-            const imageItems = group.filter((item) => item._block === 'images' && (item.images ?? []).some(Boolean));
-            const textItems = group.filter((item) => item._block === 'text' && item.body?.trim());
+            const imageItems = group.filter((item): item is Extract<ContentItem, { _block: 'images' }> => item._block === 'images' && (item.images ?? []).some(Boolean));
+            const textItems = group.filter((item): item is Extract<ContentItem, { _block: 'text' }> => item._block === 'text' && Boolean(item.body?.trim()));
             return imageItems.map((item, imageItemIndex) => {
               const images = (item.images ?? []).filter(Boolean);
               return (
