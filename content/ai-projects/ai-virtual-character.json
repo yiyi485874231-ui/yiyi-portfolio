@@ -205,38 +205,36 @@
                 "女主角色视觉锚点",
                 "男主角色视觉锚点"
               ],
-              "layout": "evidence-pair",
+              "layout": "evidence-anchor-pair",
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain"
             },
             {
-              "body": "### **用不同角度的参考图补足角色信息**",
+              "body": "### **先稳定角色，再推进双人关系与剧情**",
               "fontSize": "24",
               "_block": "text"
             },
             {
-              "body": "逐步整理正面、侧面与背面视图，并关注不同角度下的发型、服装轮廓和身体比例，让角色不局限于单一正面肖像。",
+              "body": "在主要角色形象资产逐步完成后，再推进双人互动、场景和短片脚本构思，避免人物设定尚未稳定就进入复杂镜头制作。",
               "fontSize": "14",
               "_block": "text"
             },
             {
-              "body": "**设计判断：**角色资产需要支持多角度和多场景使用，不能只追求单张正脸的完成度。",
+              "body": "**设计判断：**先解决角色本身的可识别性，再处理角色之间的关系与叙事连续性，降低后续制作返工。",
               "fontSize": "14",
               "_block": "text"
             },
             {
               "images": [
-                "/uploads/ai-projects/file-3.jpg",
-                "/uploads/ai-projects/file-4.jpg"
+                "/uploads/ai-projects/file-3.png"
               ],
               "_block": "images",
               "imageLabels": [
-                "女主角色设定总览",
-                "男主角色设定总览"
+                "双角色关系与剧情构思"
               ],
-              "layout": "evidence-pair",
-              "columns": "2",
+              "layout": "evidence-single",
+              "columns": "1",
               "imageRatio": "original",
               "imageFit": "contain"
             },
@@ -271,30 +269,32 @@
               "imageFit": "contain"
             },
             {
-              "body": "### **先稳定角色，再推进双人关系与剧情**",
+              "body": "### **用不同角度的参考图补足角色信息**",
               "fontSize": "24",
               "_block": "text"
             },
             {
-              "body": "在主要角色形象资产逐步完成后，再推进双人互动、场景和短片脚本构思，避免人物设定尚未稳定就进入复杂镜头制作。",
+              "body": "逐步整理正面、侧面与背面视图，并关注不同角度下的发型、服装轮廓和身体比例，让角色不局限于单一正面肖像。",
               "fontSize": "14",
               "_block": "text"
             },
             {
-              "body": "**设计判断：**先解决角色本身的可识别性，再处理角色之间的关系与叙事连续性，降低后续制作返工。",
+              "body": "**设计判断：**角色资产需要支持多角度和多场景使用，不能只追求单张正脸的完成度。",
               "fontSize": "14",
               "_block": "text"
             },
             {
               "images": [
-                "/uploads/ai-projects/file-3.png"
+                "/uploads/ai-projects/file-3.jpg",
+                "/uploads/ai-projects/file-4.jpg"
               ],
               "_block": "images",
               "imageLabels": [
-                "双角色关系与剧情构思"
+                "女主角色设定总览",
+                "男主角色设定总览"
               ],
-              "layout": "evidence-single",
-              "columns": "1",
+              "layout": "evidence-pair",
+              "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain"
             }
