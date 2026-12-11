@@ -137,6 +137,17 @@
               "_block": "text"
             }
           ]
+        },
+        {
+          "items": [
+            {
+              "images": [
+                "/uploads/ai-projects/file-4.png",
+                "/uploads/ai-projects/file-5.png"
+              ],
+              "_block": "images"
+            }
+          ]
         }
       ]
     },
@@ -198,12 +209,7 @@
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
-              "_block": "images",
-              "imageLabels": [
-                "女主角色视觉锚点",
-                "男主角色视觉锚点"
-              ],
-              "layout": "evidence-anchor-pair"
+              "_block": "images"
             },
             {
               "body": "### **先稳定角色，再推进双人关系与剧情**",
@@ -320,20 +326,12 @@
                 "/uploads/ai-projects/file-6.jpg",
                 "/uploads/ai-projects/file-8.jpg"
               ],
-              "_block": "images",
-              "layout": "final-character-grid",
               "columns": "2",
               "imageRatio": "original",
               "imageFit": "contain",
-              "imageLabels": [
-                "女主角色总览",
-                "男主角色总览",
-                "女主人像表情参考库",
-                "男主人像表情参考库"
-              ]
+              "_block": "images"
             }
-          ],
-          "layout": "outcome-grid"
+          ]
         }
       ]
     }
