@@ -562,10 +562,12 @@ components:
             label: 模块标题
             type: string
           - name: background
+            hidden: true
             label: 背景颜色（HEX）
             type: string
             description: 例如 #F1E7DF；留空使用默认背景
           - name: width
+            hidden: true
             label: 模块宽度
             type: select
             options:
@@ -574,30 +576,37 @@ components:
                 - { label: 半行, value: half }
                 - { label: 三分之一, value: third }
           - name: moduleAlign
+            hidden: true
             label: 模块对齐
             type: select
             options:
               values: [left, center, right]
           - name: spacing
+            hidden: true
             label: 模块间距
             type: select
             options:
               values: [compact, standard, spacious]
           - name: size
+            hidden: true
             label: 模块尺寸
             type: select
             options:
               values: [compact, standard, spacious]
           - name: height
+            hidden: true
             label: 最小高度（高级，可留空）
             type: number
           - name: padding
+            hidden: true
             label: 内边距（高级，可留空）
             type: number
           - name: radius
+            hidden: true
             label: 圆角大小（像素）
             type: number
           - name: layout
+            hidden: true
             label: 内容排列
             type: select
             options:
@@ -620,6 +629,7 @@ components:
                     label: 文字内容
                     type: rich-text
                   - name: fontSize
+                    hidden: true
                     label: 字号（像素）
                     type: number
               - name: images
@@ -652,6 +662,7 @@ components:
                     label: 图片组说明
                     type: text
                   - name: layout
+                    hidden: true
                     label: 图片布局样式
                     type: string
                     description: 高级字段，控制案例中的特殊图片布局
