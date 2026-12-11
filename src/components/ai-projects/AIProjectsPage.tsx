@@ -195,40 +195,27 @@ function DesignDecisionContent({ modules, onImageClick }: { modules: Module[]; o
     <div className="ai-design-decision-grid">
       {groups.map((group, groupIndex) => (
         <div className="ai-design-decision-card" key={groupIndex}>
-          {(() => {
-            const imageItems = group.filter((item): item is Extract<ContentItem, { _block: 'images' }> => item._block === 'images' && (item.images ?? []).some(Boolean));
-            const textItems = group.filter((item): item is Extract<ContentItem, { _block: 'text' }> => item._block === 'text' && Boolean(item.body?.trim()));
-            return imageItems.map((item, imageItemIndex) => {
-              const images = (item.images ?? []).filter(Boolean);
-              return (
-                <figure className="ai-image-group" key={imageItemIndex}>
-                  <div className={`ai-image-grid ${item.layout ? `layout-${item.layout}` : ''}`} style={item.layout ? undefined : { gridTemplateColumns: `repeat(${Math.min(4, Math.max(1, Number(item.columns) || 1))}, minmax(0, 1fr))` }}>
-                    {images.map((src, imageIndex) => (
-                      <button className="ai-image-zoom-trigger" type="button" onClick={() => onImageClick(images, imageIndex)} aria-label={`放大查看项目展示图片 ${imageIndex + 1}`} key={src + imageIndex}>
-                        <img src={src} alt={`项目展示图片 ${imageIndex + 1}`} style={{ objectFit: item.imageFit === 'cover' ? 'cover' : 'contain', aspectRatio: item.imageRatio === 'original' || !item.imageRatio ? 'auto' : item.imageRatio === 'landscape' ? '4 / 3' : item.imageRatio === 'square' ? '1 / 1' : '3 / 4' }} />
-                        <span className="ai-image-zoom-hint" aria-hidden="true">↗ 点击放大</span>
-                        {item.imageLabels?.[imageIndex] && <span className="ai-image-label">{item.imageLabels[imageIndex]}</span>}
-                      </button>
-                    ))}
-                  </div>
-                  {(textItems.length > 0 || item.caption) && (
-                    <figcaption style={{ display: 'block', position: 'relative', zIndex: 20, visibility: 'visible', opacity: 1, overflow: 'visible', margin: '16px 0 0', padding: 0, color: '#5f5e58', fontSize: '13px', lineHeight: 1.85, textAlign: 'left', background: 'transparent' }}>
-                      {textItems.map((textItem, textIndex) => (
-                        <div key={textIndex} style={{ display: 'block', visibility: 'visible', opacity: 1, margin: '0 0 8px', color: '#5f5e58' }}>
-                          {textItem.body!.split(/\n\s*\n/).filter(Boolean).map((paragraph, paragraphIndex) => {
-                            const trimmed = paragraph.trim();
-                            if (trimmed.startsWith('### ')) return <div key={paragraphIndex} style={{ display: 'block', margin: '0 0 8px', color: '#292a27', fontSize: '19px', lineHeight: 1.55, fontWeight: 650 }}><InlineText text={trimmed.slice(4)} /></div>;
-                            return <p key={paragraphIndex} style={{ display: 'block', margin: '0 0 8px', color: '#5f5e58', fontSize: '13px', lineHeight: 1.85, fontWeight: 400 }}><InlineText text={trimmed.replace(/\n/g, ' ')} /></p>;
-                          })}
-                        </div>
-                      ))}
-                      {item.caption && <span>{item.caption}</span>}
-                    </figcaption>
-                  )}
-                </figure>
-              );
-            });
-          })()}
+          {group.map((item, itemIndex) => {
+            if (item._block === 'text') {
+              return item.body ? <RichText body={item.body} fontSize={item.fontSize} forceVisible key={itemIndex} /> : null;
+            }
+            const images = (item.images ?? []).filter(Boolean);
+            if (!images.length) return null;
+            return (
+              <figure className="ai-image-group" key={itemIndex}>
+                <div className={`ai-image-grid ${item.layout ? `layout-${item.layout}` : ''}`} style={item.layout ? undefined : { gridTemplateColumns: `repeat(${Math.min(4, Math.max(1, Number(item.columns) || 1))}, minmax(0, 1fr))` }}>
+                  {images.map((src, imageIndex) => (
+                    <button className="ai-image-zoom-trigger" type="button" onClick={() => onImageClick(images, imageIndex)} aria-label={`放大查看项目展示图片 ${imageIndex + 1}`} key={src + imageIndex}>
+                      <img src={src} alt={`项目展示图片 ${imageIndex + 1}`} style={{ objectFit: item.imageFit === 'cover' ? 'cover' : 'contain', aspectRatio: item.imageRatio === 'original' || !item.imageRatio ? 'auto' : item.imageRatio === 'landscape' ? '4 / 3' : item.imageRatio === 'square' ? '1 / 1' : '3 / 4' }} />
+                      <span className="ai-image-zoom-hint" aria-hidden="true">↗ 点击放大</span>
+                      {item.imageLabels?.[imageIndex] && <span className="ai-image-label">{item.imageLabels[imageIndex]}</span>}
+                    </button>
+                  ))}
+                </div>
+                {item.caption && <figcaption>{item.caption}</figcaption>}
+              </figure>
+            );
+          })}
         </div>
       ))}
     </div>
