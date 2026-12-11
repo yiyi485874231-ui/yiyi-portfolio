@@ -903,3 +903,25 @@
   line-height: 1.85 !important;
   margin: 0 0 10px !important;
 }
+
+/* Case 02 only: restore the existing small explanatory copy in all five design-decision cards. No layout or image rules. */
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text > p {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #5f5e58 !important;
+  -webkit-text-fill-color: #5f5e58 !important;
+  font-size: 13px !important;
+  line-height: 1.85 !important;
+  font-weight: 400 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 0 0 10px !important;
+  text-indent: 0 !important;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text > p strong {
+  color: #292a27 !important;
+  -webkit-text-fill-color: #292a27 !important;
+  font-weight: 650 !important;
+}
