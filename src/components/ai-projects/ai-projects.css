@@ -806,3 +806,31 @@
     padding: 6px;
   }
 }
+
+
+/* Case 02 final result: let the gallery span the full card width beneath the text. */
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-module-items > .ai-image-group {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 4px 0 0;
+}
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid {
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid .ai-image-zoom-trigger {
+  padding: 12px;
+}
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid img {
+  width: 100%;
+  max-height: 480px;
+}
+@media (max-width: 700px) {
+  .ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-module-items > .ai-image-group {
+    grid-column: 1 / -1;
+  }
+  .ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid {
+    gap: 10px;
+  }
+}
