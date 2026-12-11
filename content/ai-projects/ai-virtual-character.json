@@ -197,8 +197,8 @@
               "imageFit": "contain",
               "_block": "images",
               "imageLabels": [
-                "女主角色设定总览",
-                "男主角色设定总览"
+                "女主角色档案",
+                "男主角色档案"
               ]
             },
             {
@@ -312,8 +312,8 @@
               "imageFit": "contain",
               "_block": "images",
               "imageLabels": [
-                "女主三视图",
-                "男主三视图"
+                "女主角色设定总览",
+                "男主角色设定总览"
               ]
             }
           ]
