@@ -567,7 +567,6 @@ components:
             type: string
             description: 例如 #F1E7DF；留空使用默认背景
           - name: width
-            hidden: true
             label: 模块宽度
             type: select
             options:
@@ -582,7 +581,6 @@ components:
             options:
               values: [left, center, right]
           - name: spacing
-            hidden: true
             label: 模块间距
             type: select
             options:
@@ -606,7 +604,6 @@ components:
             label: 圆角大小（像素）
             type: number
           - name: layout
-            hidden: true
             label: 内容排列
             type: select
             options:
