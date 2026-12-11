@@ -474,68 +474,68 @@ content:
       - name: sortOrder
         label: 排序数字
         type: number
-      - name: aiCaseCollection
+  - name: aiCaseCollection
+    label: AI 项目案例
+    type: group
+    items:
+      - name: aiProjects
         label: AI 项目案例
-        type: group
-        items:
-          - name: aiProjects
-            label: AI 项目案例
-            type: collection
-            path: content/ai-projects
-            format: json
-            filename: "{primary}.json"
-            exclude: [.gitkeep]
-            view:
-              primary: title
-              fields: [title, slug, sortOrder]
-              sort: [sortOrder, title]
-              default: { sort: sortOrder, order: asc }
+        type: collection
+        path: content/ai-projects
+        format: json
+        filename: "{primary}.json"
+        exclude: [.gitkeep]
+        view:
+          primary: title
+          fields: [title, slug, sortOrder]
+          sort: [sortOrder, title]
+          default: { sort: sortOrder, order: asc }
+        fields:
+          - name: slug
+            label: 页面路径
+            type: string
+            required: true
+          - name: title
+            label: 案例名称
+            type: string
+            required: true
+          - name: english
+            label: 英文标题
+            type: string
+          - name: number
+            label: 案例编号
+            type: string
+          - name: discipline
+            label: 项目方向
+            type: string
+          - name: summary
+            label: 案例简介
+            type: text
+          - name: capability
+            label: 能力标签
+            type: string
+          - name: sortOrder
+            label: 排序数字
+            type: number
+          - name: sections
+            label: 五个 HR 内容分区
+            type: object
             fields:
-              - name: slug
-                label: 页面路径
-                type: string
-                required: true
-              - name: title
-                label: 案例名称
-                type: string
-                required: true
-              - name: english
-                label: 英文标题
-                type: string
-              - name: number
-                label: 案例编号
-                type: string
-              - name: discipline
-                label: 项目方向
-                type: string
-              - name: summary
-                label: 案例简介
-                type: text
-              - name: capability
-                label: 能力标签
-                type: string
-              - name: sortOrder
-                label: 排序数字
-                type: number
-              - name: sections
-                label: 五个 HR 内容分区
-                type: object
-                fields:
-                  - name: problem
-                    label: 01｜解决了什么问题
-                    component: aiSection
-                  - name: responsibilities
-                    label: 02｜我负责什么
-                    component: aiSection
-                  - name: aiContribution
-                    label: 03｜AI 参与了哪些环节
-                    component: aiSection
-                  - name: designDecisions
-                    label: 04｜关键设计判断
-                    component: aiSection
-                  - name: outcome
-                    label: 05｜最终结果
-                    component: aiSection
+              - name: problem
+                label: 01｜解决了什么问题
+                component: aiSection
+              - name: responsibilities
+                label: 02｜我负责什么
+                component: aiSection
+              - name: aiContribution
+                label: 03｜AI 参与了哪些环节
+                component: aiSection
+              - name: designDecisions
+                label: 04｜关键设计判断
+                component: aiSection
+              - name: outcome
+                label: 05｜最终结果
+                component: aiSection
 
 components:
   aiSection:
