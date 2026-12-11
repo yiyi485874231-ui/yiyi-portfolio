@@ -701,7 +701,10 @@ export function PortfolioWebsite() {
           <span aria-hidden="true" className="h-4 w-px bg-stone-300"></span>
           <a href="/ai-projects" className="text-sm font-bold text-stone-900 hover:text-stone-500 transition-colors whitespace-nowrap">AI案例</a>
         </nav>
-        <button onClick={() => setMobileMenu(!mobileMenu)} className="lg:hidden border border-stone-300 rounded-full px-3 py-2 text-xs">{mobileMenu ? "收起" : "菜单"}</button>
+        <div className="lg:hidden flex items-center gap-3">
+          <a href="/ai-projects" className="text-sm font-bold text-stone-900 whitespace-nowrap">AI案例</a>
+          <button onClick={() => setMobileMenu(!mobileMenu)} className="border border-stone-300 rounded-full px-3 py-2 text-xs">{mobileMenu ? "收起" : "菜单"}</button>
+        </div>
         <button onClick={() => go("关于我")} className="hidden sm:block text-xs tracking-wider border border-stone-300 rounded-full px-4 py-2 hover:bg-stone-900 hover:text-white transition">联系 / 关于</button>
       </div>
       {mobileMenu && <nav className="lg:hidden border-t border-stone-200 px-5 py-3 grid grid-cols-3 gap-2 bg-[#faf9f6]">
