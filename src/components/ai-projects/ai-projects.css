@@ -903,3 +903,65 @@
   line-height: 1.85 !important;
   margin: 0 0 10px !important;
 }
+
+/* Case 02 final layout reset: keep all copy inside each card and render the five decision groups in a real grid. */
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions > .ai-case-section-content {
+  display: block !important;
+  grid-column: 2 / -1 !important;
+  min-width: 0;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 22px !important;
+  align-items: stretch;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card,
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card:first-child,
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card:nth-child(n + 2),
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card:nth-child(2n + 1):not(:first-child) {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  min-width: 0;
+  height: 100%;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text,
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text h3,
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text p {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #5f5e58 !important;
+  -webkit-text-fill-color: currentColor !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  clip: auto !important;
+  clip-path: none !important;
+  text-indent: 0 !important;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text h3 {
+  color: #292a27 !important;
+  -webkit-text-fill-color: #292a27 !important;
+  font-size: 19px !important;
+  line-height: 1.55 !important;
+  margin: 0 0 10px !important;
+}
+.ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-card .ai-rich-text p {
+  color: #5f5e58 !important;
+  -webkit-text-fill-color: #5f5e58 !important;
+  font-size: 13px !important;
+  line-height: 1.85 !important;
+  margin: 0 0 10px !important;
+}
+@media (max-width: 700px) {
+  .ai-detail-ai-virtual-character .ai-case-section-designDecisions > .ai-case-section-content {
+    grid-column: 2 !important;
+  }
+  .ai-detail-ai-virtual-character .ai-case-section-designDecisions .ai-design-decision-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+}
