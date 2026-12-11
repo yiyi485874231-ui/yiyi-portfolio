@@ -752,3 +752,57 @@
     font-size: 10px;
   }
 }
+
+
+/* Case 02 only: final character assets in a balanced two-by-two gallery. */
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid {
+  width: 100%;
+}
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-module-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+  row-gap: 16px;
+}
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  align-items: start;
+}
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid .ai-image-zoom-trigger {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: #fff;
+  border-radius: 6px;
+}
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  object-fit: contain !important;
+}
+.ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid .ai-image-label {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-module-items {
+    column-gap: 14px;
+    row-gap: 12px;
+  }
+  .ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid {
+    gap: 10px;
+  }
+  .ai-detail-ai-virtual-character .ai-case-section-outcome .ai-content-module.layout-outcome-grid .ai-image-grid.layout-final-character-grid .ai-image-zoom-trigger {
+    padding: 6px;
+  }
+}
