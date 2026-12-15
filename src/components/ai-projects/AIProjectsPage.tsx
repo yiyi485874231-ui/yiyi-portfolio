@@ -107,6 +107,19 @@ function Overview() {
         ))}
       </section>
 
+      <section className="ai-video-works" aria-label="AI 视频与动态影像作品">
+        <div className="ai-video-works-copy">
+          <span className="ai-video-works-kicker">MORE CREATIVE WORKS</span>
+          <h2>AI 视频与动态影像作品</h2>
+          <p>除了项目过程，我也完成了不同主题与形式的 AI 视频创作，欢迎查看完整作品。</p>
+          <div className="ai-video-works-titles">《走进捣练图》 <i /> 《锦年 MV》 <i /> 《云深归处》</div>
+        </div>
+        <a className="ai-video-works-link" href="/#视频">
+          <span>查看视频与 AI 创作作品</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+
       <section className="ai-method-note">
         <div className="ai-method-label">HOW I WORK</div>
         <div>
