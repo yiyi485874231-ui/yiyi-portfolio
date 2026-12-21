@@ -7,6 +7,11 @@ const routes = [
   'ai-projects/portfolio-website',
   'ai-projects/ai-virtual-character',
   'ai-projects/ai-music-mv',
+  'bao',
+  'bao/story',
+  'bao/storyboard',
+  'bao/world',
+  'bao/gallery',
 ];
 
 for (const route of routes) {
@@ -15,4 +20,4 @@ for (const route of routes) {
   await copyFile(source, destination);
 }
 
-console.log(`Created static entry points for ${routes.length} AI project routes.`);
+console.log(`Created static entry points for ${routes.length} project routes.`);
