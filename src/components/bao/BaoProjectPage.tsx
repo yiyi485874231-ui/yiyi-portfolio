@@ -52,5 +52,40 @@ function DocumentBody({body,title,images=[]}:{body:string;title:string;images?:s
   flush();
   return <div className="bao-document-body">{blocks}</div>;
 }
-function Detail({page}:{page:BaoPage}) { const gallery=page.slug==='gallery'; return <main className="bao-page"><Header/><section className="bao-detail-hero"><a className="bao-back-list" href="/bao">← 返回阿宝项目</a><p className="bao-kicker">{page.english||'BAO PROJECT ARCHIVE'}</p><h1>{page.title}</h1>{page.description&&<p className="bao-intro">{page.description}</p>}</section>{gallery?(page.gallery?.length?<section className="bao-gallery-grid">{page.gallery.map((src,index)=><figure className="bao-gallery-item" key={src}><img src={src} alt={`阿宝项目图片 ${index+1}`}/><figcaption>IMAGE / {String(index+1).padStart(2,'0')}</figcaption></figure>)}</section>:<section className="bao-gallery-empty"><span>GALLERY / 04</span><p>图片集内容待补充</p><small>在平常使用的内容管理后台上传图片后，就会显示在这里。</small></section>):<article className="bao-document">{page.body?<DocumentBody body={page.body} title={page.title} images={(page.gallery as unknown as string[][])?.flat() || page.gallery || []}/>:<div className="bao-document-pending">原文内容待载入</div>}</article>}<footer className="bao-footer"><a href="/bao">← ALL SECTIONS</a><a href="/">BACK TO HOME ↑</a></footer></main>; }
+
+function StoryboardBody({body}:{body:string}) {
+  const lines=body.split('\n');
+  const sections:{title:string;lines:string[];shotCount:number}[]=[];
+  let current:{title:string;lines:string[];shotCount:number}|null=null;
+  lines.forEach((line)=>{
+    const t=line.trim();
+    const h=t.match(/^#{1,3}\s*(.+)$/);
+    if(h && /^(序幕|第[一二三四五六七八九十]+幕|后期执行统一备注)/.test(h[1])){
+      current={title:h[1],lines:[],shotCount:0}; sections.push(current); return;
+    }
+    if(!current){current={title:'分镜内容',lines:[],shotCount:0};sections.push(current);}
+    if(/^镜头\s*0?\d+/.test(t))current.shotCount++;
+    current.lines.push(line);
+  });
+  const acts=sections.filter(s=>!s.title.includes('后期执行统一备注'));
+  const notes=sections.filter(s=>s.title.includes('后期执行统一备注'));
+  const render=(items:string[],key:string)=><div className="bao-storyboard-copy">{items.map((line,i)=>{
+    const t=line.trim();
+    if(!t)return <div className="bao-storyboard-space" key={key+i}/>;
+    if(/^镜头\s*0?\d+/.test(t))return <h4 className="bao-shot-heading" key={key+i}>{t}</h4>;
+    if(/^#{1,6}\s+/.test(t))return <h4 className="bao-shot-subheading" key={key+i}>{t.replace(/^#{1,6}\s+/,'')}</h4>;
+    return <p key={key+i}>{t}</p>;
+  })}</div>;
+  return <div className="bao-storyboard">
+    <div className="bao-storyboard-summary"><div><strong>112</strong><span>镜头总数</span></div><div><strong>{acts.length}</strong><span>叙事章节</span></div><p>按章节浏览，展开后查看完整分镜内容。</p></div>
+    <nav className="bao-storyboard-nav" aria-label="分镜章节导航">{acts.map((s,i)=><a href={'#bao-act-'+i} key={i}>{String(i+1).padStart(2,'0')}　{s.title}</a>)}{notes.length>0&&<a href="#bao-production-notes">制作执行说明</a>}</nav>
+    {acts.map((s,i)=><details className="bao-act" id={'bao-act-'+i} key={i} open={i===0}>
+      <summary><span className="bao-act-index">{String(i+1).padStart(2,'0')}</span><span className="bao-act-title">{s.title}</span><span className="bao-act-meta">{s.shotCount?String(s.shotCount)+' 个镜头':'章节内容'}</span><span className="bao-act-toggle">＋</span></summary>
+      <div className="bao-act-content">{render(s.lines,'act'+i)}</div>
+    </details>)}
+    {notes.map((s,i)=><section className="bao-production-notes" id="bao-production-notes" key={i}><h2>制作执行说明</h2><details><summary>展开后期执行统一备注</summary>{render(s.lines,'notes'+i)}</details></section>)}
+  </div>;
+}
+
+function Detail({page}:{page:BaoPage}) { const gallery=page.slug==='gallery'; return <main className="bao-page"><Header/><section className="bao-detail-hero"><a className="bao-back-list" href="/bao">← 返回阿宝项目</a><p className="bao-kicker">{page.english||'BAO PROJECT ARCHIVE'}</p><h1>{page.title}</h1>{page.description&&<p className="bao-intro">{page.description}</p>}</section>{gallery?(page.gallery?.length?<section className="bao-gallery-grid">{page.gallery.map((src,index)=><figure className="bao-gallery-item" key={src}><img src={src} alt={`阿宝项目图片 ${index+1}`}/><figcaption>IMAGE / {String(index+1).padStart(2,'0')}</figcaption></figure>)}</section>:<section className="bao-gallery-empty"><span>GALLERY / 04</span><p>图片集内容待补充</p><small>在平常使用的内容管理后台上传图片后，就会显示在这里。</small></section>):<article className="bao-document">{page.body?(page.slug==='storyboard'?<StoryboardBody body={page.body}/>:<DocumentBody body={page.body} title={page.title} images={(page.gallery as unknown as string[][])?.flat() || page.gallery || []}/>):<div className="bao-document-pending">原文内容待载入</div>}</article>}<footer className="bao-footer"><a href="/bao">← ALL SECTIONS</a><a href="/">BACK TO HOME ↑</a></footer></main>; }
 export function BaoProjectPage() { const path=window.location.pathname.replace(/\/$/,''); const slug=path.split('/')[2]; if(!slug)return <Overview/>; const page=pages.find(p=>p.slug===slug); if(page)return <Detail page={page}/>; const e=entries.find(x=>x.slug===slug); return e?<Detail page={{slug:e.slug,title:e.title,english:e.english,description:e.note}}/>:<Overview/>; }
