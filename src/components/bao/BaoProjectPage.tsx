@@ -111,6 +111,7 @@ function GalleryBody({page}:{page:BaoPage}) {
         <figure><img src={item.image} alt={item.storyboardTitle||`AI生成画面 ${index+1}`}/><figcaption>AI FRAME / {String(index+1).padStart(2,'0')}</figcaption></figure>
         <div className="bao-ai-gallery-copy"><p className="bao-gallery-eyebrow">STORYBOARD REFERENCE / {String(index+1).padStart(2,'0')}</p><h3>{item.storyboardTitle||'对应分镜'}</h3><p>{item.storyboardText}</p></div>
       </article>)}</div>
+      {page.aiNotice&&<aside className="bao-gallery-notice"><strong>特别说明</strong><p>{page.aiNotice}</p></aside>}
     </section>}
   </div>:<section className="bao-gallery-empty"><span>GALLERY / 04</span><p>图片集内容待补充</p><small>在内容管理后台分别上传手绘场景规划图和AI生成画面，并为AI画面填写对应分镜标题与简述。</small></section>;
 }
