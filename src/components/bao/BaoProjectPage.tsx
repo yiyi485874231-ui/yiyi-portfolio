@@ -97,7 +97,7 @@ function StoryboardBody({body}:{body:string}) {
 }
 
 function GalleryBody({page}:{page:BaoPage}) {
-  const handdrawn=page.handdrawnImages||[];
+  const handdrawn=((page.handdrawnImages||[]) as unknown as string[][]).flat();
   const aiItems=(page.aiItems||[]).filter(item=>item.image);
   const hasContent=handdrawn.length>0||aiItems.length>0;
   return hasContent?<div className="bao-gallery-content">
