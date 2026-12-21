@@ -6,7 +6,7 @@ const pages = Object.values(pageFiles).filter((page) => page?.slug);
 const entries = [
   { slug: 'world', number: '01', title: '故事世界观与人物角色设定', english: 'WORLD & CHARACTERS', note: '世界观、角色档案与人物关系' },
   { slug: 'story', number: '02', title: '故事文本', english: 'STORY', note: '故事内容与叙事文本' },
-  { slug: 'storyboard', number: '03', title: 'AI 漫剧分镜脚本', english: 'STORYBOARD', note: '《阿宝的“不浪费”休息日》· 112 镜头' },
+  { slug: 'storyboard', number: '03', title: 'AI 漫剧分镜脚本', english: 'STORYBOARD', note: '《阿宝的“不浪费”休息日》· 112镜头 · 每镜头统一10秒' },
   { slug: 'gallery', number: '04', title: '图片集', english: 'GALLERY', note: '视觉素材与创作图片' },
 ];
 function Header() { return <header className="bao-header"><a className="bao-brand" href="/">TANG YI DAN<span>.</span></a><nav><a href="/">个人作品集</a><a href="/ai-projects">AI 实践案例</a><a className="active" href="/bao">阿宝项目</a></nav><a className="bao-back" href="/">返回首页 ↗</a></header>; }
@@ -81,13 +81,13 @@ function StoryboardBody({body}:{body:string}) {
   const noteGroups:{title:string;lines:string[]}[]=[];let group:{title:string;lines:string[]}|null=null;
   for(const line of noteLines){const m=line.trim().match(/^([一二三四])、(.+)$/);if(m){group={title:m[2],lines:[]};noteGroups.push(group);}else if(group&&line.trim())group.lines.push(line);}
   return <div className="bao-storyboard">
-    <section className="bao-storyboard-intro"><div className="bao-storyboard-summary"><div><strong>{totalShots}</strong><span>镜头总数</span></div><div><strong>{chapters.length}</strong><span>叙事章节</span></div><p>按章节浏览，展开单个镜头查看完整画面、台词、音效与衔接说明。</p></div>
+    <section className="bao-storyboard-intro"><div className="bao-storyboard-summary"><div><strong>{totalShots}</strong><span>镜头总数</span></div><div><strong>{chapters.length}</strong><span>叙事章节</span></div><p>按章节浏览，展开单个镜头查看景别与镜头运动、出场角色与画面描述、台词 / 旁白、音效、背景音及衔接说明。</p></div>
       <div className="bao-storyboard-meta">{intro.filter(x=>x.trim()).map((line,i)=><p key={i}>{line.trim()}</p>)}</div></section>
     <nav className="bao-storyboard-nav" aria-label="分镜章节导航">{chapters.map((c,i)=><a href={'#bao-act-'+i} key={i}>{String(i+1).padStart(2,'0')}　{c.title}</a>)}{noteLines.length>0&&<a href="#bao-production-notes">制作执行说明</a>}</nav>
     {chapters.map((chapter,i)=><section className="bao-act" id={'bao-act-'+i} key={i}>
       <div className="bao-act-heading"><span className="bao-act-index">{String(i+1).padStart(2,'0')}</span><div><h2 className="bao-act-title">{chapter.title}</h2>{chapter.scene&&<p className="bao-act-scene">{chapter.scene}</p>}</div><span className="bao-act-meta">{chapter.shots.length} 个镜头</span></div>
-      <div className="bao-shot-list">{chapter.shots.map(s=>{const duration=s.lines.find(x=>x.trim().startsWith('【时长】'))?.replace(/^.*?】\s*/,'').trim()||'';const camera=s.lines.find(x=>x.trim().startsWith('【景别与镜头运动】'))?.replace(/^.*?】\s*/,'').trim()||'展开查看镜头内容';
-        return <details className="bao-shot" key={s.number}><summary><span className="bao-shot-number">{s.number}</span><span className="bao-shot-summary-copy"><strong>镜头 {s.number}</strong><small>{camera}</small></span>{duration&&<span className="bao-shot-duration">{duration}</span>}<span className="bao-shot-chevron">＋</span></summary><div className="bao-shot-detail">{shotFields(s.lines.slice(1))}</div></details>;
+      <div className="bao-shot-list">{chapter.shots.map(s=>{const camera=s.lines.find(x=>x.trim().startsWith('【景别与镜头运动】'))?.replace(/^.*?】\s*/,'').trim()||'展开查看镜头内容';
+        return <details className="bao-shot" key={s.number}><summary><span className="bao-shot-number">{s.number}</span><span className="bao-shot-summary-copy"><strong>镜头 {s.number}</strong><small>{camera}</small></span><span className="bao-shot-chevron">＋</span></summary><div className="bao-shot-detail">{shotFields(s.lines.slice(1))}</div></details>;
       })}</div></section>)}
     {noteGroups.length>0&&<section className="bao-production-notes" id="bao-production-notes"><h2>制作执行说明</h2><p className="bao-production-lead">统一制作要求与后期执行备注</p>
       {noteGroups.map((g,i)=><details className="bao-note-group" key={i}><summary>{g.title}<span>展开查看</span></summary><div>{shotFields(g.lines)}</div></details>)}
