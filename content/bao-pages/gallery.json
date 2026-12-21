@@ -3,59 +3,57 @@
   "title": "图片集",
   "english": "GALLERY / VISUAL DEVELOPMENT",
   "description": "从场景空间规划到AI画面呈现，记录《阿宝》从前期视觉设计到画面生成的过程。",
-  "handdrawnTitle": "手绘场景示意图",
-  "handdrawnDescription": "前期通过手绘方式梳理露营地的空间布局、区域关系与人物活动动线，并辅助确定镜头机位和画面调度。它是场景规划工具，不是连续剧情的手绘分镜。",
+  "handdrawnTitle": "手绘场景规划与机位示意",
+  "handdrawnDescription": "这一组是前期手绘的露营地空间规划图，并非逐格绘制的剧情分镜。通过简化场景平面、人物位置与活动区域，提前梳理野餐区、小溪及周边空间之间的关系，明确人物在场景中的移动动线，并辅助判断摄影机的观察方向、镜头机位和画面调度，为后续分镜设计与AI画面生成提供空间依据。",
   "handdrawnImages": [
-    [
-      "/uploads/bao/handdrawn/39.jpg",
-      "/uploads/bao/handdrawn/40.png",
-      "/uploads/bao/handdrawn/42.jpg",
-      "/uploads/bao/handdrawn/44.png",
-      "/uploads/bao/handdrawn/46.png"
-    ]
+    "/uploads/bao/handdrawn/39.jpg",
+    "/uploads/bao/handdrawn/40.png",
+    "/uploads/bao/handdrawn/42.jpg",
+    "/uploads/bao/handdrawn/44.png",
+    "/uploads/bao/handdrawn/46.png"
   ],
-  "aiTitle": "AI生成画面与对应分镜",
-  "aiDescription": "展示根据分镜设计生成的关键画面。每张图片配有对应镜头标题与简要画面说明，帮助对照分镜理解画面构图、人物动作和场景呈现。",
+  "aiTitle": "第四幕：溪边打水漂",
+  "aiDescription": "这一组AI画面对应《阿宝的“不浪费”休息日》第四幕“溪边打水漂”，呈现阿宝在野餐区整理物品时听见溪水声，随后循声来到小溪边、发现并挑选石片，再由妈妈示范打水漂，爸爸用DV记录家人活动的过程。画面按照剧情动作与镜头衔接排列，并非单纯按图片生成或上传时间排序；部分连续动作由相邻画面共同呈现。",
   "aiItems": [
     {
       "image": "/uploads/bao/ai-generated/file.png",
-      "storyboardTitle": "无",
-      "storyboardText": "无"
+      "storyboardTitle": "野餐垫旁的准备",
+      "storyboardText": "阿宝在野餐垫上整理水果和露营食物，篮子与餐具摆放在身边。镜头先交代野餐区的环境，也为随后注意到溪水声建立安静的起始状态。"
     },
     {
       "image": "/uploads/bao/ai-generated/file-1.png",
-      "storyboardTitle": "无",
-      "storyboardText": "无"
+      "storyboardTitle": "听见身后的溪水声",
+      "storyboardText": "整理物品时，阿宝似乎听见了身后传来的流水声，注意力从野餐垫转向小溪方向。这个画面承接准备动作，推动她离开野餐区、开始探索周围环境。"
     },
     {
       "image": "/uploads/bao/ai-generated/2.png",
-      "storyboardTitle": "无",
-      "storyboardText": "无"
+      "storyboardTitle": "发现一块特别的石片",
+      "storyboardText": "阿宝注意到身边的石头，拿起一块较为扁平的石片仔细观察。她开始对这种适合在水面上打水漂的石头产生兴趣。"
     },
     {
       "image": "/uploads/bao/ai-generated/file-2.png",
-      "storyboardTitle": "无",
-      "storyboardText": "无"
+      "storyboardTitle": "来到溪边挑选石头",
+      "storyboardText": "阿宝走到小溪边蹲下，俯身寻找合适的石片。镜头将人物动作与溪边环境联系起来，为接下来的打水漂活动作铺垫。"
     },
     {
       "image": "/uploads/bao/ai-generated/file-3.png",
-      "storyboardTitle": "无",
-      "storyboardText": "无"
+      "storyboardTitle": "爸爸拿起DV记录",
+      "storyboardText": "爸爸坐在野餐垫上拿起DV，准备把家人在溪边的活动记录下来。这个画面从家庭记录者的视角补充现场关系，也延续了故事开头的DV叙事线索。"
     },
     {
       "image": "/uploads/bao/ai-generated/file-4.png",
-      "storyboardTitle": "无",
-      "storyboardText": "无"
+      "storyboardTitle": "妈妈示范打水漂",
+      "storyboardText": "妈妈站在溪边，手持石片准备向水面掷出，身体自然转向小溪。她先为孩子们示范打水漂的动作，让活动正式开始。"
     },
     {
       "image": "/uploads/bao/ai-generated/file-5.png",
-      "storyboardTitle": "无",
-      "storyboardText": "无"
+      "storyboardTitle": "石片掠过水面",
+      "storyboardText": "石片接连触碰水面，激起一圈圈水花与涟漪。特写画面突出石片、水面和飞溅的水花，呈现打水漂最有动感的瞬间。"
     },
     {
       "image": "/uploads/bao/ai-generated/file-6.png",
-      "storyboardTitle": "无",
-      "storyboardText": "无"
+      "storyboardTitle": "爸爸记录孩子们的溪边时光",
+      "storyboardText": "爸爸从侧面举着DV拍摄，两个孩子在溪边继续玩耍。画面将拍摄者与活动中的孩子放在同一空间里，呈现家人共同参与、彼此记录的轻松氛围。"
     }
   ]
 }
