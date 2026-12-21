@@ -3,11 +3,59 @@
   "title": "图片集",
   "english": "GALLERY / VISUAL DEVELOPMENT",
   "description": "从场景空间规划到AI画面呈现，记录《阿宝》从前期视觉设计到画面生成的过程。",
-  "gallery": [],
   "handdrawnTitle": "手绘场景示意图",
   "handdrawnDescription": "前期通过手绘方式梳理露营地的空间布局、区域关系与人物活动动线，并辅助确定镜头机位和画面调度。它是场景规划工具，不是连续剧情的手绘分镜。",
-  "handdrawnImages": [],
+  "handdrawnImages": [
+    [
+      "/uploads/bao/handdrawn/39.jpg",
+      "/uploads/bao/handdrawn/40.png",
+      "/uploads/bao/handdrawn/42.jpg",
+      "/uploads/bao/handdrawn/44.png",
+      "/uploads/bao/handdrawn/46.png"
+    ]
+  ],
   "aiTitle": "AI生成画面与对应分镜",
   "aiDescription": "展示根据分镜设计生成的关键画面。每张图片配有对应镜头标题与简要画面说明，帮助对照分镜理解画面构图、人物动作和场景呈现。",
-  "aiItems": []
+  "aiItems": [
+    {
+      "image": "/uploads/bao/ai-generated/file.png",
+      "storyboardTitle": "无",
+      "storyboardText": "无"
+    },
+    {
+      "image": "/uploads/bao/ai-generated/file-1.png",
+      "storyboardTitle": "无",
+      "storyboardText": "无"
+    },
+    {
+      "image": "/uploads/bao/ai-generated/2.png",
+      "storyboardTitle": "无",
+      "storyboardText": "无"
+    },
+    {
+      "image": "/uploads/bao/ai-generated/file-2.png",
+      "storyboardTitle": "无",
+      "storyboardText": "无"
+    },
+    {
+      "image": "/uploads/bao/ai-generated/file-3.png",
+      "storyboardTitle": "无",
+      "storyboardText": "无"
+    },
+    {
+      "image": "/uploads/bao/ai-generated/file-4.png",
+      "storyboardTitle": "无",
+      "storyboardText": "无"
+    },
+    {
+      "image": "/uploads/bao/ai-generated/file-5.png",
+      "storyboardTitle": "无",
+      "storyboardText": "无"
+    },
+    {
+      "image": "/uploads/bao/ai-generated/file-6.png",
+      "storyboardTitle": "无",
+      "storyboardText": "无"
+    }
+  ]
 }
