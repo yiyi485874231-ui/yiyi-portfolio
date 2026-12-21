@@ -1,7 +1,7 @@
 import './bao-project.css';
 
 type BaoGalleryItem = { image?: string; storyboardTitle?: string; storyboardText?: string };
-type BaoPage = { slug: string; title: string; english?: string; description?: string; body?: string; gallery?: string[]; handdrawnTitle?: string; handdrawnDescription?: string; handdrawnImages?: string[]; aiTitle?: string; aiDescription?: string; aiItems?: BaoGalleryItem[] };
+type BaoPage = { slug: string; title: string; english?: string; description?: string; body?: string; gallery?: string[]; handdrawnTitle?: string; handdrawnDescription?: string; handdrawnImages?: string[]; aiTitle?: string; aiDescription?: string; aiItems?: BaoGalleryItem[]; aiNotice?: string };
 const pageFiles = import.meta.glob('../../../content/bao-pages/*.json', { eager: true, import: 'default' }) as Record<string, BaoPage>;
 const pages = Object.values(pageFiles).filter((page) => page?.slug);
 const entries = [
