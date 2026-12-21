@@ -545,6 +545,48 @@ content:
                     label: 05｜最终结果
                     component: aiSection
 
+  - name: baoProjectCollection
+    label: 阿宝项目
+    type: group
+    items:
+      - name: baoPages
+        label: 阿宝内容页面
+        type: collection
+        path: content/bao-pages
+        format: json
+        filename: "{primary}.json"
+        exclude: [.gitkeep]
+        view:
+          primary: title
+          fields: [title, slug]
+          sort: [slug, title]
+        fields:
+          - name: slug
+            label: 页面路径
+            type: string
+            required: true
+          - name: title
+            label: 页面标题
+            type: string
+            required: true
+          - name: english
+            label: 英文小标题
+            type: string
+          - name: description
+            label: 页面说明
+            type: text
+          - name: body
+            label: 原文内容（请勿删改原文）
+            type: text
+          - name: gallery
+            label: 图片集（可多张上传）
+            type: image
+            list: true
+            options:
+              multiple:
+                max: 100
+              path: public/uploads/bao
+
 components:
   aiSection:
     type: object
