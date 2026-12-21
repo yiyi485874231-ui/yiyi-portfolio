@@ -1,12 +1,13 @@
 import './bao-project.css';
 
-type BaoPage = { slug: string; title: string; english?: string; description?: string; body?: string; gallery?: string[] };
+type BaoGalleryItem = { image?: string; storyboardTitle?: string; storyboardText?: string };
+type BaoPage = { slug: string; title: string; english?: string; description?: string; body?: string; gallery?: string[]; handdrawnTitle?: string; handdrawnDescription?: string; handdrawnImages?: string[]; aiTitle?: string; aiDescription?: string; aiItems?: BaoGalleryItem[] };
 const pageFiles = import.meta.glob('../../../content/bao-pages/*.json', { eager: true, import: 'default' }) as Record<string, BaoPage>;
 const pages = Object.values(pageFiles).filter((page) => page?.slug);
 const entries = [
   { slug: 'world', number: '01', title: '故事世界观与人物角色设定', english: 'WORLD & CHARACTERS', note: '世界观、角色档案与人物关系' },
   { slug: 'story', number: '02', title: '故事文本', english: 'STORY', note: '故事内容与叙事文本' },
-  { slug: 'storyboard', number: '03', title: 'AI 漫剧分镜脚本', english: 'STORYBOARD', note: '《阿宝的“不浪费”休息日》· 112镜头 · 每镜头统一10秒' },
+  { slug: 'storyboard', number: '03', title: 'AI 漫剧分镜脚本', english: 'STORYBOARD', note: '《阿宝的“不浪费”休息日》· AI视频生成制作版' },
   { slug: 'gallery', number: '04', title: '图片集', english: 'GALLERY', note: '视觉素材与创作图片' },
 ];
 function Header() { return <header className="bao-header"><a className="bao-brand" href="/">TANG YI DAN<span>.</span></a><nav><a href="/">个人作品集</a><a href="/ai-projects">AI 实践案例</a><a className="active" href="/bao">阿宝项目</a></nav><a className="bao-back" href="/">返回首页 ↗</a></header>; }
@@ -95,5 +96,23 @@ function StoryboardBody({body}:{body:string}) {
   </div>;
 }
 
-function Detail({page}:{page:BaoPage}) { const gallery=page.slug==='gallery'; return <main className="bao-page"><Header/><section className="bao-detail-hero"><a className="bao-back-list" href="/bao">← 返回阿宝项目</a><p className="bao-kicker">{page.english||'BAO PROJECT ARCHIVE'}</p><h1>{page.title}</h1>{page.description&&<p className="bao-intro">{page.description}</p>}</section>{gallery?(page.gallery?.length?<section className="bao-gallery-grid">{page.gallery.map((src,index)=><figure className="bao-gallery-item" key={src}><img src={src} alt={`阿宝项目图片 ${index+1}`}/><figcaption>IMAGE / {String(index+1).padStart(2,'0')}</figcaption></figure>)}</section>:<section className="bao-gallery-empty"><span>GALLERY / 04</span><p>图片集内容待补充</p><small>在平常使用的内容管理后台上传图片后，就会显示在这里。</small></section>):<article className="bao-document">{page.body?(page.slug==='storyboard'?<StoryboardBody body={page.body}/>:<DocumentBody body={page.body} title={page.title} images={(page.gallery as unknown as string[][])?.flat() || page.gallery || []}/>):<div className="bao-document-pending">原文内容待载入</div>}</article>}<footer className="bao-footer"><a href="/bao">← ALL SECTIONS</a><a href="/">BACK TO HOME ↑</a></footer></main>; }
+function GalleryBody({page}:{page:BaoPage}) {
+  const handdrawn=page.handdrawnImages||[];
+  const aiItems=(page.aiItems||[]).filter(item=>item.image);
+  const hasContent=handdrawn.length>0||aiItems.length>0;
+  return hasContent?<div className="bao-gallery-content">
+    {handdrawn.length>0&&<section className="bao-gallery-section">
+      <div className="bao-gallery-section-heading"><p className="bao-gallery-eyebrow">01 / PRE-PRODUCTION</p><h2>{page.handdrawnTitle||'手绘场景规划图'}</h2>{page.handdrawnDescription&&<p>{page.handdrawnDescription}</p>}</div>
+      <div className="bao-gallery-grid">{handdrawn.map((src,index)=><figure className="bao-gallery-item" key={src}><img src={src} alt={`手绘场景规划图 ${index+1}`}/><figcaption>SCENE PLANNING / {String(index+1).padStart(2,'0')}</figcaption></figure>)}</div>
+    </section>}
+    {aiItems.length>0&&<section className="bao-gallery-section bao-gallery-ai">
+      <div className="bao-gallery-section-heading"><p className="bao-gallery-eyebrow">02 / AI VISUALIZATION</p><h2>{page.aiTitle||'AI生成画面'}</h2>{page.aiDescription&&<p>{page.aiDescription}</p>}</div>
+      <div className="bao-ai-gallery-list">{aiItems.map((item,index)=><article className="bao-ai-gallery-item" key={item.image||index}>
+        <figure><img src={item.image} alt={item.storyboardTitle||`AI生成画面 ${index+1}`}/><figcaption>AI FRAME / {String(index+1).padStart(2,'0')}</figcaption></figure>
+        <div className="bao-ai-gallery-copy"><p className="bao-gallery-eyebrow">STORYBOARD REFERENCE / {String(index+1).padStart(2,'0')}</p><h3>{item.storyboardTitle||'对应分镜'}</h3><p>{item.storyboardText}</p></div>
+      </article>)}</div>
+    </section>}
+  </div>:<section className="bao-gallery-empty"><span>GALLERY / 04</span><p>图片集内容待补充</p><small>在内容管理后台分别上传手绘场景规划图和AI生成画面，并为AI画面填写对应分镜标题与简述。</small></section>;
+}
+function Detail({page}:{page:BaoPage}) { const gallery=page.slug==='gallery'; return <main className="bao-page"><Header/><section className="bao-detail-hero"><a className="bao-back-list" href="/bao">← 返回阿宝项目</a><p className="bao-kicker">{page.english||'BAO PROJECT ARCHIVE'}</p><h1>{page.title}</h1>{page.description&&<p className="bao-intro">{page.description}</p>}</section>{gallery?<GalleryBody page={page}/>:<article className="bao-document">{page.body?(page.slug==='storyboard'?<StoryboardBody body={page.body}/>:<DocumentBody body={page.body} title={page.title} images={(page.gallery as unknown as string[][])?.flat() || page.gallery || []}/>):<div className="bao-document-pending">原文内容待载入</div>}</article>}<footer className="bao-footer"><a href="/bao">← ALL SECTIONS</a><a href="/">BACK TO HOME ↑</a></footer></main>; }
 export function BaoProjectPage() { const path=window.location.pathname.replace(/\/$/,''); const slug=path.split('/')[2]; if(!slug)return <Overview/>; const page=pages.find(p=>p.slug===slug); if(page)return <Detail page={page}/>; const e=entries.find(x=>x.slug===slug); return e?<Detail page={{slug:e.slug,title:e.title,english:e.english,description:e.note}}/>:<Overview/>; }
