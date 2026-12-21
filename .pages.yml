@@ -579,13 +579,18 @@ content:
             label: 原文内容（请勿删改原文）
             type: text
           - name: gallery
-            label: 图片集（可多张上传）
+            label: 图片上传区（可多张上传）
             type: image
             list: true
+            description: 在这里上传《阿宝》项目图片。上传后告诉我每张图片的内容和希望放置的位置，我再按你的说明整理网页展示顺序与版式。
             options:
               multiple:
                 max: 100
               path: public/uploads/bao
+          - name: galleryNotes
+            label: 图片对应说明（可留空）
+            type: text
+            description: 可记录图片文件名、图片内容及计划放置的位置；也可以上传后直接在聊天里告诉我。
 
 components:
   aiSection:
