@@ -1,6 +1,6 @@
 import './bao-project.css';
 
-type BaoPage = { slug: string; title: string; english?: string; description?: string; body?: string };
+type BaoPage = { slug: string; title: string; english?: string; description?: string; body?: string; gallery?: string[] };
 const pageFiles = import.meta.glob('../../../content/bao-pages/*.json', { eager: true, import: 'default' }) as Record<string, BaoPage>;
 const pages = Object.values(pageFiles).filter((page) => page?.slug);
 const entries = [
@@ -37,5 +37,5 @@ function DocumentBody({body,title}:{body:string;title:string}) {
   flush();
   return <div className="bao-document-body">{blocks}</div>;
 }
-function Detail({page}:{page:BaoPage}) { const gallery=page.slug==='gallery'; return <main className="bao-page"><Header/><section className="bao-detail-hero"><a className="bao-back-list" href="/bao">← 返回阿宝项目</a><p className="bao-kicker">{page.english||'BAO PROJECT ARCHIVE'}</p><h1>{page.title}</h1>{page.description&&<p className="bao-intro">{page.description}</p>}</section>{gallery?<section className="bao-gallery-empty"><span>GALLERY / 04</span><p>图片集内容待补充</p><small>图片准备好后，将在这里进行展示。</small></section>:<article className="bao-document">{page.body?<DocumentBody body={page.body} title={page.title}/>:<div className="bao-document-pending">原文内容待载入</div>}</article>}<footer className="bao-footer"><a href="/bao">← ALL SECTIONS</a><a href="/">BACK TO HOME ↑</a></footer></main>; }
+function Detail({page}:{page:BaoPage}) { const gallery=page.slug==='gallery'; return <main className="bao-page"><Header/><section className="bao-detail-hero"><a className="bao-back-list" href="/bao">← 返回阿宝项目</a><p className="bao-kicker">{page.english||'BAO PROJECT ARCHIVE'}</p><h1>{page.title}</h1>{page.description&&<p className="bao-intro">{page.description}</p>}</section>{gallery?(page.gallery?.length?<section className="bao-gallery-grid">{page.gallery.map((src,index)=><figure className="bao-gallery-item" key={src}><img src={src} alt={`阿宝项目图片 ${index+1}`}/><figcaption>IMAGE / {String(index+1).padStart(2,'0')}</figcaption></figure>)}</section>:<section className="bao-gallery-empty"><span>GALLERY / 04</span><p>图片集内容待补充</p><small>在平常使用的内容管理后台上传图片后，就会显示在这里。</small></section>):<article className="bao-document">{page.body?<DocumentBody body={page.body} title={page.title}/>:<div className="bao-document-pending">原文内容待载入</div>}</article>}<footer className="bao-footer"><a href="/bao">← ALL SECTIONS</a><a href="/">BACK TO HOME ↑</a></footer></main>; }
 export function BaoProjectPage() { const path=window.location.pathname.replace(/\/$/,''); const slug=path.split('/')[2]; if(!slug)return <Overview/>; const page=pages.find(p=>p.slug===slug); if(page)return <Detail page={page}/>; const e=entries.find(x=>x.slug===slug); return e?<Detail page={{slug:e.slug,title:e.title,english:e.english,description:e.note}}/>:<Overview/>; }
