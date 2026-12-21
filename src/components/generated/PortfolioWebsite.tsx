@@ -700,9 +700,11 @@ export function PortfolioWebsite() {
           {["首页", "运营", "视频", "视觉", "其他", "关于我"].map(n => <button key={n} onClick={() => go(n)} className={"text-sm transition-colors " + (active === n ? "text-stone-950" : "text-stone-400 hover:text-stone-800")}>{n === "运营" ? "内容运营" : n === "视频" ? "视频与 AI" : n === "视觉" ? "视觉设计" : n === "其他" ? "其他作品" : n}</button>)}
           <span aria-hidden="true" className="h-4 w-px bg-stone-300"></span>
           <a href="/ai-projects" className="text-sm font-bold text-stone-900 hover:text-stone-500 transition-colors whitespace-nowrap">AI案例</a>
+          <a href="/bao" className="text-sm font-bold text-stone-900 hover:text-stone-500 transition-colors whitespace-nowrap">阿宝项目</a>
         </nav>
         <div className="lg:hidden flex items-center gap-3">
           <a href="/ai-projects" className="text-sm font-bold text-stone-900 whitespace-nowrap">AI案例</a>
+          <a href="/bao" className="text-sm font-bold text-stone-900 whitespace-nowrap">阿宝项目</a>
           <button onClick={() => setMobileMenu(!mobileMenu)} className="border border-stone-300 rounded-full px-3 py-2 text-xs">{mobileMenu ? "收起" : "菜单"}</button>
         </div>
         <button onClick={() => go("关于我")} className="hidden sm:block text-xs tracking-wider border border-stone-300 rounded-full px-4 py-2 hover:bg-stone-900 hover:text-white transition">联系 / 关于</button>
@@ -710,6 +712,7 @@ export function PortfolioWebsite() {
       {mobileMenu && <nav className="lg:hidden border-t border-stone-200 px-5 py-3 grid grid-cols-3 gap-2 bg-[#faf9f6]">
         {["首页", "运营", "视频", "视觉", "其他", "关于我"].map(n => <button key={n} onClick={() => go(n)} className="text-sm py-2 text-stone-600">{n === "运营" ? "内容运营" : n === "视频" ? "视频与AI" : n === "视觉" ? "视觉设计" : n === "其他" ? "其他作品" : n}</button>)}
         <a href="/ai-projects" className="col-span-3 border-t border-stone-200 pt-3 pb-2 text-sm font-bold text-stone-900">AI案例</a>
+        <a href="/bao" className="col-span-3 pb-2 text-sm font-bold text-stone-900">阿宝项目</a>
       </nav>}
     </header>
 
