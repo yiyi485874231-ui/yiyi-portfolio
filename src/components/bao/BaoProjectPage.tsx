@@ -12,14 +12,14 @@ const entries = [
 function Header() { return <header className="bao-header"><a className="bao-brand" href="/">TANG YI DAN<span>.</span></a><nav><a href="/">个人作品集</a><a href="/ai-projects">AI 实践案例</a><a className="active" href="/bao">阿宝项目</a></nav><a className="bao-back" href="/">返回首页 ↗</a></header>; }
 function Overview() { return <main className="bao-page"><Header /><section className="bao-hero"><div className="bao-eyebrow"><span>ORIGINAL AI ANIMATION PROJECT</span><i /> STORY DEVELOPMENT & VISUALIZATION</div><p className="bao-kicker">PROJECT / 2026</p><h1>阿宝<span>的地球生活记录</span></h1><p className="bao-intro">一个来自橙色星球的小小观察者，在地球展开关于生活、关系与成长的探索。</p><div className="bao-hero-foot"><span>PROJECT ARCHIVE</span><span>04 CONTENT SECTIONS ↓</span></div></section><section className="bao-entry-list" aria-label="阿宝项目内容">{entries.map((e)=><a className="bao-entry" href={`/bao/${e.slug}`} key={e.slug}><span className="bao-entry-number">{e.number}</span><span className="bao-entry-copy"><small>{e.english}</small><strong>{e.title}</strong><em>{e.note}</em></span><span className="bao-entry-arrow">↗</span></a>)}</section><footer className="bao-footer"><span>TANG YI DAN · PORTFOLIO</span><a href="/">BACK TO HOME ↑</a></footer></main>; }
 function DocumentBody({body,title}:{body:string;title:string}) {
-  const lines=body.split('\\n');
+  const lines=body.split('\n');
   const blocks: React.ReactNode[]=[];
   let paragraph:string[]=[];
   const flush=()=>{if(paragraph.length){blocks.push(<p className="bao-doc-paragraph" key={blocks.length}>{paragraph.join(' ')}</p>);paragraph=[];}};
   lines.forEach((raw,index)=>{
     const line=raw.trim();
     if(!line){flush();return;}
-    const heading=line.match(/^(#{1,6})\\s+(.*)$/);
+    const heading=line.match(/^(#{1,6})\s+(.*)$/);
     if(heading){
       flush();
       const level=heading[1].length;
@@ -30,7 +30,7 @@ function DocumentBody({body,title}:{body:string;title:string}) {
       else blocks.push(<h4 className="bao-doc-h4" key={index}>{text}</h4>);
       return;
     }
-    const bullet=line.match(/^-\\s+(.*)$/);
+    const bullet=line.match(/^-\s+(.*)$/);
     if(bullet){flush();blocks.push(<div className="bao-doc-list-item" key={index}><span className="bao-doc-dot">•</span><span>{bullet[1]}</span></div>);return;}
     paragraph.push(line);
   });
