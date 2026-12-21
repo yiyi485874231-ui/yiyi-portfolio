@@ -591,6 +591,48 @@ content:
             label: 图片对应说明（可留空）
             type: text
             description: 可记录图片文件名、图片内容及计划放置的位置；也可以上传后直接在聊天里告诉我。
+          - name: handdrawnTitle
+            label: 第一组标题｜手绘场景规划图
+            type: string
+          - name: handdrawnDescription
+            label: 第一组说明｜手绘场景规划图的作用
+            type: text
+          - name: handdrawnImages
+            label: 第一组图片上传｜手绘场景规划图（可多张）
+            type: image
+            list: true
+            options:
+              multiple:
+                max: 100
+              path: public/uploads/bao/handdrawn
+          - name: aiTitle
+            label: 第二组标题｜AI生成画面
+            type: string
+          - name: aiDescription
+            label: 第二组说明｜AI画面展示说明
+            type: text
+          - name: aiItems
+            label: 第二组内容｜AI画面及对应分镜（可重复添加）
+            type: object
+            list:
+              max: 100
+              collapsible:
+                collapsed: true
+                summary: "{storyboardTitle}"
+            fields:
+              - name: image
+                label: AI生成画面
+                type: image
+                options:
+                  path: public/uploads/bao/ai-generated
+              - name: storyboardTitle
+                label: 对应分镜标题
+                type: string
+                required: true
+              - name: storyboardText
+                label: 分镜简述 / 画面文案
+                type: text
+                required: true
 
 components:
   aiSection:
