@@ -55,35 +55,43 @@ function DocumentBody({body,title,images=[]}:{body:string;title:string;images?:s
 
 function StoryboardBody({body}:{body:string}) {
   const lines=body.split('\n');
-  const sections:{title:string;lines:string[];shotCount:number}[]=[];
-  let current:{title:string;lines:string[];shotCount:number}|null=null;
-  lines.forEach((line)=>{
-    const t=line.trim();
-    const h=t.match(/^#{1,3}\s*(.+)$/);
-    if(h && /^(序幕|第[一二三四五六七八九十]+幕|后期执行统一备注)/.test(h[1])){
-      current={title:h[1],lines:[],shotCount:0}; sections.push(current); return;
-    }
-    if(!current){current={title:'分镜内容',lines:[],shotCount:0};sections.push(current);}
-    if(/^镜头\s*0?\d+/.test(t))current.shotCount++;
-    current.lines.push(line);
+  const chapterPattern=/^(序幕|第[一二三四五六七八九十]+幕)[：:]/;
+  const chapters:{title:string;scene:string;shots:{number:string;lines:string[]}[]}[]=[];
+  let intro:string[]=[];let current:{title:string;scene:string;shots:{number:string;lines:string[]}[]}|null=null;
+  let shot:{number:string;lines:string[]}|null=null;let noteLines:string[]=[];let inNotes=false;
+  const finishShot=()=>{if(current&&shot){current.shots.push(shot);shot=null;}};
+  for(const line of lines){const t=line.trim();
+    if(t==='后期执行统一备注'){finishShot();current=null;inNotes=true;continue;}
+    if(inNotes){noteLines.push(line);continue;}
+    if(chapterPattern.test(t)){finishShot();current={title:t,scene:'',shots:[]};chapters.push(current);continue;}
+    if(!current){intro.push(line);continue;}
+    if(!current.scene&&/^场景[：:]/.test(t)){current.scene=t;continue;}
+    const marker=t.match(/^【镜号】\s*(\d+)/);
+    if(marker){finishShot();shot={number:marker[1].padStart(2,'0'),lines:[line]};continue;}
+    if(shot)shot.lines.push(line);else if(t)current.scene+=(current.scene?'　':'')+t;
+  }
+  finishShot();
+  const shotFields=(items:string[])=>items.map((line,i)=>{const t=line.trim();if(!t)return null;
+    const field=t.match(/^【([^】]+)】\s*(.*)$/);
+    if(field)return <p className="bao-shot-field" key={i}><strong>{field[1]}</strong><span>{field[2]}</span></p>;
+    if(/^[•]/.test(t))return <p className="bao-note-bullet" key={i}>{t.replace(/^[•]\s*/,'')}</p>;
+    return <p className="bao-shot-text" key={i}>{t}</p>;
   });
-  const acts=sections.filter(s=>!s.title.includes('后期执行统一备注'));
-  const notes=sections.filter(s=>s.title.includes('后期执行统一备注'));
-  const render=(items:string[],key:string)=><div className="bao-storyboard-copy">{items.map((line,i)=>{
-    const t=line.trim();
-    if(!t)return <div className="bao-storyboard-space" key={key+i}/>;
-    if(/^镜头\s*0?\d+/.test(t))return <h4 className="bao-shot-heading" key={key+i}>{t}</h4>;
-    if(/^#{1,6}\s+/.test(t))return <h4 className="bao-shot-subheading" key={key+i}>{t.replace(/^#{1,6}\s+/,'')}</h4>;
-    return <p key={key+i}>{t}</p>;
-  })}</div>;
+  const totalShots=chapters.reduce((sum,c)=>sum+c.shots.length,0);
+  const noteGroups:{title:string;lines:string[]}[]=[];let group:{title:string;lines:string[]}|null=null;
+  for(const line of noteLines){const m=line.trim().match(/^([一二三四])、(.+)$/);if(m){group={title:m[2],lines:[]};noteGroups.push(group);}else if(group&&line.trim())group.lines.push(line);}
   return <div className="bao-storyboard">
-    <div className="bao-storyboard-summary"><div><strong>112</strong><span>镜头总数</span></div><div><strong>{acts.length}</strong><span>叙事章节</span></div><p>按章节浏览，展开后查看完整分镜内容。</p></div>
-    <nav className="bao-storyboard-nav" aria-label="分镜章节导航">{acts.map((s,i)=><a href={'#bao-act-'+i} key={i}>{String(i+1).padStart(2,'0')}　{s.title}</a>)}{notes.length>0&&<a href="#bao-production-notes">制作执行说明</a>}</nav>
-    {acts.map((s,i)=><details className="bao-act" id={'bao-act-'+i} key={i} open={i===0}>
-      <summary><span className="bao-act-index">{String(i+1).padStart(2,'0')}</span><span className="bao-act-title">{s.title}</span><span className="bao-act-meta">{s.shotCount?String(s.shotCount)+' 个镜头':'章节内容'}</span><span className="bao-act-toggle">＋</span></summary>
-      <div className="bao-act-content">{render(s.lines,'act'+i)}</div>
-    </details>)}
-    {notes.map((s,i)=><section className="bao-production-notes" id="bao-production-notes" key={i}><h2>制作执行说明</h2><details><summary>展开后期执行统一备注</summary>{render(s.lines,'notes'+i)}</details></section>)}
+    <section className="bao-storyboard-intro"><div className="bao-storyboard-summary"><div><strong>{totalShots}</strong><span>镜头总数</span></div><div><strong>{chapters.length}</strong><span>叙事章节</span></div><p>按章节浏览，展开单个镜头查看完整画面、台词、音效与衔接说明。</p></div>
+      <div className="bao-storyboard-meta">{intro.filter(x=>x.trim()).map((line,i)=><p key={i}>{line.trim()}</p>)}</div></section>
+    <nav className="bao-storyboard-nav" aria-label="分镜章节导航">{chapters.map((c,i)=><a href={'#bao-act-'+i} key={i}>{String(i+1).padStart(2,'0')}　{c.title}</a>)}{noteLines.length>0&&<a href="#bao-production-notes">制作执行说明</a>}</nav>
+    {chapters.map((chapter,i)=><section className="bao-act" id={'bao-act-'+i} key={i}>
+      <div className="bao-act-heading"><span className="bao-act-index">{String(i+1).padStart(2,'0')}</span><div><h2 className="bao-act-title">{chapter.title}</h2>{chapter.scene&&<p className="bao-act-scene">{chapter.scene}</p>}</div><span className="bao-act-meta">{chapter.shots.length} 个镜头</span></div>
+      <div className="bao-shot-list">{chapter.shots.map(s=>{const duration=s.lines.find(x=>x.trim().startsWith('【时长】'))?.replace(/^.*?】\s*/,'').trim()||'';const camera=s.lines.find(x=>x.trim().startsWith('【景别与镜头运动】'))?.replace(/^.*?】\s*/,'').trim()||'展开查看镜头内容';
+        return <details className="bao-shot" key={s.number}><summary><span className="bao-shot-number">{s.number}</span><span className="bao-shot-summary-copy"><strong>镜头 {s.number}</strong><small>{camera}</small></span>{duration&&<span className="bao-shot-duration">{duration}</span>}<span className="bao-shot-chevron">＋</span></summary><div className="bao-shot-detail">{shotFields(s.lines.slice(1))}</div></details>;
+      })}</div></section>)}
+    {noteGroups.length>0&&<section className="bao-production-notes" id="bao-production-notes"><h2>制作执行说明</h2><p className="bao-production-lead">统一制作要求与后期执行备注</p>
+      {noteGroups.map((g,i)=><details className="bao-note-group" key={i}><summary>{g.title}<span>展开查看</span></summary><div>{shotFields(g.lines)}</div></details>)}
+      {noteLines.find(x=>x.includes('本版定位'))&&<p className="bao-production-closing">{noteLines.find(x=>x.includes('本版定位'))?.trim()}</p>}</section>}
   </div>;
 }
 
